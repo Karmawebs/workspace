@@ -1,5 +1,25 @@
 # KARMA WORKSPACE — CURRENT STATE
 
+## Network — 2026-11-30
+
+Módulo nativo de seis secciones, tema negro acotado y navegación compacta compartida.
+Contratos con líneas de hosting/dominios/correos/extras, una renovación por ciclo,
+histórico protegido y siguiente ciclo atómico. Fechas comerciales separadas de las
+técnicas. CRM consultado directamente en Money mediante puente autenticado de
+lectura; sin CRM nuevo ni facturas, movimientos o cobros generados.
+
+Backups previos guardados fuera de git. Importación contrastada: 78 referencias,
+5 alojamientos, 53 contratos, 56 servicios, 92 ciclos (47 históricos / 45 por verificar).
+Las 55 filas comerciales originales y sus 4.815 € se conservan; no representan deuda.
+Massein: un ciclo de 110 € con dos dominios independientes. 29 clientes vinculados
+por evidencia exacta y 24 por revisar; 12 costes de dominio desconocidos y una tarifa
+de hosting sin definir. Incidencias y fuentes originales conservadas.
+
+SQL transaccional, 170 pruebas frontend, revisión Chrome 1440/390/320, persistencia
+real de incidencia temporal y acceso al CRM verificados. Documentación técnica,
+límites, importador y rollback: `NETWORK.md`. Publicación en main/Cloudflare pendiente
+de comprobación final del bundle y navegación autenticada de producción.
+
 ## Social — Drive en Conexiones, 2026-11-27
 La ficha Social muestra Instagram, Facebook y Google Drive (TikTok oculto). Drive comparte el selector de Publicaciones y su raíz por proyecto: consulta estado/carpeta, acceso directo y cambio con los permisos existentes. Nueva acción de solo lectura status en social-drive-oauth, versión 8 activa; sin cambios de esquema ni reconexiones. Build, 150 pruebas frontend y escenario Edge simulado correctos. Pendiente comprobar UI autenticada tras despliegue.
 
