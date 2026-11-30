@@ -1,0 +1,489 @@
+/* Shared component skin. Existing module CSS retains layout and behavior only.
+   html:not(:has(.network-shell)) specificity also covers CSS loaded by lazy modules and portal dialogs. */
+html:not(:has(.network-shell)) {
+  min-height: 100%;
+  color-scheme: light;
+}
+html:not(:has(.network-shell))[data-theme="dark"] {
+  color-scheme: dark;
+}
+html:not(:has(.network-shell)) button {
+  transition: background-color var(--ku-hover) ease;
+}
+html:not(:has(.network-shell))
+  :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ku-focus);
+  outline-offset: 3px;
+}
+html:not(:has(.network-shell)) input:is([type="checkbox"], [type="radio"]) {
+  min-height: 0;
+  accent-color: var(--ku-primary);
+}
+html:not(:has(.network-shell))
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(
+        [type="hidden"]
+      ),
+    select,
+    textarea
+  ) {
+  color: var(--ku-ink);
+}
+html:not(:has(.network-shell)) select,
+html:not(:has(.network-shell))
+  .editor:not(.work-task-editor)
+  .form-fields
+  select,
+html:not(:has(.network-shell)) .care-project-modal .editor-form select {
+  appearance: none;
+  background-image: var(--ku-arrow);
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  background-size: 16px;
+  padding-right: 25px;
+}
+html:not(:has(.network-shell)) select option {
+  background: var(--ku-solid);
+  color: var(--ku-ink);
+}
+html:not(:has(.network-shell)) :is(input, textarea)::placeholder {
+  color: var(--ku-placeholder);
+  opacity: 1;
+}
+html:not(:has(.network-shell))
+  :is(
+    .editor,
+    .editor.work-task-editor,
+    .editor:not(.work-task-editor),
+    .care-project-modal,
+    .karma-mobile-page .care-project-modal,
+    .karma-mobile-page dialog.editor,
+    .ig-confirm,
+    .social-connections-dialog,
+    .social-dashboard-modal,
+    .social-calendar-preview,
+    .karma-file-preview-card
+  ) {
+  background: var(--ku-modal);
+  color: var(--ku-ink);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 0;
+  border-radius: var(--ku-radius-modal);
+  box-shadow: none;
+}
+html:not(:has(.network-shell)) dialog::backdrop,
+html:not(:has(.network-shell)) .care-project-modal-backdrop,
+html:not(:has(.network-shell)) .social-dashboard-backdrop {
+  background: var(--ku-backdrop);
+  backdrop-filter: blur(8px);
+}
+html:not(:has(.network-shell)) .editor form,
+html:not(:has(.network-shell)) .editor:not(.work-task-editor) form,
+html:not(:has(.network-shell)) .editor.work-task-editor form {
+  padding: 27px 29px;
+}
+html:not(:has(.network-shell)) :is(.editor, .care-project-modal) header h2 {
+  font-size: 22px;
+  letter-spacing: -0.7px;
+}
+html:not(:has(.network-shell))
+  .editor:not(.work-task-editor)
+  .form-fields
+  :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+html:not(:has(.network-shell))
+  .care-project-modal
+  .editor-form
+  :is(input, select) {
+  border-bottom-color: var(--ku-form-line);
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 400;
+}
+html:not(:has(.network-shell))
+  .editor:not(.work-task-editor)
+  .form-fields
+  :is(input, select, textarea):focus {
+  border-bottom-color: var(--ku-form-active);
+  box-shadow: 0 1px 0 var(--ku-form-active);
+}
+html:not(:has(.network-shell))
+  :is(.editor, .care-project-modal)
+  :is(footer, .editor-actions) {
+  border: 0;
+  gap: 10px;
+}
+html:not(:has(.network-shell))
+  :is(.editor, .care-project-modal)
+  :is(footer, .editor-actions)
+  > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 46px;
+  white-space: normal;
+  border-radius: var(--ku-radius-pill);
+}
+html:not(:has(.network-shell))
+  :is(
+    .icon-button,
+    .care-project-modal-close,
+    .care-file-header-button,
+    .work-task-tools .icon-button
+  ) {
+  border-radius: 50%;
+}
+html:not(:has(.network-shell))
+  :is(.badge, .care-task-tag, .social-status-pill, .count) {
+  border: 0;
+  border-radius: var(--ku-radius-pill);
+  font-weight: 400;
+}
+html:not(:has(.network-shell)) .tabs {
+  border: 0;
+  background: var(--ku-well);
+  padding: 4px;
+  gap: 4px;
+  border-radius: 30px;
+}
+html:not(:has(.network-shell)) .tabs button {
+  border: 0;
+  border-radius: 25px;
+  min-height: 38px;
+  padding: 9px 15px;
+}
+html:not(:has(.network-shell)) .tabs button.active {
+  background: var(--ku-primary);
+  color: var(--ku-on-primary);
+}
+html:not(:has(.network-shell)) .kanban-column {
+  background: var(--ku-well);
+  border: 0;
+  border-radius: var(--ku-radius-card);
+  padding: 11px;
+}
+html:not(:has(.network-shell)) .kanban-column > header {
+  padding: 8px 7px 17px;
+}
+html:not(:has(.network-shell)) .kanban-stack {
+  gap: 11px;
+}
+html:not(:has(.network-shell)) .kanban-card {
+  border: 0;
+  border-radius: var(--ku-radius-project);
+  padding: 18px 15px;
+  min-height: 89px;
+}
+html:not(:has(.network-shell))
+  :is(.kanban-card, .project-card, .quick-panel, .care-summary-tool):hover {
+  background: var(--ku-panel-hover);
+}
+html:not(:has(.network-shell)) :is(.project-card, .care-project-row) {
+  border-radius: var(--ku-radius-project);
+}
+html:not(:has(.network-shell)) .loose-tasks {
+  padding: 24px 23px;
+}
+html:not(:has(.network-shell)) :is(.record-list, .calendar-grid) {
+  border: 0;
+}
+html:not(:has(.network-shell)) .section-card .record-list {
+  background: transparent;
+}
+html:not(:has(.network-shell)) .calendar-grid {
+  background: var(--ku-panel);
+  gap: 5px;
+  padding: 10px;
+}
+html:not(:has(.network-shell)) .calendar-day {
+  background: var(--ku-well);
+  border: 0;
+  border-radius: 11px;
+}
+html:not(:has(.network-shell)) .calendar-day.outside {
+  background: transparent;
+}
+html:not(:has(.network-shell)) .weekday {
+  border: 0;
+}
+html:not(:has(.network-shell)) .today .day-number {
+  background: var(--ku-primary);
+  color: var(--ku-on-primary);
+}
+html:not(:has(.network-shell)) table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+html:not(:has(.network-shell)) th {
+  background: transparent;
+  color: var(--ku-muted);
+  font-size: 11px;
+  font-weight: 400;
+  text-align: left;
+  padding: 12px 10px;
+}
+html:not(:has(.network-shell)) td {
+  padding: 15px 10px;
+  border-bottom: 1px solid var(--ku-line);
+}
+html:not(:has(.network-shell)) tbody tr:hover {
+  background: var(--ku-well);
+}
+html:not(:has(.network-shell)) .karma-rich-editor {
+  background: var(--ku-form-block);
+  border: 0;
+  border-radius: 18px;
+}
+html:not(:has(.network-shell)) .karma-rich-toolbar {
+  opacity: 1;
+}
+html:not(:has(.network-shell)) .karma-rich-content a,
+html:not(:has(.network-shell)) .karma-rich-toolbar button[aria-pressed="true"] {
+  color: var(--ku-focus);
+}
+html:not(:has(.network-shell)) .social-media-drop {
+  background: var(--ku-form-block);
+  border: 0;
+  border-radius: 18px;
+}
+html:not(:has(.network-shell)) .social-drive-primary {
+  background: var(--ku-primary);
+  color: var(--ku-on-primary);
+}
+html:not(:has(.network-shell)) .social-format-select {
+  color: var(--ku-ink);
+}
+html:not(:has(.network-shell)) .ku-theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 24px;
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ku-panel);
+  color: var(--ku-ink);
+  backdrop-filter: blur(20px);
+}
+html:not(:has(.network-shell)) .ku-theme-toggle:hover {
+  background: var(--ku-panel-hover);
+  opacity: 1;
+}
+html:not(:has(.network-shell)) .topbar {
+  padding-right: 84px;
+}
+html:not(:has(.network-shell)) .workspace-name {
+  font-size: 14px;
+  letter-spacing: -0.3px;
+}
+html:not(:has(.network-shell)) .karma-mobile-page .karma-mobile-brand {
+  filter: brightness(0);
+}
+html:not(:has(.network-shell))[data-theme="dark"]
+  .karma-mobile-page
+  .karma-mobile-brand {
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 760px) {
+  html:not(:has(.network-shell)) .ku-theme-toggle {
+    top: 10px;
+    right: 12px;
+  }
+  html:not(:has(.network-shell)) .topbar {
+    padding-right: 68px;
+  }
+  html:not(:has(.network-shell)) .karma-mobile-page .topbar {
+    padding-right: 68px;
+  }
+  html:not(:has(.network-shell)) main {
+    padding: 20px 12px;
+  }
+  html:not(:has(.network-shell)) :is(.page-heading, .section-header) {
+    flex-wrap: wrap;
+  }
+  html:not(:has(.network-shell)) .page-heading h1 {
+    font-size: 36px;
+  }
+  html:not(:has(.network-shell)) .editor form,
+  html:not(:has(.network-shell)) .editor:not(.work-task-editor) form,
+  html:not(:has(.network-shell)) .editor.work-task-editor form {
+    padding: 22px;
+  }
+  html:not(:has(.network-shell))
+    :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
+  html:not(:has(.network-shell))
+    .editor:not(.work-task-editor)
+    .form-fields
+    :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  html:not(:has(.network-shell)) :is(.editor, .care-project-modal) {
+    max-height: calc(100dvh - 24px);
+    overscroll-behavior: contain;
+  }
+  html:not(:has(.network-shell)) .social-field-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  html:not(:has(.network-shell))
+    :is(.editor, .care-project-modal)
+    :is(footer, .editor-actions) {
+    flex-wrap: wrap;
+  }
+  html:not(:has(.network-shell))
+    :is(.editor, .care-project-modal)
+    :is(footer, .editor-actions)
+    > button {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html:not(:has(.network-shell))) *,
+  :where(html:not(:has(.network-shell))) *::before,
+  :where(html:not(:has(.network-shell))) *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Client-facing Social uses the same theme without changing portal permissions. */
+html:not(:has(.network-shell)) .client-portal {
+  background: transparent;
+  color: var(--ku-ink);
+  font-family: var(--ku-font);
+}
+html:not(:has(.network-shell)) .client-portal aside {
+  background: var(--ku-modal);
+  backdrop-filter: blur(20px);
+}
+html:not(:has(.network-shell)) .client-portal main {
+  padding-top: 76px;
+}
+html:not(:has(.network-shell)) .client-portal :is(button, .portal-type-tag) {
+  border-radius: var(--ku-radius-pill);
+}
+html:not(:has(.network-shell))
+  :is(.portal-login, .client-portal article, .portal-overlay section) {
+  background: var(--ku-modal);
+  backdrop-filter: blur(20px);
+  border: 0;
+  border-radius: var(--ku-radius-modal);
+  box-shadow: none;
+}
+html:not(:has(.network-shell)) .portal-overlay {
+  background: var(--ku-backdrop);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+html:not(:has(.network-shell)) .client-portal :is(input, textarea) {
+  background: transparent;
+  color: var(--ku-ink);
+  border: 0;
+  border-bottom: 1px solid var(--ku-form-line);
+  border-radius: 0;
+}
+html:not(:has(.network-shell)) .client-portal aside img,
+html:not(:has(.network-shell)) .portal-login img {
+  filter: brightness(0);
+}
+html:not(:has(.network-shell))[data-theme="dark"] .client-portal aside img,
+html:not(:has(.network-shell))[data-theme="dark"] .portal-login img {
+  filter: brightness(0) invert(1);
+}
+
+/* Compact inline actions keep their geometry; main actions use the 44px target. */
+html:not(:has(.network-shell))
+  :is(
+    .icon-button,
+    .text-button,
+    .loose-task-open,
+    .work-task-add,
+    .social-add-url,
+    .karma-contact-main,
+    .social-calendar-entry,
+    .calendar-event,
+    .karma-rich-toolbar button
+  ) {
+  min-height: 0;
+}
+@media (max-width: 760px) {
+  html:not(:has(.network-shell))
+    :is(.record-actions .icon-button, .karma-rich-toolbar button) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+html:not(:has(.network-shell)) .portal-grid .chip,
+html:not(:has(.network-shell)) .client-portal .portal-row .portal-type-tag {
+  background: var(--ku-format-post);
+  color: var(--ku-ink);
+}
+html:not(:has(.network-shell)) .portal-grid .chip.carousel,
+html:not(:has(.network-shell))
+  .client-portal
+  .portal-row
+  .portal-type-tag.carousel {
+  background: var(--ku-format-carousel);
+  color: var(--ku-ink);
+}
+html:not(:has(.network-shell)) .portal-grid .chip.reel,
+html:not(:has(.network-shell))
+  .client-portal
+  .portal-row
+  .portal-type-tag.reel {
+  background: var(--ku-format-reel);
+  color: var(--ku-ink);
+}
+html:not(:has(.network-shell)) .portal-grid .chip.story,
+html:not(:has(.network-shell))
+  .client-portal
+  .portal-row
+  .portal-type-tag.story {
+  background: var(--ku-format-story);
+  color: var(--ku-ink);
+}
+html:not(:has(.network-shell)) .portal-legend span:before {
+  background: var(--ku-post-dot);
+}
+html:not(:has(.network-shell)) .portal-legend .carousel:before {
+  background: var(--ku-carousel-dot);
+}
+html:not(:has(.network-shell)) .portal-legend .reel:before {
+  background: var(--ku-reel-dot);
+}
+html:not(:has(.network-shell)) .portal-legend .story:before {
+  background: var(--ku-story-dot);
+}
+
+/* Reserve the theme control's space without covering portal navigation actions. */
+@media (max-width: 900px) {
+  html:not(:has(.network-shell))
+    .client-portal
+    :is(aside, aside:hover, aside:focus-within) {
+    padding-right: 68px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Recent main features retain their behavior and compact layout. */
+html:not(:has(.network-shell)) .work-journal--minimal .karma-rich-editor {
+  background: transparent;
+  border-radius: 0;
+}
+html:not(:has(.network-shell)) .attachment-preview {
+  background: var(--ku-modal);
+  backdrop-filter: blur(20px);
+  border: 0;
+}
+html:not(:has(.network-shell)) .attachment-text-preview {
+  background: var(--ku-solid);
+  color: var(--ku-ink);
+}

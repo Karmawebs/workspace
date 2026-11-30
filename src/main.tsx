@@ -1,3 +1,5 @@
+import { ThemeToggle } from "./design-system/ThemeToggle";
+import "./design-system/components.css";
 import React, { Component, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
@@ -5,12 +7,14 @@ import "./work-v2.css";
 import "./care-workspace.css";
 import "./work-task-editor.css";
 import "./social-calendar.css";
+import "./design-system/exclusions.css";
 class ErrorBoundary extends Component<{ children: ReactNode },{ error: string }> {
   state = { error: "" };
   static getDerivedStateFromError(error: Error) { return { error: error.message }; }
   render() { return this.state.error ? <div className="auth-page"><div className="card auth-card"><h1>No se pudo abrir Workspace</h1><p role="alert">{this.state.error}</p><button onClick={() => location.reload()}>Reintentar</button></div></div> : this.props.children; }
 }
-const root = createRoot(document.getElementById("root")!);
+const reactRoot = createRoot(document.getElementById("root")!);
+const root = { render: (content: ReactNode) => reactRoot.render(<>{content}<ThemeToggle/></>) };
 if(/^\/portal\/?$/.test(location.pathname)){
   import("./portal/ClientPortal").then(({ClientPortal})=>root.render(<ErrorBoundary><ClientPortal/></ErrorBoundary>));
 } else if(location.pathname === "/social/instagram/callback"){

@@ -1,0 +1,313 @@
+/* Compatibility boundary only: preserve the deployed Network shell at a00651b. No Network feature or backend changes. Remove when Network adopts Karma UI. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@300;400;500;600;650;700;750;800&display=swap");
+html:has(.network-shell) {
+  --canvas: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #f6f6f7;
+  --surface-hover: #f1f1f3;
+  --ink: #202124;
+  --ink-secondary: #55565e;
+  --muted: #74757e;
+  --placeholder: #93949c;
+  --line: #e9e9ec;
+  --line-soft: #f0f0f2;
+  --line-control: #dedee3;
+  --line-hover: #cfcfd6;
+  --accent-ink: #78618d;
+  --accent-surface: #f3f0f7;
+  --accent-line: #b2a0c4;
+  --focus-ring: 0 0 0 3px #89729f14;
+  --positive-ink: #5c7162;
+  --positive-surface: #f1f5f2;
+  --warning-ink: #86734f;
+  --warning-surface: #f8f5ef;
+  --danger-ink: #a25560;
+  --danger-surface: #fbf4f4;
+  --danger-line: #efdee1;
+  --rail-bg: #151515;
+  --rail-active: #252525;
+  --rail-line: #2b2b2d;
+  --rail-ink: #a6a6ad;
+  --radius-sm: 5px;
+  --radius-control: 7px;
+  --radius-card: 10px;
+  --radius-dialog: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --font-body: "DM Sans", sans-serif;
+  --font-heading: Manrope, sans-serif;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-label: 13px;
+  --text-body: 14px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-label: 550;
+  --weight-heading: 650;
+  --leading-body: 1.6;
+  --leading-heading: 1.3;
+  --shadow-card: none;
+  --shadow-dialog: 0 16px 56px #17171c14;
+  --shadow-rail: 12px 0 32px #00000014;
+  --control-padding: 11px 16px;
+  --field-padding: 11px 12px;
+  --motion-fast: 150ms;
+}
+html:where(:has(.network-shell)) body {
+  min-height: revert;
+  background: revert;
+  background-size: revert;
+  background-attachment: revert;
+}
+html:where(:has(.network-shell)) button {
+  background: var(--ink);
+  color: #fff;
+  min-height: revert;
+}
+html:where(:has(.network-shell)) button:hover {
+  background: var(--ink-secondary);
+  opacity: revert;
+}
+html:where(:has(.network-shell)) input,
+html:where(:has(.network-shell)) select,
+html:where(:has(.network-shell)) textarea {
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  outline: none;
+  border-bottom: 1px solid var(--line-control);
+  min-height: revert;
+}
+html:where(:has(.network-shell)) h1 {
+  font-size: 32px;
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.035em;
+  line-height: var(--leading-heading);
+}
+html:where(:has(.network-shell)) h2 {
+  font-size: 22px;
+}
+html:where(:has(.network-shell)) h3 {
+  font-size: 16px;
+  font-weight: revert;
+}
+html:where(:has(.network-shell)) .lucide {
+  stroke-width: 1.65;
+}
+html:where(:has(.network-shell)) .card {
+  border: 1px solid var(--line);
+  transition: revert;
+}
+html:where(:has(.network-shell)) .topbar {
+  border-bottom: 1px solid var(--line);
+  padding: 0 42px;
+  background: #ffffffb3;
+}
+html:where(:has(.network-shell)) main {
+  padding: 36px 42px;
+}
+html:where(:has(.network-shell)) .count {
+  font:
+    500 12px "DM Sans",
+    sans-serif;
+}
+html:where(:has(.network-shell)) .stats-grid strong {
+  font:
+    700 27px Manrope,
+    sans-serif;
+}
+html:where(:has(.network-shell)) .editor::backdrop {
+  background: #17171c40;
+  backdrop-filter: blur(2px);
+}
+html:where(:has(.network-shell)) .auth-page {
+  background: var(--canvas);
+}
+html:where(:has(.network-shell)) .urgency-red {
+  --light-color: #ff5f57;
+}
+html:where(:has(.network-shell)) .urgency-yellow {
+  --light-color: #febc2e;
+}
+html:where(:has(.network-shell)) .urgency-green {
+  --light-color: #28c840;
+}
+@media (min-width: 1600px) {
+  html:where(:has(.network-shell)) main {
+    padding-top: 45px;
+  }
+}
+@media (max-width: 1150px) {
+  html:where(:has(.network-shell)) main {
+    padding: 28px;
+  }
+}
+@media (max-width: 1150px) {
+  html:where(:has(.network-shell)) .topbar {
+    padding: 0 28px;
+  }
+}
+@media (max-width: 1150px) {
+  html:where(:has(.network-shell)) .auth-page {
+    gap: 45px;
+  }
+}
+@media (max-width: 760px) {
+  html:where(:has(.network-shell)) .topbar {
+    height: 64px;
+    padding: 0 18px;
+    justify-content: flex-start;
+    gap: 9px;
+  }
+}
+@media (max-width: 760px) {
+  html:where(:has(.network-shell)) main {
+    padding: 24px 18px;
+  }
+}
+@media (max-width: 760px) {
+  html:where(:has(.network-shell)) .auth-page {
+    padding: 20px;
+  }
+}
+html:where(:has(.network-shell)) .main-shell {
+  margin-left: 76px;
+}
+html:where(:has(.network-shell)) .workspace-sidebar {
+  width: 76px;
+  padding: 20px 14px 16px;
+  background: var(--rail-bg);
+  border-right: 1px solid var(--rail-line);
+}
+html:where(:has(.network-shell)) .rail-brand,
+html:where(:has(.network-shell)) .rail-row,
+html:where(:has(.network-shell)) .rail-account {
+  grid-template-columns: 47px minmax(0, 1fr);
+}
+html:where(:has(.network-shell)) .rail-brand {
+  color: white;
+}
+html:where(:has(.network-shell)) .rail-icon {
+  width: 47px;
+}
+html:where(:has(.network-shell)) .rail-brand img {
+  display: block;
+  width: 40px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  object-fit: revert;
+}
+html:where(:has(.network-shell)) .workspace-sidebar .rail-row {
+  height: 42px;
+  min-height: 42px;
+  background: transparent;
+}
+html:where(:has(.network-shell)) .workspace-sidebar .rail-apps .rail-row {
+  height: 32px;
+  min-height: 32px;
+}
+html:where(:has(.network-shell)) .workspace-sidebar .rail-row:hover,
+html:where(:has(.network-shell)) .workspace-sidebar .rail-row.active,
+html:where(:has(.network-shell)) .workspace-sidebar .rail-row.selected {
+  color: white;
+}
+html:where(:has(.network-shell)) .workspace-sidebar .rail-add {
+  grid-template-columns: 45px minmax(0, 1fr);
+}
+html:where(:has(.network-shell)) .rail-account {
+  grid-template-columns: 47px 118px 34px;
+}
+html:where(:has(.network-shell)) .rail-avatar {
+  color: white;
+}
+html:where(:has(.network-shell)) .rail-user strong {
+  color: white;
+}
+html:where(:has(.network-shell)) .rail-signout:hover,
+html:where(:has(.network-shell)) .rail-close:hover {
+  color: white;
+}
+@media (min-width: 761px) {
+  html:where(:has(.network-shell)) .workspace-sidebar:has(:focus-visible) {
+    background: var(--rail-bg);
+    backdrop-filter: revert;
+  }
+}
+@media (min-width: 761px) {
+  html:where(:has(.network-shell)) .mobile-only-topbar {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (hover: hover) {
+  html:where(:has(.network-shell)) .workspace-sidebar:hover {
+    background: var(--rail-bg);
+    backdrop-filter: revert;
+  }
+}
+@media (max-width: 760px) {
+  html:where(:has(.network-shell)) .workspace-sidebar {
+    background: var(--rail-bg);
+    backdrop-filter: revert;
+  }
+}
+@media (min-width: 761px) {
+  html:where(:has(.network-shell)) .workspace-sidebar:has(:focus-visible) {
+    width: 228px;
+    box-shadow: var(--shadow-rail);
+  }
+}
+@media (min-width: 761px) {
+  html:where(:has(.network-shell)) .mobile-only-topbar {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (hover: hover) {
+  html:where(:has(.network-shell)) .workspace-sidebar:hover {
+    width: 228px;
+    box-shadow: var(--shadow-rail);
+  }
+}
+@media (max-width: 760px) {
+  html:where(:has(.network-shell)) .main-shell {
+    margin-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  html:where(:has(.network-shell)) .workspace-sidebar {
+    width: 240px;
+    max-width: calc(100vw - 40px);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.22s ease,
+      visibility 0.22s;
+  }
+}
+@media (max-width: 760px) {
+  html:where(:has(.network-shell)) .rail-brand {
+    margin-top: 24px;
+  }
+}
+html:has(.network-shell) {
+  color-scheme: light;
+}
+body:has(.network-shell) .ku-theme-toggle {
+  display: none;
+}
+html:where(:has(.network-shell)) .rail-brand .rail-icon {
+  height: 100%;
+  border-radius: 0;
+  background: transparent;
+}
+html[data-theme="dark"]:has(.network-shell) .rail-brand img {
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 760px) {
+  html:where(:has(.network-shell)) .main-shell {
+    margin-left: 0;
+  }
+}

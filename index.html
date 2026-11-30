@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#171923" />
     <link rel="apple-touch-icon" sizes="180x180" href="/brand-icon-v4-180.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem("karma-ui-theme") === "dark" ? "dark" : "light"; } catch {}
+      document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === "dark" ? "#14161b" : "#dde1e6";
+    </script>
     <title>Karma Workspace</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/brand-icon-v4-32.png" />
   </head>

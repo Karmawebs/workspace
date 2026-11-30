@@ -42,16 +42,9 @@
 /* New controls are absent from the desktop layout. */
 .karma-quick-task,.karma-mobile-brand,.karma-mobile-restore{display:none}
 @media(max-width:760px){
-  .karma-mobile-page{
-    --canvas:#080808;--surface:#141414;--surface-subtle:#202020;--surface-hover:#282828;
-    --ink:#f5f5f5;--ink-secondary:#d0d0d0;--muted:#aaa;--placeholder:#929292;
-    --line:#2b2b2b;--line-soft:#242424;--line-control:#3b3b3b;--line-hover:#555;
-    --card:#141414;--border:#303030;--accent-ink:#c9b8db;--accent-line:#b2a0c4;
-    --danger-surface:#321b20;--danger-ink:#ffb9c4;--danger-line:#63343f;
-    background:var(--canvas);color:var(--ink);min-height:100dvh;color-scheme:dark;
-  }
-  .karma-mobile-page .main-shell{background:var(--canvas);min-width:0}
-  .karma-mobile-page .topbar{height:auto;min-height:76px;background:var(--canvas);border:0;padding:calc(12px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 12px max(18px,env(safe-area-inset-left));gap:12px}
+  .karma-mobile-page{color:var(--ink);min-height:100dvh}
+  .karma-mobile-page .main-shell{background:transparent;min-width:0}
+  .karma-mobile-page .topbar{height:auto;min-height:76px;background:transparent;border:0;padding:calc(12px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 12px max(18px,env(safe-area-inset-left));gap:12px}
   .karma-mobile-page .karma-mobile-brand{display:block;object-fit:contain}
   .karma-mobile-page .topbar .mobile-menu{order:3;margin-left:auto;width:44px;height:44px;color:var(--ink)}
   .karma-mobile-page .topbar .workspace-name{display:none}
@@ -75,9 +68,9 @@
   .karma-mobile-page .compact-record .record-actions>.icon-button:not(.danger){display:none}
   .karma-mobile-page .compact-record .record-actions>.danger{width:44px;height:44px;min-width:44px;padding:12px}
   .karma-mobile-page .karma-quick-task{display:block;margin-top:16px;scroll-margin-bottom:24px}
-  .karma-mobile-page .karma-quick-task form{display:flex;gap:8px;padding:6px;background:#202020;border:1px solid #383838;border-radius:13px}
+  .karma-mobile-page .karma-quick-task form{display:flex;gap:8px;padding:6px;background:var(--ku-well);border:1px solid var(--ku-line);border-radius:13px}
   .karma-mobile-page .karma-quick-task input{flex:1;width:0;border:0;background:transparent;font-size:16px;padding:10px 8px;min-height:44px}
-  .karma-mobile-page .karma-quick-task button{width:44px;min-height:44px;padding:10px;border-radius:9px;background:#e7e2ec;color:#151217;flex-shrink:0}
+  .karma-mobile-page .karma-quick-task button{width:44px;min-height:44px;padding:10px;border-radius:9px;background:var(--ku-primary);color:var(--ku-on-primary);flex-shrink:0}
   .karma-mobile-page .karma-task-archive{margin-top:8px}
   .karma-mobile-page .karma-task-archive-toggle{font-size:13px;font-weight:500;min-height:48px;color:var(--muted)}
   .karma-mobile-page .karma-task-archive-toggle:hover{background:transparent;color:var(--ink)}
@@ -98,7 +91,7 @@
   .karma-mobile-page .care-file-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .karma-mobile-page .karma-contacts-grid{grid-template-columns:minmax(0,1fr)}
   .karma-mobile-page .karma-contact-form-row{grid-template-columns:minmax(0,1fr)}
-  .karma-mobile-page .karma-contact-actions>button:not(.secondary){background:#e7e2ec;color:#151217}
+  .karma-mobile-page .karma-contact-actions>button:not(.secondary){background:var(--ku-primary);color:var(--ku-on-primary)}
   .karma-mobile-page .karma-contact-main{min-width:0;overflow-wrap:anywhere}
   .karma-mobile-page :is(input,select,textarea){font-size:16px}
   .karma-mobile-page .editor.work-task-editor form,.karma-mobile-page .editor form{padding:16px}
@@ -109,7 +102,7 @@
   .karma-mobile-page .work-task-attachments>div{min-width:0;flex-wrap:wrap}
   .karma-mobile-page .work-task-attachments a{overflow-wrap:anywhere;min-width:0;flex:1}
   .karma-mobile-page .editor footer{flex-wrap:wrap;gap:8px}
-  .karma-mobile-page .editor footer button{min-height:44px;background:#303030;color:var(--ink)}
+  .karma-mobile-page .editor footer button{min-height:44px;background:var(--ku-panel);color:var(--ink)}
   .karma-mobile-page .karma-mobile-restore{display:inline-flex}
   .karma-mobile-page .karma-file-preview{padding:8px;position:fixed;z-index:100}
   .karma-mobile-page .karma-file-preview-card{width:100%;padding:12px;background:var(--surface)}
@@ -126,7 +119,7 @@
   }
   .karma-mobile-page .karma-quick-task{margin-top:24px}
   .karma-mobile-page .karma-quick-task form{
-    background:transparent;border:0;border-bottom:1px solid #494949;
+    background:transparent;border:0;border-bottom:1px solid var(--ku-form-line);
     border-radius:0;padding:0 0 7px;gap:12px;
   }
   .karma-mobile-page .karma-quick-task input{

@@ -15,11 +15,11 @@
 .care-site-health__track{height:7px;border-radius:999px;background:var(--surface-subtle);overflow:hidden}
 .care-site-health__track span{display:block;height:100%;border-radius:inherit;transition:width .25s ease,background .2s ease}
 .care-site-health small{display:block;margin-top:6px;font-size:10px}
-.care-site-health--good .care-site-health__track span{background:#A8D5B2}
-.care-site-health--good small{color:#4F7D59}
-.care-site-health--warning .care-site-health__track span{background:#E8CD72}
-.care-site-health--warning small{color:#8A6A16}
-.care-site-health--danger .care-site-health__track span{background:#E7A5A5}
-.care-site-health--danger small{color:#A94A4A}
+.care-site-health--good .care-site-health__track span{background:var(--ku-success-bg)}
+.care-site-health--good small{color:var(--ku-success)}
+.care-site-health--warning .care-site-health__track span{background:var(--ku-warning-bg)}
+.care-site-health--warning small{color:var(--ku-warning)}
+.care-site-health--danger .care-site-health__track span{background:var(--ku-danger-bg)}
+.care-site-health--danger small{color:var(--ku-danger)}
 .care-site-health--neutral .care-site-health__track span{background:var(--line)}
 @media(max-width:850px){.care-site-record{grid-template-columns:1fr auto;gap:14px 18px}.care-site-record .record-title{grid-column:1}.care-site-record .record-actions{grid-column:2;grid-row:1}.care-site-health{grid-column:1/-1;grid-row:2;max-width:none}}

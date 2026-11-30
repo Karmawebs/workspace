@@ -1,5 +1,20 @@
 # KARMA WORKSPACE — CURRENT STATE
 
+## Karma UI V1.0 — publicación autorizada, 2026-11-30
+
+Diseño aprobado por el usuario. Rama `codex/karma-ui-v1` integrada con main
+`a00651b557fa7d72c386ebb1d40ce2a27ccc544f`, punto de retorno previo al despliegue.
+Work, Social/portal, Care y Karma comparten tokens/tema persistente. Network y Money
+excluidos: se preserva el estilo previo de Network con una frontera CSS verificada.
+Orden de tareas, adjuntos, diarios, Drive, Instagram y avisos recientes conservados.
+
+173 tests y build/TypeScript correctos. Backend saludable; Drive 2/2 e Instagram
+4/4 conectados, sync sin errores, Care 2/2 con actividad reciente y SMTP sin cola
+fallida/pendiente. Solo consultas de lectura: sin cambios de datos, migraciones,
+permisos, funciones, credenciales ni colas. Detalle y reversión: KARMA_UI_RELEASE.md.
+Vista de pruebas: `npm run dev:ui`. Verificación pública pendiente del merge/CI;
+se registrará en la entrega. Safari/iPhone físico sigue fuera de la cobertura.
+
 ## Network — 2026-11-30
 
 Módulo nativo de seis secciones, tema negro acotado y navegación compacta compartida.
