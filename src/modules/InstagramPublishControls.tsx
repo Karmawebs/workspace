@@ -222,7 +222,7 @@ export function InstagramPublishControls({
   const current =
     media?.items === items && media?.format === format ? media : undefined;
   const manualOnly =
-    !!current?.error && current.error.includes("proporción entre 4:5");
+    !!current?.error && current.error.includes("proporción entre 3:4");
   const problem = !account
     ? accountError ||
       "Selecciona un proyecto con una cuenta de Instagram conectada."

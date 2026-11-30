@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { InstagramActions } from "./InstagramConnection";
+import { SocialDriveConnection } from "./SocialDriveConnection";
+import { InstagramActions, InstagramAccountType } from "./InstagramConnection";
 import { Link2, X } from "lucide-react";
 import { db } from "../lib/supabase";
 import {
@@ -11,7 +12,10 @@ import {
 } from "./socialPlatforms";
 import "./social-connections.css";
 
-type Account = SocialAccount & { kw_projects: { name: string } | null };
+type Account = SocialAccount & {
+  account_type: string | null;
+  kw_projects: { name: string } | null;
+};
 function useAccounts(workspaceId: string, projectId?: string) {
   const [result, setResult] = useState<{ rows?: Account[]; error?: string }>(
     {},
@@ -28,7 +32,7 @@ function useAccounts(workspaceId: string, projectId?: string) {
         let query = db
           .from("kw_social_platform_connections")
           .select(
-            "id,project_id,platform,external_account_id,username,status,expires_at,connected_at,authorized_scopes,kw_projects!inner(name)",
+            "id,project_id,platform,external_account_id,username,status,expires_at,connected_at,authorized_scopes,account_type,kw_projects!inner(name)",
           )
           .eq("workspace_id", workspaceId);
         if (projectId) query = query.eq("project_id", projectId);
@@ -37,7 +41,7 @@ function useAccounts(workspaceId: string, projectId?: string) {
           .range(offset, offset + pageSize - 1)
           .abortSignal(controller.signal);
         if (error) throw error;
-        rows.push(...data);
+        rows.push(...data.filter((account) => account.platform !== "tiktok"));
         if (data.length < pageSize) break;
       }
       if (active) setResult({ rows });
@@ -65,6 +69,14 @@ function AccountDetails({
     <div className="social-account">
       <strong>@{account.username.replace(/^@/, "")}</strong>
       <span>{accountState(account)}</span>
+      {account.platform === "instagram" && accountState(account) === "Conectada" && (
+        <InstagramAccountType
+          projectId={account.project_id}
+          connectionId={account.id}
+          accountType={account.account_type}
+          reload={reload}
+        />
+      )}
       <details>
         <summary>Gestionar cuenta</summary>
         <dl>
@@ -113,7 +125,7 @@ function Accounts({
   if (projectId)
     return (
       <div className="social-platforms">
-        {(Object.keys(platforms) as Platform[]).map((platform) => {
+        {(["instagram", "facebook"] as Platform[]).map((platform) => {
           const accounts = rows.filter((a) => a.platform === platform);
           const available = platform === "instagram";
           return (
@@ -138,6 +150,15 @@ function Accounts({
             </section>
           );
         })}
+        <section>
+          <h3>Google Drive</h3>
+          <SocialDriveConnection
+            key={projectId}
+            projectId={projectId}
+            onChange={() => {}}
+            showStatus
+          />
+        </section>
       </div>
     );
   if (!rows.length)
@@ -146,8 +167,8 @@ function Accounts({
         <Link2 size={26} aria-hidden="true" />
         <h2>Todavía no hay cuentas vinculadas</h2>
         <p>
-          Las cuentas de Instagram, Facebook y TikTok aparecerán aquí agrupadas
-          por proyecto.
+          Las cuentas de Instagram y Facebook aparecerán aquí agrupadas por
+          proyecto.
         </p>
       </div>
     );

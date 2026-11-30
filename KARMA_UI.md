@@ -1,8 +1,8 @@
 # Karma UI V1.0 — revisión visual
 
 Rama: `codex/karma-ui-v1`. Alcance: Work, Social (incluido portal), Care y Karma.
-Money queda fuera. Network se pospone por indicación del usuario: su implementación
-se está realizando en otra conversación.
+Money queda fuera. Network ya está en main y se excluye expresamente de esta publicación.
+Su presentación anterior queda preservada mediante `design-system/exclusions.css`.
 
 ## Referencias y auditoría
 
@@ -58,7 +58,7 @@ conservan la configuración normal; no incorporan el cliente simulado.
 
 - TypeScript y `npm run build`: correctos. Continúa el aviso de tamaño del bundle
   principal; no se ha modificado la arquitectura de carga en este rediseño.
-- `npm test`: 130 pruebas correctas (127 existentes + 3 de tema).
+- `npm test`: 173 pruebas correctas tras incorporar las novedades de main.
 - Matriz de navegador reproducible en `tests/browser/karma-ui.mjs`: 13 rutas,
   Light/Dark, anchos 1440/768/390/320; comprueba desbordamiento, errores y capturas.
   Incluye además edición de una tarea en memoria, persistencia tras recargar,
@@ -71,5 +71,5 @@ productivas). Puede indicarse su módulo con `PLAYWRIGHT_MODULE`; las capturas s
 escriben en `QA_SCREENSHOT_DIR` o `/tmp/karma-ui-review`.
 
 No se han modificado bases de datos, migraciones, funciones de servidor, permisos,
-conexiones o lógica de negocio. No se ha fusionado a main ni desplegado.
-Siguiente paso: validación visual del usuario antes de cualquier publicación.
+conexiones o lógica de negocio. La publicación ha sido autorizada; seguimiento y punto de retorno en KARMA_UI_RELEASE.md.
+El diseño ha sido aprobado por el usuario.

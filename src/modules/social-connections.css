@@ -33,3 +33,35 @@
 .social-account summary {
   cursor: pointer;
 }
+.social-drive-status {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.social-drive-status a {
+  text-decoration: none;
+  margin: 0 6px 6px 0;
+}
+.social-platforms .social-drive-connection {
+  display: block;
+}
+.social-platforms .social-drive-folder-list {
+  max-height: 250px;
+  overflow: auto;
+}
+
+.social-account-type {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.35rem 0;
+}
+.social-account-type label {
+  display: grid;
+  gap: 0.35rem;
+}
+.social-account-type select {
+  max-width: 100%;
+  width: 100%;
+}
+.social-account-type button {
+  justify-self: start;
+}

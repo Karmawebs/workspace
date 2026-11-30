@@ -29,6 +29,26 @@ export async function handler(req: Request) {
       p_workspace: s.workspace,
       p_user: s.user,
     };
+    // Unified Login does not return account_type. Store an explicit owner/admin
+    // attestation without changing credentials, scopes, or scheduled content.
+    if (b.action === "setAccountType") {
+      if (!uuid(b.connectionId)) throw new Failure("INVALID_ACCOUNT", 400);
+      if (b.accountType !== "BUSINESS" && b.accountType !== "CREATOR")
+        throw new Failure("INVALID_ACCOUNT_TYPE", 400);
+      const { data, error } = await s.db
+        .from("kw_social_platform_connections")
+        .update({ account_type: b.accountType })
+        .eq("id", b.connectionId)
+        .eq("project_id", s.projectId)
+        .eq("workspace_id", s.workspace)
+        .eq("platform", "instagram")
+        .eq("status", "connected")
+        .select("id,account_type")
+        .maybeSingle();
+      if (error) throw error;
+      if (!data) throw new Failure("INVALID_ACCOUNT", 404);
+      return json({ accountType: data.account_type });
+    }
     if (b.action === "disconnect") {
       if (!uuid(b.connectionId)) throw new Failure("INVALID_ACCOUNT", 400);
       const { error } = await s.db.rpc("kw_disconnect_instagram", {

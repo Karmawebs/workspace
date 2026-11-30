@@ -1,17 +1,53 @@
 # KARMA WORKSPACE — CURRENT STATE
 
-## Karma UI V1.0 — revisión en rama, 2026-11-30
+## Karma UI V1.0 — publicación autorizada, 2026-11-30
 
-Rediseño de Work, Social/portal, Care y Karma en `codex/karma-ui-v1`.
-Tokens aprobados en `src/design-system`, alias compatibles y presentación común;
-selector global Light/Dark persistente, sin tema local independiente en Karma móvil.
-Core, rutas, datos, permisos e integraciones conservados. Network aplazado por
-indicación del usuario; Money excluido. Sin backend, migraciones, merge ni despliegue.
+Diseño aprobado por el usuario. Rama `codex/karma-ui-v1` integrada con main
+`a00651b557fa7d72c386ebb1d40ce2a27ccc544f`, punto de retorno previo al despliegue.
+Work, Social/portal, Care y Karma comparten tokens/tema persistente. Network y Money
+excluidos: se preserva el estilo previo de Network con una frontera CSS verificada.
+Orden de tareas, adjuntos, diarios, Drive, Instagram y avisos recientes conservados.
 
-Build/TypeScript y 130 tests correctos. Vista aislada de componentes reales con datos
-sintéticos mediante `npm run dev:ui` (localhost:5178); las ediciones son en memoria.
-Matriz visual y límites documentados en KARMA_UI.md. Pendiente validación del usuario;
-no publicar antes de su aprobación. Teclado/Safari en iPhone físico no verificados.
+173 tests y build/TypeScript correctos. Backend saludable; Drive 2/2 e Instagram
+4/4 conectados, sync sin errores, Care 2/2 con actividad reciente y SMTP sin cola
+fallida/pendiente. Solo consultas de lectura: sin cambios de datos, migraciones,
+permisos, funciones, credenciales ni colas. Detalle y reversión: KARMA_UI_RELEASE.md.
+Vista de pruebas: `npm run dev:ui`. Verificación pública pendiente del merge/CI;
+se registrará en la entrega. Safari/iPhone físico sigue fuera de la cobertura.
+
+## Network — 2026-11-30
+
+Módulo nativo de seis secciones, tema negro acotado y navegación compacta compartida.
+Contratos con líneas de hosting/dominios/correos/extras, una renovación por ciclo,
+histórico protegido y siguiente ciclo atómico. Fechas comerciales separadas de las
+técnicas. CRM consultado directamente en Money mediante puente autenticado de
+lectura; sin CRM nuevo ni facturas, movimientos o cobros generados.
+
+Backups previos guardados fuera de git. Importación contrastada: 78 referencias,
+5 alojamientos, 53 contratos, 56 servicios, 92 ciclos (47 históricos / 45 por verificar).
+Las 55 filas comerciales originales y sus 4.815 € se conservan; no representan deuda.
+Massein: un ciclo de 110 € con dos dominios independientes. 29 clientes vinculados
+por evidencia exacta y 24 por revisar; 12 costes de dominio desconocidos y una tarifa
+de hosting sin definir. Incidencias y fuentes originales conservadas.
+
+SQL transaccional, 170 pruebas frontend, revisión Chrome 1440/390/320, persistencia
+real de incidencia temporal y acceso al CRM verificados. Documentación técnica,
+límites, importador y rollback: `NETWORK.md`. Publicado en main/Cloudflare (PR #27);
+bundle servido contrastado y 18 vistas autenticadas de producción sin errores,
+incluido el puente real con Money y navegación por los otros cuatro módulos.
+
+## Social — Drive en Conexiones, 2026-11-27
+La ficha Social muestra Instagram, Facebook y Google Drive (TikTok oculto). Drive comparte el selector de Publicaciones y su raíz por proyecto: consulta estado/carpeta, acceso directo y cambio con los permisos existentes. Nueva acción de solo lectura status en social-drive-oauth, versión 8 activa; sin cambios de esquema ni reconexiones. Build, 150 pruebas frontend y escenario Edge simulado correctos. Pendiente comprobar UI autenticada tras despliegue.
+
+## Vista previa de adjuntos de tareas — 2026-11-27
+
+Editor Core compartido por Work, Social, Care y Karma: clic en adjunto guardado o local pendiente, modal independiente con descarga del original y cierre sin guardar ni cerrar la tarea. JPG/PNG y PDF (visor nativo), DOCX con renderizado local en sandbox sin servicios externos, DOC antiguo con extracción de texto en worker aislado y límite de tiempo; formatos restantes descargables. Descarga por la ruta Storage autenticada si existe, fallback a URL heredada solo cuando no hay ruta. Sin cambios de esquema, permisos ni datos. Reuniones Social que reutilizan el editor heredan el visor.
+
+Verificación: build y 147 pruebas automatizadas, render de un DOCX real y extracción de un DOC binario con el worker compilado. Pendiente comprobación del visor nativo en Safari móvil y sesión real de producción.
+
+## Instagram 3:4 — 2026-11-23
+
+Publicación inmediata de JPEG 1080×1440 (3:4) verificada de extremo a extremo en @karmawebs, sin recorte, desde Workspace Social mediante Meta Graph API. El validador compartido de frontend y Edge Function `social-instagram-publish` admite 3:4 a 1,91:1 para imágenes del feed. PR #21 fusionada; Edge Function Workspace v8 desplegada y activa. Se elimina el aviso experimental de la interfaz. La publicación programada aún requiere una prueba real de extremo a extremo; no asumir compatibilidad garantizada en todas las cuentas o futuros cambios de Meta.
 
 
 ## Atajos macOS — 2026-11-16
@@ -203,3 +239,9 @@ seis fichas con imágenes/copy/enlace; arrastre borrador 26→28 a las 19:00 y r
 selector móvil 28→29 a las 19:00 verificados. Borrador retirado; ningún envío real.
 Garden Nails: 175 medios importados, histórico todavía paginado sin errores.
 Detalles y límites en SOCIAL_INSTAGRAM_CALENDAR.md.
+
+## Workspace — orden manual de tareas, 2026-11-26
+
+El Core reutiliza `kw_tasks.sort_order` (ascendente; empate por creación descendente e ID), sin migraciones. El agarre funciona en listas de proyecto Work/Social/Care/Karma, tareas sueltas Work y archivo Karma, con puntero/táctil y flechas del teclado. Se mantienen filtros y estados; las escrituras afectan únicamente al orden y respetan workspace, app y revisión. Si falla una parte del guardado se avisa y se recarga desde servidor.
+
+Compilación y 140 pruebas frontend correctas, incluyendo arrastre simulado, persistencia en fixtures, filtros y Karma móvil. Pendiente comprobación autenticada en producción y dispositivo físico; el conector Supabase activo corresponde a otro proyecto.
