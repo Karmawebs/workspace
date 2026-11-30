@@ -446,12 +446,12 @@
   .nw-controls {
     gap: 8px;
   }
-  .nw-search {
+  .network .nw-search {
     flex-basis: 100%;
   }
   .nw-controls > select {
-    flex: 1;
-    min-width: 0;
+    flex: 1 1 140px;
+    min-width: 140px;
   }
   .nw-tabs {
     width: 100%;

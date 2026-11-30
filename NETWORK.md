@@ -106,6 +106,9 @@ based on notice days and issue dates; no outbound notification was enabled.
   errors; contract extras and CSV preview; read-only navigation of existing modules.
   Local CRM calls use the live response with a development-only CORS header in the
   browser test harness. Production uses the actual permitted origin.
+- Production verification: served JavaScript/CSS matched the tested build byte for
+  byte; all 18 authenticated views and four existing modules passed with the real
+  production CORS policy, no request interception and no JavaScript errors.
 - Physical iPhone/keyboard behavior is not claimed as tested.
 
 Deploy through Workspace `main` / Cloudflare Workers. Verify the served build and
