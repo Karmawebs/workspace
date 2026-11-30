@@ -1,0 +1,439 @@
+/* Shared component skin. Existing module CSS retains layout and behavior only.
+   html specificity also covers CSS loaded by lazy modules and portal dialogs. */
+html {
+  min-height: 100%;
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+html button {
+  transition: background-color var(--ku-hover) ease;
+}
+html :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ku-focus);
+  outline-offset: 3px;
+}
+html input:is([type="checkbox"], [type="radio"]) {
+  min-height: 0;
+  accent-color: var(--ku-primary);
+}
+html
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(
+        [type="hidden"]
+      ),
+    select,
+    textarea
+  ) {
+  color: var(--ku-ink);
+}
+html select,
+html .editor:not(.work-task-editor) .form-fields select,
+html .care-project-modal .editor-form select {
+  appearance: none;
+  background-image: var(--ku-arrow);
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  background-size: 16px;
+  padding-right: 25px;
+}
+html select option {
+  background: var(--ku-solid);
+  color: var(--ku-ink);
+}
+html :is(input, textarea)::placeholder {
+  color: var(--ku-placeholder);
+  opacity: 1;
+}
+html
+  :is(
+    .editor,
+    .editor.work-task-editor,
+    .editor:not(.work-task-editor),
+    .care-project-modal,
+    .karma-mobile-page .care-project-modal,
+    .karma-mobile-page dialog.editor,
+    .ig-confirm,
+    .social-connections-dialog,
+    .social-dashboard-modal,
+    .social-calendar-preview,
+    .karma-file-preview-card
+  ) {
+  background: var(--ku-modal);
+  color: var(--ku-ink);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 0;
+  border-radius: var(--ku-radius-modal);
+  box-shadow: none;
+}
+html dialog::backdrop,
+html .care-project-modal-backdrop,
+html .social-dashboard-backdrop {
+  background: var(--ku-backdrop);
+  backdrop-filter: blur(8px);
+}
+html .editor form,
+html .editor:not(.work-task-editor) form,
+html .editor.work-task-editor form {
+  padding: 27px 29px;
+}
+html :is(.editor, .care-project-modal) header h2 {
+  font-size: 22px;
+  letter-spacing: -0.7px;
+}
+html
+  .editor:not(.work-task-editor)
+  .form-fields
+  :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+html .care-project-modal .editor-form :is(input, select) {
+  border-bottom-color: var(--ku-form-line);
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 400;
+}
+html
+  .editor:not(.work-task-editor)
+  .form-fields
+  :is(input, select, textarea):focus {
+  border-bottom-color: var(--ku-form-active);
+  box-shadow: 0 1px 0 var(--ku-form-active);
+}
+html :is(.editor, .care-project-modal) :is(footer, .editor-actions) {
+  border: 0;
+  gap: 10px;
+}
+html :is(.editor, .care-project-modal) :is(footer, .editor-actions) > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 46px;
+  white-space: normal;
+  border-radius: var(--ku-radius-pill);
+}
+html
+  :is(
+    .icon-button,
+    .care-project-modal-close,
+    .care-file-header-button,
+    .work-task-tools .icon-button
+  ) {
+  border-radius: 50%;
+}
+html :is(.badge, .care-task-tag, .social-status-pill, .count) {
+  border: 0;
+  border-radius: var(--ku-radius-pill);
+  font-weight: 400;
+}
+html .tabs {
+  border: 0;
+  background: var(--ku-well);
+  padding: 4px;
+  gap: 4px;
+  border-radius: 30px;
+}
+html .tabs button {
+  border: 0;
+  border-radius: 25px;
+  min-height: 38px;
+  padding: 9px 15px;
+}
+html .tabs button.active {
+  background: var(--ku-primary);
+  color: var(--ku-on-primary);
+}
+html .kanban-column {
+  background: var(--ku-well);
+  border: 0;
+  border-radius: var(--ku-radius-card);
+  padding: 11px;
+}
+html .kanban-column > header {
+  padding: 8px 7px 17px;
+}
+html .kanban-stack {
+  gap: 11px;
+}
+html .kanban-card {
+  border: 0;
+  border-radius: var(--ku-radius-project);
+  padding: 18px 15px;
+  min-height: 89px;
+}
+html :is(.kanban-card, .project-card, .quick-panel, .care-summary-tool):hover {
+  background: var(--ku-panel-hover);
+}
+html :is(.project-card, .care-project-row) {
+  border-radius: var(--ku-radius-project);
+}
+html .loose-tasks {
+  padding: 24px 23px;
+}
+html :is(.record-list, .calendar-grid) {
+  border: 0;
+}
+html .section-card .record-list {
+  background: transparent;
+}
+html .calendar-grid {
+  background: var(--ku-panel);
+  gap: 5px;
+  padding: 10px;
+}
+html .calendar-day {
+  background: var(--ku-well);
+  border: 0;
+  border-radius: 11px;
+}
+html .calendar-day.outside {
+  background: transparent;
+}
+html .weekday {
+  border: 0;
+}
+html .today .day-number {
+  background: var(--ku-primary);
+  color: var(--ku-on-primary);
+}
+html table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+html th {
+  background: transparent;
+  color: var(--ku-muted);
+  font-size: 11px;
+  font-weight: 400;
+  text-align: left;
+  padding: 12px 10px;
+}
+html td {
+  padding: 15px 10px;
+  border-bottom: 1px solid var(--ku-line);
+}
+html tbody tr:hover {
+  background: var(--ku-well);
+}
+html .karma-rich-editor {
+  background: var(--ku-form-block);
+  border: 0;
+  border-radius: 18px;
+}
+html .karma-rich-toolbar {
+  opacity: 1;
+}
+html .karma-rich-content a,
+html .karma-rich-toolbar button[aria-pressed="true"] {
+  color: var(--ku-focus);
+}
+html .social-media-drop {
+  background: var(--ku-form-block);
+  border: 0;
+  border-radius: 18px;
+}
+html .social-drive-primary {
+  background: var(--ku-primary);
+  color: var(--ku-on-primary);
+}
+html .social-format-select {
+  color: var(--ku-ink);
+}
+html .ku-theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 24px;
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ku-panel);
+  color: var(--ku-ink);
+  backdrop-filter: blur(20px);
+}
+html .ku-theme-toggle:hover {
+  background: var(--ku-panel-hover);
+  opacity: 1;
+}
+html .topbar {
+  padding-right: 84px;
+}
+html .workspace-name {
+  font-size: 14px;
+  letter-spacing: -0.3px;
+}
+html .karma-mobile-page .karma-mobile-brand {
+  filter: brightness(0);
+}
+html[data-theme="dark"] .karma-mobile-page .karma-mobile-brand {
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 760px) {
+  html .ku-theme-toggle {
+    top: 10px;
+    right: 12px;
+  }
+  html .topbar {
+    padding-right: 68px;
+  }
+  html .karma-mobile-page .topbar {
+    padding-right: 68px;
+  }
+  html main {
+    padding: 20px 12px;
+  }
+  html :is(.page-heading, .section-header) {
+    flex-wrap: wrap;
+  }
+  html .page-heading h1 {
+    font-size: 36px;
+  }
+  html .editor form,
+  html .editor:not(.work-task-editor) form,
+  html .editor.work-task-editor form {
+    padding: 22px;
+  }
+  html :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
+  html
+    .editor:not(.work-task-editor)
+    .form-fields
+    :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  html :is(.editor, .care-project-modal) {
+    max-height: calc(100dvh - 24px);
+    overscroll-behavior: contain;
+  }
+  html .social-field-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  html :is(.editor, .care-project-modal) :is(footer, .editor-actions) {
+    flex-wrap: wrap;
+  }
+  html :is(.editor, .care-project-modal) :is(footer, .editor-actions) > button {
+    flex-basis: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Client-facing Social uses the same theme without changing portal permissions. */
+html .client-portal {
+  background: transparent;
+  color: var(--ku-ink);
+  font-family: var(--ku-font);
+}
+html .client-portal aside {
+  background: var(--ku-modal);
+  backdrop-filter: blur(20px);
+}
+html .client-portal main {
+  padding-top: 76px;
+}
+html .client-portal :is(button, .portal-type-tag) {
+  border-radius: var(--ku-radius-pill);
+}
+html :is(.portal-login, .client-portal article, .portal-overlay section) {
+  background: var(--ku-modal);
+  backdrop-filter: blur(20px);
+  border: 0;
+  border-radius: var(--ku-radius-modal);
+  box-shadow: none;
+}
+html .portal-overlay {
+  background: var(--ku-backdrop);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+html .client-portal :is(input, textarea) {
+  background: transparent;
+  color: var(--ku-ink);
+  border: 0;
+  border-bottom: 1px solid var(--ku-form-line);
+  border-radius: 0;
+}
+html .client-portal aside img,
+html .portal-login img {
+  filter: brightness(0);
+}
+html[data-theme="dark"] .client-portal aside img,
+html[data-theme="dark"] .portal-login img {
+  filter: brightness(0) invert(1);
+}
+
+/* Compact inline actions keep their geometry; main actions use the 44px target. */
+html
+  :is(
+    .icon-button,
+    .text-button,
+    .loose-task-open,
+    .work-task-add,
+    .social-add-url,
+    .karma-contact-main,
+    .social-calendar-entry,
+    .calendar-event,
+    .karma-rich-toolbar button
+  ) {
+  min-height: 0;
+}
+@media (max-width: 760px) {
+  html :is(.record-actions .icon-button, .karma-rich-toolbar button) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+html .portal-grid .chip,
+html .client-portal .portal-row .portal-type-tag {
+  background: var(--ku-format-post);
+  color: var(--ku-ink);
+}
+html .portal-grid .chip.carousel,
+html .client-portal .portal-row .portal-type-tag.carousel {
+  background: var(--ku-format-carousel);
+  color: var(--ku-ink);
+}
+html .portal-grid .chip.reel,
+html .client-portal .portal-row .portal-type-tag.reel {
+  background: var(--ku-format-reel);
+  color: var(--ku-ink);
+}
+html .portal-grid .chip.story,
+html .client-portal .portal-row .portal-type-tag.story {
+  background: var(--ku-format-story);
+  color: var(--ku-ink);
+}
+html .portal-legend span:before {
+  background: var(--ku-post-dot);
+}
+html .portal-legend .carousel:before {
+  background: var(--ku-carousel-dot);
+}
+html .portal-legend .reel:before {
+  background: var(--ku-reel-dot);
+}
+html .portal-legend .story:before {
+  background: var(--ku-story-dot);
+}
+
+/* Reserve the theme control's space without covering portal navigation actions. */
+@media (max-width: 900px) {
+  html .client-portal :is(aside, aside:hover, aside:focus-within) {
+    padding-right: 68px;
+    flex-wrap: wrap;
+  }
+}

@@ -23,20 +23,20 @@
 .social-dot,
 .social-calendar-dot,
 .social-format-select {
-  --dot: #9bbbe8;
-  --format-bg: #eaf1fc;
+  --dot: var(--ku-post-dot);
+  --format-bg: var(--ku-format-post);
 }
 .social-dot.reel,
 .social-calendar-dot.reel,
 .social-format-select.reel {
-  --dot: #b9a3df;
-  --format-bg: #f0eafa;
+  --dot: var(--ku-reel-dot);
+  --format-bg: var(--ku-format-reel);
 }
 .social-dot.story,
 .social-calendar-dot.story,
 .social-format-select.story {
-  --dot: #e7a9c4;
-  --format-bg: #fbeaf2;
+  --dot: var(--ku-story-dot);
+  --format-bg: var(--ku-format-story);
 }
 .social-dot {
   width: 9px;
@@ -117,38 +117,38 @@
   border-radius: 20px;
   font-size: 9px;
   font-weight: 500;
-  background: #f0f0f3;
-  color: #636370;
+  background:var(--ku-panel);
+  color:var(--ku-muted);
 }
 .social-status-pill.draft,
 .social-status-select.draft {
-  background: #edf1f8;
-  color: #52637b;
+  background:var(--ku-panel);
+  color:var(--ku-muted);
 }
 .social-status-pill.review,
 .social-status-select.review {
-  background: #fbf2df;
-  color: #806831;
+  background:var(--ku-warning-bg);
+  color:var(--ku-warning);
 }
 .social-status-pill.approved,
 .social-status-select.approved {
-  background: #eaf4ec;
-  color: #477354;
+  background:var(--ku-success-bg);
+  color:var(--ku-success);
 }
 .social-status-pill.scheduled,
 .social-status-select.scheduled {
-  background: #eee9f8;
-  color: #70588e;
+  background:var(--ku-panel);
+  color:var(--ku-muted);
 }
 .social-status-pill.published,
 .social-status-select.published {
-  background: #e6f1f0;
-  color: #3f756e;
+  background:var(--ku-success-bg);
+  color:var(--ku-success);
 }
 .social-status-pill.discarded,
 .social-status-select.discarded {
-  background: #f3eeee;
-  color: #826767;
+  background:var(--ku-danger-bg);
+  color:var(--ku-danger);
 }
 .social-status-filters {
   display: flex;
@@ -195,8 +195,8 @@
 }
 .social-dot.carousel,
 .social-format-select.carousel {
-  --dot: #91bcb3;
-  --format-bg: #eaf5f1;
+  --dot: var(--ku-carousel-dot);
+  --format-bg: var(--ku-format-carousel);
 }
 .social-calendar-preview {
   position: fixed;

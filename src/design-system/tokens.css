@@ -1,0 +1,109 @@
+/* Karma UI V1.0 — exact semantic tokens from the approved master. */
+:root {
+  color-scheme: light;
+  --ku-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --ku-ink: #13151a;
+  --ku-muted: #606773;
+  --ku-line: #2d354619;
+  --ku-bg: #dde1e6;
+  --ku-gradient:
+    radial-gradient(
+      ellipse at 86% 89%,
+      #a7b7dc 0%,
+      rgba(172, 187, 223, 0.88) 18%,
+      rgba(199, 209, 232, 0.55) 42%,
+      transparent 66%
+    ),
+    radial-gradient(ellipse at 12% 18%, #f8f8f7 0%, #e6e8eb 33%, #d9dce1 70%);
+  --ku-panel: rgba(255, 255, 255, 0.4);
+  --ku-panel-hover: rgba(255, 255, 255, 0.65);
+  --ku-well: rgba(255, 255, 255, 0.16);
+  --ku-primary: #151515;
+  --ku-on-primary: #fff;
+  --ku-modal: rgba(255, 255, 255, 0.7);
+  --ku-form-block: rgba(255, 255, 255, 0.28);
+  --ku-form-line: rgba(40, 48, 62, 0.22);
+  --ku-form-active: #17191e;
+  --ku-placeholder: #5f6876;
+  --ku-focus: #485b99;
+  --ku-success: #236545;
+  --ku-success-bg: #e2f2e7;
+  --ku-warning: #825617;
+  --ku-warning-bg: #f8ecd6;
+  --ku-danger: #a43440;
+  --ku-danger-bg: #f9e3e4;
+  --ku-info: #4f5765;
+  --ku-info-bg: #f0f1f3;
+  --ku-chart-a: #36415a;
+  --ku-chart-b: #aeb8ca;
+  --ku-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235b626e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --ku-rail: 60px;
+  --ku-touch: 44px;
+  --ku-field: 44px;
+  --ku-radius-card: 27px;
+  --ku-radius-modal: 28px;
+  --ku-radius-project: 20px;
+  --ku-radius-pill: 999px;
+  --ku-pad: 24px;
+  --ku-gap: 19px;
+  --ku-hover: 220ms;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ku-ink: #f3f4f6;
+  --ku-muted: #bfc3cc;
+  --ku-line: #ffffff16;
+  --ku-bg: #14161b;
+  --ku-gradient:
+    radial-gradient(
+      ellipse at 86% 89%,
+      #354768 0%,
+      rgba(48, 62, 88, 0.95) 18%,
+      rgba(32, 40, 59, 0.65) 43%,
+      transparent 68%
+    ),
+    radial-gradient(ellipse at 12% 18%, #282a30 0%, #1d2027 36%, #15171c 75%);
+  --ku-panel: rgba(78, 83, 98, 0.4);
+  --ku-panel-hover: rgba(78, 83, 98, 0.65);
+  --ku-well: rgba(78, 83, 98, 0.19);
+  --ku-primary: #f0f1f3;
+  --ku-on-primary: #15171c;
+  --ku-modal: rgba(40, 43, 52, 0.7);
+  --ku-form-block: rgba(255, 255, 255, 0.055);
+  --ku-form-line: rgba(255, 255, 255, 0.22);
+  --ku-form-active: #f1f3f5;
+  --ku-placeholder: #b3b8c2;
+  --ku-focus: #a9c5ff;
+  --ku-success: #b0e8c5;
+  --ku-success-bg: #3a6e5359;
+  --ku-warning: #f5d399;
+  --ku-warning-bg: #8c663c60;
+  --ku-danger: #ffb5bb;
+  --ku-danger-bg: #a14d5750;
+  --ku-info: #d4ddeb;
+  --ku-info-bg: #ffffff16;
+  --ku-chart-a: #d9e1ef;
+  --ku-chart-b: #65728b;
+  --ku-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9cdd5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+:root {
+  --ku-backdrop: #26304255;
+  --ku-solid: #f7f8fa;
+  --ku-post-dot: #9bbbe8;
+  --ku-reel-dot: #b9a3df;
+  --ku-story-dot: #e7a9c4;
+  --ku-carousel-dot: #91bcb3;
+  --ku-format-post: #eaf1fc;
+  --ku-format-reel: #f0eafa;
+  --ku-format-story: #fbeaf2;
+  --ku-format-carousel: #eaf5f1;
+}
+html[data-theme="dark"] {
+  --ku-backdrop: #0b0d13a8;
+  --ku-solid: #242730;
+  --ku-format-post: #33455e;
+  --ku-format-reel: #463b5c;
+  --ku-format-story: #583a49;
+  --ku-format-carousel: #304b44;
+}

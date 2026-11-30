@@ -1,5 +1,19 @@
 # KARMA WORKSPACE — CURRENT STATE
 
+## Karma UI V1.0 — revisión en rama, 2026-11-30
+
+Rediseño de Work, Social/portal, Care y Karma en `codex/karma-ui-v1`.
+Tokens aprobados en `src/design-system`, alias compatibles y presentación común;
+selector global Light/Dark persistente, sin tema local independiente en Karma móvil.
+Core, rutas, datos, permisos e integraciones conservados. Network aplazado por
+indicación del usuario; Money excluido. Sin backend, migraciones, merge ni despliegue.
+
+Build/TypeScript y 130 tests correctos. Vista aislada de componentes reales con datos
+sintéticos mediante `npm run dev:ui` (localhost:5178); las ediciones son en memoria.
+Matriz visual y límites documentados en KARMA_UI.md. Pendiente validación del usuario;
+no publicar antes de su aprobación. Teclado/Safari en iPhone físico no verificados.
+
+
 ## Atajos macOS — 2026-11-16
 
 Endpoint exclusivo `https://karma-task-shortcut.infokarmawebs.workers.dev/tasks`, Worker
