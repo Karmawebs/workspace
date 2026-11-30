@@ -4,6 +4,8 @@ const pendingKey = "kw-instagram-pending";
 const errors: Record<string, string> = {
   INVALID_CALLBACK:
     "La autorización ha caducado o ya se utilizó. Inicia una nueva conexión.",
+  INVALID_ACCOUNT: "La cuenta ya no está disponible. Actualiza las conexiones.",
+  INVALID_ACCOUNT_TYPE: "Selecciona Empresa o Creador.",
   FORBIDDEN: "Necesitas permisos de administración en este proyecto.",
   SELECT_ONE_ACCOUNT:
     "Selecciona una sola cuenta profesional de Instagram en Meta.",
@@ -26,6 +28,76 @@ async function invoke<T>(body: Record<string, unknown>): Promise<T> {
     );
   }
   return data;
+}
+export function InstagramAccountType({
+  projectId,
+  connectionId,
+  accountType,
+  reload,
+}: {
+  projectId: string;
+  connectionId: string;
+  accountType: string | null;
+  reload: () => void;
+}) {
+  const current =
+    accountType === "BUSINESS" || accountType === "CREATOR" ? accountType : "";
+  const [selected, setSelected] = useState(current);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    setSelected(current);
+  }, [current, connectionId]);
+  async function save() {
+    if (busy || !selected || selected === current) return;
+    setBusy(true);
+    setError("");
+    try {
+      await invoke({
+        action: "setAccountType",
+        projectId,
+        connectionId,
+        accountType: selected,
+      });
+      reload();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "No se pudo guardar.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="social-account-type">
+      <label>
+        Tipo de cuenta de Instagram
+        <select
+          value={selected}
+          disabled={busy}
+          onChange={(e) => {
+            setSelected(e.target.value);
+            setError("");
+          }}
+        >
+          <option value="" disabled>Pendiente de confirmar</option>
+          <option value="BUSINESS">Empresa</option>
+          <option value="CREATOR">Creador</option>
+        </select>
+      </label>
+      <small>
+        {current === "BUSINESS"
+          ? "Cuenta confirmada como Empresa. Historias habilitadas si la autorización es válida."
+          : current === "CREATOR"
+            ? "Las cuentas de Creador no permiten publicar historias por la API."
+            : "Confirma el tipo real de cuenta en Instagram para habilitar las historias."}
+      </small>
+      {selected !== current && (
+        <button type="button" disabled={busy || !selected} onClick={() => void save()}>
+          {busy ? "Guardando…" : "Confirmar tipo de cuenta"}
+        </button>
+      )}
+      {error && <p role="alert">{error}</p>}
+    </div>
+  );
 }
 export function InstagramActions({
   projectId,
