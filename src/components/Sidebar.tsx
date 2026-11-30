@@ -37,9 +37,12 @@ const icons: Record<string, LucideIcon> = {
   alerts: Bell,
   settings: Settings,
   users: Users,
+  renewals: CalendarDays,
+  sered: Server,
+  issues: Bell,
 };
 
-const appHome = (key: AppKey) => key === "work" ? "dashboard" : key === "karma" ? "home" : "projects";
+const appHome = (key: AppKey) => key === "work" || key === "network" ? "dashboard" : key === "karma" ? "home" : "projects";
 
 type Props = {
   app: AppKey;
