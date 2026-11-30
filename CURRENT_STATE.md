@@ -17,8 +17,9 @@ de hosting sin definir. Incidencias y fuentes originales conservadas.
 
 SQL transaccional, 170 pruebas frontend, revisión Chrome 1440/390/320, persistencia
 real de incidencia temporal y acceso al CRM verificados. Documentación técnica,
-límites, importador y rollback: `NETWORK.md`. Publicación en main/Cloudflare pendiente
-de comprobación final del bundle y navegación autenticada de producción.
+límites, importador y rollback: `NETWORK.md`. Publicado en main/Cloudflare (PR #27);
+bundle servido contrastado y 18 vistas autenticadas de producción sin errores,
+incluido el puente real con Money y navegación por los otros cuatro módulos.
 
 ## Social — Drive en Conexiones, 2026-11-27
 La ficha Social muestra Instagram, Facebook y Google Drive (TikTok oculto). Drive comparte el selector de Publicaciones y su raíz por proyecto: consulta estado/carpeta, acceso directo y cambio con los permisos existentes. Nueva acción de solo lectura status en social-drive-oauth, versión 8 activa; sin cambios de esquema ni reconexiones. Build, 150 pruebas frontend y escenario Edge simulado correctos. Pendiente comprobar UI autenticada tras despliegue.
