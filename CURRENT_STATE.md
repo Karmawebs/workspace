@@ -1,16 +1,20 @@
 # KARMA WORKSPACE — CURRENT STATE
 
-## Network → Money — versión de pruebas, 1 diciembre 2026
+## Network → Money — publicación aprobada, 1 diciembre 2026
 
-Rama `codex/network-money-karma-ui`: acceso Network retirado del selector Workspace;
-/#/network/* muestra enlace al Money2 real /?seccion=network/<sección>. Sin cambios de
-Work/Social/Care, integraciones o backend Workspace. 173 tests y build correctos.
+Usuario aprobó la versión y su publicación. Rama `codex/network-money-karma-ui`:
+/#/network/* enlaza al Money2 real /?seccion=network/<sección>; Network retirado del
+selector. Sin cambios de Work/Social/Care/Karma ni de sus conexiones. 173 tests y build.
 
-NO publicar aún: coordinar con la rama Money2 `codex/money-network-karma-ui` y su
-NETWORK_MONEY_RELEASE.md. Destino Supabase Money ya tiene copia autorizada; el origen
-sigue activo hasta aprobación y cutover con bloqueo de escrituras + snapshot final.
-Base de reversión Workspace: a9c678e2fddd95d55379201ac368c65a8673bcc6.
-
+Migración aplicada `20261201130553_network_moved_to_money_readonly`: solo las 10 tablas
+Network quedan en lectura; comprobado que el bloqueo intercepta escrituras sin cambiar
+filas. Snapshot final idéntico al destino Money (53 contratos, 92 renovaciones).
+La fuente se conserva y no se reutiliza como escritor. Rollback SQL condicionado a
+reconciliar cualquier escritura posterior de Money; no restaurar toda la base.
+Money2 PR #1 fusionada como a018a1f5e4456b12f4800d9e0ff0fc37899e10ce.
+Base reversión Workspace: a9c678e2fddd95d55379201ac368c65a8673bcc6,
+etiqueta remota rollback/network-money-20261201. Publicación de esta rama coordinada
+con la verificación pública de Money. Registro final en el informe de entrega.
 
 ## Karma UI V1.0 — publicación autorizada, 2026-11-30
 
