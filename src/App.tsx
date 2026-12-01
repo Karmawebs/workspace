@@ -1,3 +1,4 @@
+import { NetworkMoved } from "./modules/network/NetworkMoved";
 import { Network } from "./modules/network/Network";
 import {PortalAdmin} from "./portal/PortalAdmin";
 import { SocialConnections } from "./modules/SocialConnections";
@@ -24,7 +25,7 @@ import { KarmaInternal } from "./modules/KarmaInternal";
 import { Users } from "./core/Users";
 import { db } from "./lib/supabase";
 
-export default function App() { return <HashRouter><Routes><Route path="/reset-password" element={<ResetPassword/>}/><Route path="/*" element={<Auth><Routes><Route path="/:app/*" element={<Shell/>}/><Route path="*" element={<Navigate to={window.matchMedia("(max-width: 760px)").matches?"/karma/home":"/work/dashboard"} replace/>}/></Routes></Auth>}/></Routes></HashRouter>; }
+export default function App() { return <HashRouter><Routes><Route path="/network/*" element={<NetworkMoved/>}/><Route path="/reset-password" element={<ResetPassword/>}/><Route path="/*" element={<Auth><Routes><Route path="/:app/*" element={<Shell/>}/><Route path="*" element={<Navigate to={window.matchMedia("(max-width: 760px)").matches?"/karma/home":"/work/dashboard"} replace/>}/></Routes></Auth>}/></Routes></HashRouter>; }
 
 function Shell() {
   const navigate=useNavigate(), [creating,setCreating]=useState(false);
@@ -37,7 +38,7 @@ function Shell() {
   const available=navigation.filter(n=>(!n.apps||n.apps.includes(key))&&!config?.disabled.includes(`${key}/${n.module}`)), allowed=config?.apps.includes(key);
   const home=(key==="work"||key==="network")?"dashboard":key==="karma"?"home":"projects";
   return <div className={`shell${key==="network"?" network-shell":""}${key==="karma"&&location.pathname==="/karma/home"?" karma-mobile-page":""}`} style={{"--accent":apps[key].color} as CSSProperties}>
-    <Sidebar app={key} enabledApps={(Object.keys(apps) as AppKey[]).filter(a=>!config||config.apps.includes(a))} items={available} email={session.user.email} role={membership.role} open={open} canCreate={!!allowed&&available.some(n=>n.path==="projects")} onClose={()=>setOpen(false)} onCreate={()=>{setOpen(false);setCreating(true);}} onSignOut={signOut}/>
+    <Sidebar app={key} enabledApps={(Object.keys(apps) as AppKey[]).filter(a=>a!=="network"&&(!config||config.apps.includes(a)))} items={available} email={session.user.email} role={membership.role} open={open} canCreate={!!allowed&&available.some(n=>n.path==="projects")} onClose={()=>setOpen(false)} onCreate={()=>{setOpen(false);setCreating(true);}} onSignOut={signOut}/>
     {creating && (key==="care" ? <CareProjectEditor scope={scope} onClose={()=>setCreating(false)} onSave={(row)=>{setCreating(false);navigate(`/care/projects/${row.id}`);}}/> : <Editor key={membership.workspace_id} def={entities.projects} scope={scope} onClose={()=>setCreating(false)} onSave={(row)=>{setCreating(false);navigate(`/${key}/projects/${row.id}`);}}/>)}
     <div className="main-shell">
       <header className={`topbar mobile-only-topbar${memberships.length>1?" has-workspaces":""}`} >{key==="karma"&&location.pathname==="/karma/home"&&<img className="karma-mobile-brand" src="/assets/karma-compact.png" alt="Karma" width="48" height="38"/>}<button className="icon-button mobile-menu" aria-label="Abrir navegación" aria-expanded={open} aria-controls="workspace-navigation" onClick={()=>setOpen(!open)}><Menu/></button>{memberships.length>1?<select aria-label="Workspace" value={membership.workspace_id} onChange={e=>select(e.target.value)}>{memberships.map(m=><option value={m.workspace_id} key={m.workspace_id}>{m.name}</option>)}</select>:<span className="workspace-name"><i/>{membership.name}</span>}</header>
