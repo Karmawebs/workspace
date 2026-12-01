@@ -19,6 +19,14 @@ Corrección de guardado de firma: Edge `documents` versión 6 activa. Resuelta l
 interop CommonJS de UPNG que producía `UPNG.decode is not a function`; cuatro
 regresiones PNG y las dos pruebas PDF pasan. Sin alterar contratos ni firmas.
 
+Configuración independiente de datos y firma de Karma en la biblioteca. Datos por
+defecto para nuevos contratos y firma reutilizable con autorización expresa del
+usuario; desactivada hasta configurarla. Primera publicación copia la firma en
+la misma transacción del enlace, con evidencia y comprobación del representante.
+No se modifican contratos emitidos. PDF descargable incluye firmas registradas.
+Migración `20261201164838_document_karma_profile` aplicada; Edge documents v7.
+7 pruebas UI documentales, 7 Deno, SQL local y build correctos.
+
 ## Network → Money — publicación aprobada, 1 diciembre 2026
 
 Usuario aprobó la versión y su publicación. Rama `codex/network-money-karma-ui`:

@@ -101,7 +101,9 @@ export function SigningPortal() {
               )
             }
           >
-            Descargar PDF original
+            {doc.signatures.some((s) => s.role === "karma")
+              ? "Descargar PDF con firma de Karma"
+              : "Descargar PDF original"}
           </button>
           <article className="document-paper" aria-label="Documento completo">
             {doc.blocks.map((b, i) =>

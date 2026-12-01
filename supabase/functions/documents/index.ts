@@ -363,8 +363,12 @@ export async function handler(req: Request) {
         clients.push(...data);
         if (data.length < 1000) break;
       }
-      const { data: settings } = await client.from("kw_document_settings")
-        .select("fields").eq("workspace_id", b.workspaceId).maybeSingle();
+      const { data: settings, error: settingsError } = await client.from(
+        "kw_document_settings",
+      )
+        .select("fields,reusable_signature").eq("workspace_id", b.workspaceId)
+        .maybeSingle();
+      if (settingsError) throw settingsError;
       return json({
         templates: registry.map((t) => ({
           key: t.key,
@@ -374,6 +378,7 @@ export async function handler(req: Request) {
         })),
         clients,
         settings: settings?.fields || {},
+        signature: settings?.reusable_signature || null,
         consentText,
       });
     }
@@ -390,12 +395,39 @@ export async function handler(req: Request) {
           ].includes(k)
         ),
       );
-      const { error } = await client.from("kw_document_settings").upsert({
+      await rpc(client, "settings", null, {
         workspace_id: b.workspaceId,
         fields: allowed,
-      });
-      if (error) throw error;
+      }, a);
       return json({ ok: true });
+    }
+    if (b.action === "signature_save" || b.action === "signature_disable") {
+      if (b.action === "signature_save") {
+        if (
+          b.consent !== true || typeof b.name !== "string" || !b.name.trim() ||
+          b.name.length > 150
+        ) throw Error("Indica tu nombre y autoriza el uso de tu firma");
+        validateSignatureImage(b.image);
+        const { PDFDocument, StandardFonts } = await import(
+          "npm:pdf-lib@1.17.1"
+        );
+        const check = await PDFDocument.create();
+        (await check.embedFont(StandardFonts.Helvetica)).encodeText(
+          b.name.trim(),
+        );
+        await check.embedPng(b.image);
+      }
+      return json(
+        await rpc(client, b.action, null, {
+          workspace_id: b.workspaceId,
+          name: b.name?.trim(),
+          image: b.image,
+          consent: b.consent,
+          technical,
+          consent_text:
+            "Autorizo a Karma Workspace a aplicar esta firma en mi nombre a los nuevos documentos que se publiquen desde este espacio. Puedo desactivarla para futuros envíos; los documentos emitidos conservan su firma.",
+        }, a),
+      );
     }
     if (b.action === "smtp") {
       return json({
@@ -514,7 +546,7 @@ export async function handler(req: Request) {
         client,
         "link",
         d.id,
-        { token_hash: await sha256(token) },
+        { token_hash: await sha256(token), technical },
         a,
       );
       const url = `${origin}/firma#${token}`;
@@ -646,7 +678,13 @@ export async function handler(req: Request) {
       if (await sha256(bytes) !== hash) {
         throw Error("No se pudo verificar la integridad del PDF");
       }
-      return json({ pdf: encode(bytes) });
+      return json({
+        pdf: encode(
+          !(b.signed || b.action === "client_download") && d.signatures.length
+            ? await makeSigned(bytes, d.signatures, d.original_hash)
+            : bytes,
+        ),
+      });
     }
     throw Error("Acción no disponible");
   } catch (e) {

@@ -94,3 +94,29 @@ Deno.test("PDF preserves original pages, appends signatures and hashes independe
   await Deno.writeFile("/private/tmp/karma-contract-original.pdf", original);
   await Deno.writeFile("/private/tmp/karma-contract-signed.pdf", signed);
 });
+
+Deno.test("saved Karma signature is visible in the copy before the client signs", async () => {
+  const original = await makeOriginal(
+    [{ kind: "paragraph", text: "Contrato local" }],
+    "Contrato local",
+    "LOCAL",
+  );
+  const fixtures =
+    (await import("./signature-fixtures.json", { with: { type: "json" } }))
+      .default;
+  const hash = await sha256(original);
+  const partial = await makeSigned(original, [{
+    role: "karma",
+    name: "Representante local",
+    email: "local@example.invalid",
+    at: "2026-12-01T10:00:00Z",
+    method: "saved_signature",
+    image: fixtures.ink,
+  }], hash);
+  assert(
+    (await PDFDocument.load(partial)).getPageCount() ===
+      (await PDFDocument.load(original)).getPageCount() + 1,
+  );
+  assert(await sha256(original) === hash);
+  await Deno.writeFile("/private/tmp/karma-contract-presigned.pdf", partial);
+});

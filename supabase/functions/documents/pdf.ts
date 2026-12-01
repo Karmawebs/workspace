@@ -177,9 +177,13 @@ export async function makeSigned(
       `Verificación: ${
         s.method === "email_otp"
           ? "Acceso al correo mediante código"
+          : s.method === "saved_signature"
+          ? "Firma guardada con autorización en Workspace"
           : "Sesión de Workspace autenticada"
       }`,
-      "Aceptación expresa del documento: Sí",
+      s.method === "saved_signature"
+        ? "Aplicación autorizada de firma guardada: Sí"
+        : "Aceptación expresa del documento: Sí",
       "SHA-256 del documento aceptado:",
       originalHash.slice(0, 32),
       originalHash.slice(32),

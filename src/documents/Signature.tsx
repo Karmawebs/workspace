@@ -4,11 +4,13 @@ export function Signature({
   consentText,
   onSign,
   busy,
+  submitLabel = "Confirmar firma",
 }: {
   name: string;
   consentText: string;
   onSign: (name: string, image: string) => void;
   busy: boolean;
+  submitLabel?: string;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null),
     drawing = useRef(false),
@@ -89,7 +91,7 @@ export function Signature({
         disabled={busy || !accepted || !ink || !signer.trim()}
         onClick={() => onSign(signer, canvas.current!.toDataURL("image/png"))}
       >
-        {busy ? "Guardando…" : "Confirmar firma"}
+        {busy ? "Guardando…" : submitLabel}
       </button>
     </section>
   );

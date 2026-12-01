@@ -1,3 +1,4 @@
+import { KarmaSettings, type SavedSignature } from "./KarmaSettings";
 import { useEffect, useRef, useState } from "react";
 import { FileText, Plus, ArrowLeft } from "lucide-react";
 import { api, downloadPdf, pdfUrl, states, type DocumentRow } from "./api";
@@ -105,6 +106,8 @@ export function Documents({
   const [templates, setTemplates] = useState<Template[]>([]),
     [clients, setClients] = useState<Client[]>([]),
     [settings, setSettings] = useState<Record<string, string>>({}),
+    [savedSignature, setSavedSignature] = useState<SavedSignature>(null),
+    [showSettings, setShowSettings] = useState(false),
     [rows, setRows] = useState<DocumentRow[]>([]),
     [doc, setDoc] = useState<DocumentRow>(),
     [fields, setFields] = useState<Record<string, string>>({}),
@@ -166,6 +169,7 @@ export function Documents({
       setTemplates(r.templates);
       setClients(r.clients);
       setSettings(r.settings);
+      setSavedSignature(r.signature || null);
       setConsent(r.consentText);
       await list();
     });
@@ -317,23 +321,50 @@ export function Documents({
               Siguiente
             </button>
           </div>
-          <button
-            disabled={busy}
-            onClick={() =>
-              act(async () => {
-                await api("smtp", context);
-                setNotice(
-                  "Autenticación SMTP verificada para info@karmawebs.com. No se ha enviado ningún correo.",
-                );
-              })
-            }
-          >
-            Comprobar configuración de correo
-          </button>
+          <div className="document-actions">
+            <button
+              disabled={busy}
+              onClick={() =>
+                act(async () => {
+                  await api("smtp", context);
+                  setNotice(
+                    "Autenticación SMTP verificada para info@karmawebs.com. No se ha enviado ningún correo.",
+                  );
+                })
+              }
+            >
+              Comprobar configuración de correo
+            </button>
+            <button
+              disabled={busy}
+              aria-expanded={showSettings}
+              onClick={() => setShowSettings(!showSettings)}
+            >
+              Configurar datos y firma de Karma
+            </button>
+          </div>
+          {showSettings && (
+            <KarmaSettings
+              key={workspaceId}
+              workspaceId={workspaceId}
+              initialFields={settings}
+              initialSignature={savedSignature}
+              onSaved={(next, signature) => {
+                setSettings(next);
+                setSavedSignature(signature);
+              }}
+            />
+          )}
         </>
       ) : (
         <>
           <div className="card">
+            {(!doc || doc.state === "draft") && savedSignature && (
+              <p>
+                Firma automática activa: {savedSignature.name}. Se aplicará al
+                enviar el documento o generar su enlace.
+              </p>
+            )}
             <div className="document-actions">
               {doc && <span>{states[doc.state]}</span>}
               {doc?.parent_id && (
@@ -477,18 +508,6 @@ export function Documents({
                   >
                     Guardar borrador
                   </button>
-                  <button
-                    disabled={busy}
-                    onClick={() =>
-                      act(async () => {
-                        await api("settings", { ...context, fields });
-                        setSettings(fields);
-                        setNotice("Datos predeterminados de Karma guardados");
-                      })
-                    }
-                  >
-                    Guardar datos de Karma para próximos contratos
-                  </button>
                 </>
               )}
               {doc && (
@@ -539,7 +558,9 @@ export function Documents({
                         )
                       }
                     >
-                      Descargar original
+                      {doc.signatures.length
+                        ? "Descargar PDF con firmas"
+                        : "Descargar original"}
                     </button>
                   )}
                   {doc.original_path &&
