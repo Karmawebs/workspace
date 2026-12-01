@@ -1,5 +1,17 @@
 # KARMA WORKSPACE — CURRENT STATE
 
+## Network → Money — versión de pruebas, 1 diciembre 2026
+
+Rama `codex/network-money-karma-ui`: acceso Network retirado del selector Workspace;
+/#/network/* muestra enlace al Money2 real /?seccion=network/<sección>. Sin cambios de
+Work/Social/Care, integraciones o backend Workspace. 173 tests y build correctos.
+
+NO publicar aún: coordinar con la rama Money2 `codex/money-network-karma-ui` y su
+NETWORK_MONEY_RELEASE.md. Destino Supabase Money ya tiene copia autorizada; el origen
+sigue activo hasta aprobación y cutover con bloqueo de escrituras + snapshot final.
+Base de reversión Workspace: a9c678e2fddd95d55379201ac368c65a8673bcc6.
+
+
 ## Karma UI V1.0 — publicación autorizada, 2026-11-30
 
 Diseño aprobado por el usuario. Rama `codex/karma-ui-v1` integrada con main
