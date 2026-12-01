@@ -8,12 +8,16 @@ encadenadas y cola de entrega. Única plantilla: 16 cláusulas del DOCX definiti
 58 bloques comprobados literalmente; ficha interna excluida. Migraciones de motor
 y firmantes aplicadas; Edge `documents` desplegada. SMTP de info@karmawebs.com
 autenticado con su secreto independiente; Social intacto. 177 pruebas frontend,
-2 Deno, SQL local y build correctos. No se crearon datos ni enviaron correos de
+6 Deno, SQL local y build correctos. No se crearon datos ni enviaron correos de
 prueba en producción. La validación funcional completa corresponde a Dani.
 Detalles, límites y reversión: `DOCUMENTS_SIGNATURE.md`. PR #31 integrada en
 main (`2894355`), build Cloudflare correcto. HTML y bundles públicos coinciden
 byte a byte con la compilación local; biblioteca y portal publicados.
 
+
+Corrección de guardado de firma: Edge `documents` versión 6 activa. Resuelta la
+interop CommonJS de UPNG que producía `UPNG.decode is not a function`; cuatro
+regresiones PNG y las dos pruebas PDF pasan. Sin alterar contratos ni firmas.
 
 ## Network → Money — publicación aprobada, 1 diciembre 2026
 

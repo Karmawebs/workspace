@@ -1,4 +1,4 @@
-import UPNG from "npm:@pdf-lib/upng@1.0.1";
+import { validateSignatureImage } from "./signature-image.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import maintenance from "./templates/maintenance.json" with { type: "json" };
 import { type Block, makeOriginal, makeSigned, sha256 } from "./pdf.ts";
@@ -598,30 +598,7 @@ export async function handler(req: Request) {
         b.consent !== true || typeof b.name !== "string" || !b.name.trim() ||
         b.name.length > 150
       ) throw Error("Indica tu nombre y acepta el documento");
-      if (
-        typeof b.image !== "string" ||
-        !/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(b.image) ||
-        b.image.length > 150000
-      ) throw Error("Dibuja tu firma");
-      const png = Uint8Array.from(
-        atob(b.image.split(",")[1]),
-        (c) => c.charCodeAt(0),
-      );
-      if (png.length < 32) throw Error("Firma no válida");
-      const header = new DataView(png.buffer);
-      const width = header.getUint32(16), height = header.getUint32(20);
-      if (width > 2000 || height > 1000 || width < 100 || height < 40) {
-        throw Error("Firma no válida");
-      }
-      const rgba = new Uint8Array(UPNG.toRGBA8(UPNG.decode(png.buffer))[0]);
-      let ink = 0;
-      for (let p = 0; p < rgba.length; p += 4) {
-        if (
-          rgba[p + 3] > 100 &&
-          (rgba[p] < 220 || rgba[p + 1] < 220 || rgba[p + 2] < 220)
-        ) ink++;
-      }
-      if (ink < 30) throw Error("Dibuja tu firma antes de confirmar");
+      validateSignatureImage(b.image);
       // Decode and validate the PNG before persisting a signature that must remain immutable.
       const { PDFDocument, StandardFonts } = await import("npm:pdf-lib@1.17.1");
       const check = await PDFDocument.create();

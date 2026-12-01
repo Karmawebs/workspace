@@ -51,3 +51,8 @@ Migraciones aplicadas: `20261201150805_document_signature_engine` y `20261201151
 Punto de retorno frontend previo: `575ccf0`. El rollback operativo está en `supabase/rollback/documents.sql`: detener el cron, revocar las dos RPC nuevas y deshabilitar la función `documents`; conservar tablas, bucket y todas las evidencias. No ejecutar DROP ni resetear Supabase. Reponer el frontend anterior no altera Work, Social, Care, Network o Money.
 
 Publicación verificada: PR #31, commit de main `2894355fdac929c3166b888f088d233935915a22`. Cloudflare build `0d1cf457-5cb1-43a7-bcdf-0aafed200016` correcto. HTML y archivos App, SigningPortal, documents e index servidos por el dominio contrastados byte a byte con el build local. Edge `documents` versión 5 activa. Comprobaciones públicas deniegan las seis acciones anónimas probadas, las cinco tablas privadas y la RPC de escritura. Sin nuevos avisos de seguridad del módulo salvo el INFO esperado por RLS sin políticas cliente (acceso exclusivamente desde servidor).
+
+
+### Corrección de guardado de firma — 2026-12-01
+
+Edge `documents` versión 6 activa. La exportación CommonJS de `@pdf-lib/upng` envolvía el decodificador en `default`, provocando `UPNG.decode is not a function` antes de persistir la firma. Se resuelve el módulo en ambos formatos y se mantiene la validación del PNG y del trazo. Cuatro regresiones verifican el paquete real con un trazo sintético, lienzos transparentes/blancos, imágenes malformadas, dimensiones excesivas y formatos de exportación. Las seis pruebas Deno (incluidas las dos de PDF) y la comprobación de tipos pasan. Sin modificar documentos, evidencias ni firmas existentes; recorrido real pendiente de reintento por Dani.
