@@ -1,6 +1,7 @@
 import { RichTextEditor } from "../components/rich-text/RichTextEditor";
 import { useEffect, useRef, useState } from "react";
-import { FileText, KeyRound, Paperclip, Plus, Trash2, Users, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { FileSignature, FileText, KeyRound, Paperclip, Plus, Trash2, Users, X } from "lucide-react";
 import { db } from "../lib/supabase";
 import { EntityView } from "../core/EntityView";
 import { message, type Scope } from "../core/data";
@@ -170,7 +171,10 @@ export function KarmaInternal({ scope }: { scope: Scope }) {
         <div><span className="panel-icon"><KeyRound size={19}/></span><span className="karma-shortcut-count">{accessCount}</span></div>
         <strong>Credenciales</strong><small>Ver y gestionar accesos</small>
       </button>
-      <div className="karma-placeholder" aria-hidden="true"/>
+      <Link className="card quick-panel karma-shortcut" to="/karma/documents">
+        <div><span className="panel-icon"><FileSignature size={19}/></span></div>
+        <strong>Documentos y firma</strong><small>Gestionar contratos y firmas</small>
+      </Link>
       <div className="karma-placeholder" aria-hidden="true"/>
       <button className="card quick-panel karma-shortcut" type="button" onClick={() => setModal("contacts")}>
         <div><span className="panel-icon"><Users size={19}/></span><span className="karma-shortcut-count">{contacts.length}</span></div>
