@@ -1,5 +1,19 @@
 # KARMA WORKSPACE — CURRENT STATE
 
+## Documentos y firma — 2026-12-01
+
+Motor documental en Karma → Documentos y portal público `/firma`, con CRM compartido,
+versiones inmutables, OTP por correo, firma cliente/Karma, PDF original/final, evidencias
+encadenadas y cola de entrega. Única plantilla: 16 cláusulas del DOCX definitivo,
+58 bloques comprobados literalmente; ficha interna excluida. Migraciones de motor
+y firmantes aplicadas; Edge `documents` desplegada. SMTP de info@karmawebs.com
+autenticado con su secreto independiente; Social intacto. 177 pruebas frontend,
+2 Deno, SQL local y build correctos. No se crearon datos ni enviaron correos de
+prueba en producción. La validación funcional completa corresponde a Dani.
+Detalles, límites y reversión: `DOCUMENTS_SIGNATURE.md`. Publicación frontend
+en curso; registrar la comprobación pública antes de la entrega.
+
+
 ## Network → Money — publicación aprobada, 1 diciembre 2026
 
 Usuario aprobó la versión y su publicación. Rama `codex/network-money-karma-ui`:

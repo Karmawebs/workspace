@@ -23,6 +23,7 @@ import type { AppKey } from "../core/model";
 import "./Sidebar.css";
 
 const icons: Record<string, LucideIcon> = {
+  documents: BookOpen,
   dashboard: LayoutGrid,
   projects: Folder,
   tasks: CheckSquare,

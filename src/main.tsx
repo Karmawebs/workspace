@@ -15,7 +15,9 @@ class ErrorBoundary extends Component<{ children: ReactNode },{ error: string }>
 }
 const reactRoot = createRoot(document.getElementById("root")!);
 const root = { render: (content: ReactNode) => reactRoot.render(<>{content}<ThemeToggle/></>) };
-if(/^\/portal\/?$/.test(location.pathname)){
+if(/^\/firma\/?$/.test(location.pathname)){
+  import("./documents/SigningPortal").then(({SigningPortal})=>root.render(<ErrorBoundary><SigningPortal/></ErrorBoundary>));
+} else if(/^\/portal\/?$/.test(location.pathname)){
   import("./portal/ClientPortal").then(({ClientPortal})=>root.render(<ErrorBoundary><ClientPortal/></ErrorBoundary>));
 } else if(location.pathname === "/social/instagram/callback"){
   const params=new URLSearchParams(location.search);
