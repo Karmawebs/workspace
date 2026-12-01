@@ -1,3 +1,4 @@
+import {documentFixture} from "./documentFixture";
 import { db as base, tables, workspace } from "../fixtures/karmaBackend";
 const now = new Date(),
   date = new Date(now.getFullYear(), now.getMonth(), 12, 12).toISOString();
@@ -126,7 +127,7 @@ export const db = {
   functions: {
     invoke: async (name: string, { body }: any = {}) => ({
       data:
-        name === "social-client-portal"
+        name === "documents" ? documentFixture(body) : name === "social-client-portal"
           ? {
               name: "Casa Botánica",
               preferences: ["new", "reply"],

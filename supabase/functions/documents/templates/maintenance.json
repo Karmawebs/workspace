@@ -1,0 +1,277 @@
+{
+  "key": "maintenance",
+  "version": 1,
+  "name": "Contrato de mantenimiento web",
+  "source_sha256": "2c643419b00131ba288d63d9b7f70099ff5f6963f9c3ff08aad83a716a698330",
+  "blocks": [
+    {
+      "kind": "title",
+      "text": "Contrato de mantenimiento web"
+    },
+    {
+      "kind": "paragraph",
+      "text": "En {{localidad}}, a {{fecha_contrato}}."
+    },
+    {
+      "kind": "heading",
+      "text": "1  Partes contratantes"
+    },
+    {
+      "kind": "paragraph",
+      "text": "De una parte, {{karma_razon_social}}, con NIF {{karma_nif}}, domicilio en {{karma_domicilio}}, que actúa bajo la marca KARMA, representada por {{karma_representante}} (en adelante, KARMA)."
+    },
+    {
+      "kind": "paragraph",
+      "text": "De otra parte, {{cliente_razon_social}}, con NIF/CIF {{cliente_nif}}, domicilio en {{cliente_domicilio}}, representada, cuando proceda, por {{cliente_representante}} (en adelante, el CLIENTE). Correo electrónico: {{cliente_email}}."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las partes se reconocen capacidad suficiente y acuerdan contratar los servicios descritos a continuación."
+    },
+    {
+      "kind": "heading",
+      "text": "2  Objeto y condiciones particulares"
+    },
+    {
+      "kind": "paragraph",
+      "text": "KARMA prestará servicios de mantenimiento web de forma recurrente y bajo demanda, sobre las webs y dominios indicados en las condiciones particulares, conforme al plan y alcance contratados. El servicio no comprende una bolsa ilimitada de desarrollo ni garantiza la ausencia de incidencias."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Plan contratado: {{plan}}"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Webs y dominios cubiertos: {{dominios}}"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Cuota mensual: {{cuota_mensual}} € + IVA"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Duración: {{duracion_meses}} meses"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Fecha de inicio: {{fecha_inicio}}  |  Fecha de fin: {{fecha_fin}}"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Periodicidad de facturación: {{periodicidad_facturacion}}"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Forma de pago: {{forma_pago}}"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Horas máximas mensuales: {{horas_mensuales}}"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Condiciones particulares: {{observaciones_particulares}}"
+    },
+    {
+      "kind": "heading",
+      "text": "3  Alcance contratado"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los listados de servicios incluidos y excluidos de la cláusula siguiente se concretarán para el plan y cliente seleccionados. Las modificaciones particulares deberán quedar reflejadas en el contrato antes de su firma."
+    },
+    {
+      "kind": "heading",
+      "text": "4  Servicios incluidos y excluidos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Servicios incluidos: {{servicios_incluidos}}."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Servicios excluidos: {{servicios_excluidos}}."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Solo estarán incluidos los trabajos expresamente recogidos en el listado del plan contratado y sus condiciones particulares. La creación de una web nueva, rediseños, ampliaciones estructurales y nuevas funcionalidades se presupuestarán aparte salvo acuerdo expreso."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El alojamiento, la gestión o renovación de dominios y las copias de seguridad del servidor no forman parte del mantenimiento Básico o Pro, salvo contratación expresa. En Karma Care se aplicarán las prestaciones de infraestructura expresamente recogidas en el plan correspondiente."
+    },
+    {
+      "kind": "heading",
+      "text": "5  Horas de mantenimiento y trabajos adicionales"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las horas de mantenimiento se limitan a un máximo mensual de {{horas_mensuales}} horas. Las horas no utilizadas no se acumulan ni se trasladan a meses posteriores. El tiempo empleado corresponde a las actuaciones cubiertas solicitadas por el CLIENTE."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Todo trabajo adicional que supere el límite mensual se comunicará previamente al CLIENTE. Solo se realizará tras su autorización expresa y se facturará a 30 € por hora más IVA, salvo precio expresamente acordado para un trabajo concreto. Los proyectos fuera del alcance se presupuestarán por separado."
+    },
+    {
+      "kind": "heading",
+      "text": "6  Solicitudes y tiempos de respuesta"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El servicio se presta bajo demanda. El CLIENTE podrá solicitar asistencia por correo electrónico, WhatsApp o teléfono. El plazo de respuesta inicial será de {{plazo_respuesta}} días laborables, sin que ello implique un plazo garantizado de resolución de la incidencia."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La atención de urgencias en fin de semana solo estará incluida si el plan contratado la contempla. En el plan Pro podrá solicitarse atención urgente en fin de semana, sin plazo fijo de respuesta o resolución."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los plazos quedarán suspendidos mientras falten accesos, credenciales, permisos, información o autorizaciones necesarios para realizar el trabajo, y se reanudarán cuando se disponga de ellos."
+    },
+    {
+      "kind": "heading",
+      "text": "7  Colaboración del cliente"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El CLIENTE facilitará los accesos y permisos necesarios, mantendrá actualizados sus datos y comunicará las incidencias con información suficiente. Informará a KARMA de intervenciones técnicas de terceros que puedan afectar al servicio. KARMA no estará obligada a corregir gratuitamente daños o incompatibilidades causados por actuaciones ajenas a su alcance."
+    },
+    {
+      "kind": "heading",
+      "text": "8  Duración renovación y cambio de plan"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El contrato estará vigente desde {{fecha_inicio}} hasta {{fecha_fin}}, durante {{duracion_meses}} meses. No se renovará automáticamente. La continuidad requerirá una nueva aceptación expresa de las partes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El CLIENTE podrá solicitar un cambio de plan durante la vigencia del contrato. Las nuevas prestaciones y el precio se acordarán por escrito y la diferencia económica correspondiente se reflejará en la siguiente factura."
+    },
+    {
+      "kind": "heading",
+      "text": "9  Precio facturación e impago"
+    },
+    {
+      "kind": "paragraph",
+      "text": "La cuota será de {{cuota_mensual}} € más IVA al mes, con la periodicidad y forma de pago indicadas en las condiciones particulares. Los trabajos autorizados fuera de alcance se facturarán adicionalmente."
+    },
+    {
+      "kind": "paragraph",
+      "text": "En caso de impago, KARMA avisará al CLIENTE y concederá diez (10) días para regularizarlo. Si transcurre dicho plazo sin pago, KARMA podrá suspender la prestación del mantenimiento hasta la regularización, sin perjuicio de las cantidades exigibles. La suspensión no supone por sí misma la cancelación del contrato."
+    },
+    {
+      "kind": "heading",
+      "text": "10  Cancelación anticipada y finalización"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El CLIENTE podrá solicitar por escrito la cancelación antes del vencimiento. Cuando la cancelación sea voluntaria y no derive de un incumplimiento imputable a KARMA, abonará las cantidades ya vencidas y una compensación equivalente al 50 % de las cuotas futuras no vencidas hasta el fin del periodo, en la medida en que legalmente resulte exigible. La cancelación extinguirá las cuotas futuras restantes una vez satisfecha dicha compensación."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Cualquiera de las partes podrá resolver el contrato ante un incumplimiento grave de la otra, conforme a la normativa aplicable y previa comunicación cuando proceda. La finalización por vencimiento no generará penalización por cancelación anticipada."
+    },
+    {
+      "kind": "heading",
+      "text": "11  Confidencialidad"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ambas partes mantendrán la confidencialidad de los accesos, credenciales, información técnica, comercial y documentación no pública recibida durante la prestación, y no la utilizarán para fines ajenos al contrato. La obligación subsistirá tras su finalización, salvo información pública o divulgación legalmente exigible."
+    },
+    {
+      "kind": "heading",
+      "text": "12  Responsabilidad y servicios externos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "KARMA prestará los servicios con diligencia dentro del alcance pactado. Las incidencias atribuibles a proveedores externos, servidores no gestionados por KARMA, licencias o intervenciones de terceros se tratarán según el alcance contratado, sin garantizar la disponibilidad de servicios ajenos. Ninguna cláusula limita responsabilidades que no puedan excluirse legalmente."
+    },
+    {
+      "kind": "heading",
+      "text": "13  Protección de datos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las partes tratarán los datos personales necesarios para la gestión de la relación contractual conforme a la normativa aplicable. Si KARMA trata datos personales por cuenta del CLIENTE durante la prestación, las partes formalizarán el acuerdo de encargo del tratamiento correspondiente cuando resulte necesario, conforme al artículo 28 del Reglamento (UE) 2016/679."
+    },
+    {
+      "kind": "heading",
+      "text": "14  Comunicaciones y condiciones particulares"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los canales de comunicación contractual serán los designados por las partes: KARMA, info@karmawebs.com; CLIENTE, {{cliente_email}}. Las comunicaciones formales se efectuarán por {{canal_comunicaciones_formales}}, de modo que quede constancia cuando sea necesario."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las condiciones particulares expresamente aceptadas complementan el presente contrato. Cualquier modificación del alcance, precio o duración deberá quedar documentada y aceptada por ambas partes."
+    },
+    {
+      "kind": "heading",
+      "text": "15  Legislación y resolución de controversias"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El presente contrato se regirá por la legislación española. Las controversias se resolverán ante los órganos jurisdiccionales que resulten competentes conforme a la normativa aplicable, sin perjuicio de {{pacto_jurisdiccion}} cuando proceda."
+    },
+    {
+      "kind": "heading",
+      "text": "16  Aceptación y firma"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las partes manifiestan haber leído y aceptado el contenido del contrato y de las condiciones particulares. Podrán formalizar su aceptación mediante el sistema de firma electrónica de Karma, que conservará una copia del documento y los correspondientes registros de verificación, aceptación e integridad."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Por KARMA\nNombre: {{karma_representante}}\nFirma: {{firma_karma}}\nFecha: {{fecha_firma_karma}}"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Por el CLIENTE\nNombre: {{cliente_firmante}}\nFirma: {{firma_cliente}}\nFecha: {{fecha_firma_cliente}}"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Cada parte tendrá acceso a una copia del documento completamente firmado."
+    }
+  ],
+  "fields": [
+    "canal_comunicaciones_formales",
+    "cliente_domicilio",
+    "cliente_email",
+    "cliente_firmante",
+    "cliente_nif",
+    "cliente_razon_social",
+    "cliente_representante",
+    "cuota_mensual",
+    "dominios",
+    "duracion_meses",
+    "fecha_contrato",
+    "fecha_fin",
+    "fecha_firma_cliente",
+    "fecha_firma_karma",
+    "fecha_inicio",
+    "firma_cliente",
+    "firma_karma",
+    "forma_pago",
+    "horas_mensuales",
+    "karma_domicilio",
+    "karma_nif",
+    "karma_razon_social",
+    "karma_representante",
+    "localidad",
+    "observaciones_particulares",
+    "pacto_jurisdiccion",
+    "periodicidad_facturacion",
+    "plan",
+    "plazo_respuesta",
+    "servicios_excluidos",
+    "servicios_incluidos"
+  ],
+  "signers": [
+    "client",
+    "karma"
+  ]
+}

@@ -8,6 +8,7 @@ export const apps: Record<AppKey,{name:string;color:string;description:string;pa
   karma:{name:"Karma",color:"#d6d0c5",description:"Gestión interna de Karma.",panels:[]},
 };
 export const navigation = [
+  {path:"documents",name:"Documentos",module:"documents",apps:["karma"]},
   ...[{path:"dashboard",name:"Dashboard"},{path:"renewals",name:"Renovaciones"},{path:"sered",name:"Sered"},{path:"clients",name:"Clientes"},{path:"issues",name:"Incidencias"},{path:"settings",name:"Configuración"}].map(n=>({...n,module:n.path,apps:["network"]})),
   {path:"dashboard",name:"Resumen",module:"project_dashboard",apps:["work"]},
   {path:"projects",name:"Proyectos",module:"projects",apps:["work","social","care"]},
