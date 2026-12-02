@@ -10,6 +10,7 @@ import { api, downloadPdf, pdfUrl, states, type DocumentRow } from "./api";
 import { Signature } from "./Signature";
 import "./documents.css";
 type Client = {
+  legal_name?: string;
   id: string;
   name: string;
   company?: string;
@@ -194,7 +195,7 @@ export function Documents({
     if (c)
       setFields((f) => ({
         ...f,
-        cliente_razon_social: c.invoice_name || c.company || c.name,
+        cliente_razon_social: c.legal_name || c.company || c.name,
         cliente_nif: c.tax_id || "",
         cliente_domicilio: c.address || "",
         cliente_email: c.email || "",

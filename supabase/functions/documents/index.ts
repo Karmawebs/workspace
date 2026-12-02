@@ -372,7 +372,7 @@ export async function handler(req: Request) {
       const clients = [];
       for (let start = 0;; start += 1000) {
         const { data, error } = await client.from("kw_clients").select(
-          "id,name,company,email,contact_name,tax_id,address,invoice_name",
+          "id,name,company,legal_name,email,contact_name,tax_id,address,invoice_name",
         ).eq("workspace_id", b.workspaceId).eq("archived", false).order("name")
           .range(start, start + 999);
         if (error) throw error;

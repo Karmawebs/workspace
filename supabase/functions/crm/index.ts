@@ -46,6 +46,6 @@ Deno.serve(async(req)=>{
   const {data,error}=await userDb.from("kw_clients").select("*").eq("workspace_id",b.workspaceId).order("id").range(start,start+999);
   if(error)throw error; rows.push(...data); if(data.length<1000)break;
  }
- return reply({rows});
+ return reply({rows:rows.sort((a,b)=>a.name.localeCompare(b.name,"es"))});
  }catch(e){console.error("crm_failure", e instanceof Error ? e.message : "unknown");return reply({error:"No se pudo sincronizar el CRM. Reintenta."},502);}
 });
