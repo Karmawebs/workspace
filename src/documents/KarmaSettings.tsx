@@ -10,6 +10,7 @@ const fixedFields: Record<string, string> = {
   karma_razon_social: "Razón social de Karma",
   karma_nif: "NIF de Karma",
   karma_domicilio: "Domicilio de Karma",
+  karma_email: "Correo de Karma",
   karma_representante: "Representante de Karma",
   localidad: "Localidad",
   forma_pago: "Forma de pago",

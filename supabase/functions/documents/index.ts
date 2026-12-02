@@ -1,6 +1,11 @@
 import { validateSignatureImage } from "./signature-image.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import maintenance from "./templates/maintenance.json" with { type: "json" };
+import {
+  type ContractTemplate,
+  normalizeContract,
+  registry,
+} from "./templates/catalog.ts";
 import { type Block, makeOriginal, makeSigned, sha256 } from "./pdf.ts";
 import { sendMail, verifySender } from "./mail.ts";
 const origin = "https://workspace.karmawebs.com";
@@ -48,7 +53,6 @@ const encode = (b: Uint8Array) => {
   }
   return btoa(s);
 };
-const registry = [maintenance];
 const signatureFields = [
   "firma_karma",
   "firma_cliente",
@@ -60,7 +64,7 @@ const consentText =
 export function fields(
   input: unknown,
   complete = false,
-  template = maintenance,
+  template: ContractTemplate = maintenance,
 ) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw Error("Campos no válidos");
@@ -79,10 +83,17 @@ export function fields(
     }
     result[field] = String(val || "").trim();
     if (
-      result[field].length > 6000 ||
+      result[field].length >
+        (template.ui &&
+            (template.ui[field]?.type === "list" ||
+              field.startsWith("detalle_") || field === "resumen_economico")
+          ? 30000
+          : 6000) ||
       /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(result[field])
     ) throw Error("Valor no válido: " + field);
-    if (complete && !result[field]) throw Error("Completa el campo " + field);
+    if (complete && !template.ui && !result[field]) {
+      throw Error("Completa el campo " + field);
+    }
   }
   if (complete && template.key === "maintenance") {
     if (result.cliente_email.length > 254) {
@@ -108,9 +119,12 @@ export function fields(
       throw Error("La fecha final debe ser posterior al inicio");
     }
   }
-  return result;
+  return normalizeContract(result, template, complete);
 }
-export function render(values: Record<string, string>, template = maintenance) {
+export function render(
+  values: Record<string, string>,
+  template: ContractTemplate = maintenance,
+) {
   return template.blocks.map((b) => ({
     ...b,
     text: b.text.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key] || "—"),
@@ -374,6 +388,8 @@ export async function handler(req: Request) {
           key: t.key,
           name: t.name,
           version: t.version,
+          ui: t.ui,
+          cover: t.cover,
           fields: t.fields.filter((f) => !signatureFields.includes(f)),
         })),
         clients,
@@ -384,6 +400,12 @@ export async function handler(req: Request) {
     }
     if (b.action === "settings") {
       const clean = fields(b.fields);
+      const email = String(b.fields?.karma_email || "info@karmawebs.com")
+        .trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw Error("Correo de Karma no válido");
+      }
+      clean.karma_email = email;
       const allowed = Object.fromEntries(
         Object.entries(clean).filter(([k]) =>
           k.startsWith("karma_") ||
@@ -437,12 +459,31 @@ export async function handler(req: Request) {
     }
     if (b.action === "list") {
       const page = Math.max(0, Math.floor(Number(b.page) || 0));
-      const { data, error, count } = await client.from("kw_documents").select(
+      let query = client.from("kw_documents").select(
         "id,title,client_id,template_key,state,created_at,completed_at,expires_at,parent_id",
         { count: "exact" },
       ).eq("workspace_id", b.workspaceId).order("created_at", {
         ascending: false,
-      }).range(page * 50, page * 50 + 49);
+      });
+      if (b.clientId) query = query.eq("client_id", b.clientId);
+      if (b.template) query = query.eq("template_key", b.template);
+      const now = new Date().toISOString();
+      if (b.state === "expired") {
+        query = query.or(
+          `state.eq.expired,and(state.in.(pending,partial),expires_at.lte.${now})`,
+        );
+      } else if (
+        ["draft", "pending", "partial", "signed", "cancelled"].includes(b.state)
+      ) {
+        query = query.eq("state", b.state);
+        if (["pending", "partial"].includes(b.state)) {
+          query = query.gt("expires_at", now);
+        }
+      }
+      const { data, error, count } = await query.range(
+        page * 50,
+        page * 50 + 49,
+      );
       if (error) throw error;
       return json({
         documents: data.map((row) => ({
@@ -518,6 +559,7 @@ export async function handler(req: Request) {
             render(fields(b.fields, false, template), template),
             d.title,
             d.id,
+            template.cover,
           ),
         ),
       });
@@ -529,7 +571,7 @@ export async function handler(req: Request) {
       if (!template) throw Error("Plantilla no disponible");
       fields(d.fields, true, template);
       if (d.original_path) return json({ document: d });
-      const bytes = await makeOriginal(d.blocks, d.title, d.id);
+      const bytes = await makeOriginal(d.blocks, d.title, d.id, template.cover);
       const stored = await upload(client, d, "original", bytes);
       return json({
         document: await rpc(client, "original", d.id, {

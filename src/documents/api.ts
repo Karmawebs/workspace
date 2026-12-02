@@ -2,6 +2,8 @@ import { db } from "../lib/supabase";
 export type DocumentRow = {
   id: string;
   client_id: string;
+  template_key: string;
+  template_version: number;
   title: string;
   state: string;
   created_at: string;

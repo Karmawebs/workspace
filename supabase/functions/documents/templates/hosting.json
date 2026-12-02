@@ -1,0 +1,664 @@
+{
+  "key": "hosting",
+  "version": 1,
+  "name": "Contrato de servidor y dominio",
+  "source_sha256": "94edbadcb9da74c0df232a4f84cd87fcd7d3323cff2762f627e1fca79fe88745",
+  "source_file": "Contrato_Servidor_y_Dominio_Karma.docx",
+  "blocks": [
+    {
+      "kind": "title",
+      "text": "Contrato de servidor y dominio"
+    },
+    {
+      "kind": "paragraph",
+      "text": "En {{localidad}}, a {{fecha_contrato}}."
+    },
+    {
+      "kind": "heading",
+      "text": "1  Partes contratantes"
+    },
+    {
+      "kind": "paragraph",
+      "text": "De una parte, {{karma_razon_social}}, con NIF {{karma_nif}}, domicilio en {{karma_domicilio}}, que actúa bajo la marca KARMA, representada por {{karma_representante}} (en adelante, KARMA)."
+    },
+    {
+      "kind": "paragraph",
+      "text": "De otra parte, {{cliente_razon_social}}, con NIF/CIF {{cliente_nif}}, domicilio en {{cliente_domicilio}}, representada, cuando proceda, por {{cliente_representante}}, correo {{cliente_email}} (en adelante, el CLIENTE). Ambas partes se reconocen capacidad suficiente para contratar."
+    },
+    {
+      "kind": "heading",
+      "text": "2  Objeto y servicio contratado"
+    },
+    {
+      "kind": "paragraph",
+      "text": "KARMA prestará el servicio de alojamiento web, gestión del dominio y servicios de infraestructura y correo expresamente recogidos en este contrato. El servicio es independiente del mantenimiento técnico o de contenidos de la página web."
+    },
+    {
+      "kind": "row",
+      "text": "Concepto\tCondiciones acordadas"
+    },
+    {
+      "kind": "row",
+      "text": "Plan\t{{plan_servidor}}"
+    },
+    {
+      "kind": "row",
+      "text": "Web y dominio principal\t{{dominio_principal}}"
+    },
+    {
+      "kind": "row",
+      "text": "Inicio y vencimiento\t{{fecha_inicio}}  /  {{fecha_vencimiento}}"
+    },
+    {
+      "kind": "row",
+      "text": "Forma de pago\tAnual por adelantado · {{forma_pago}}"
+    },
+    {
+      "kind": "row",
+      "text": "Cuentas de correo incluidas\t{{correos_incluidos}}"
+    },
+    {
+      "kind": "row",
+      "text": "Especificaciones\t{{especificaciones_tecnicas}}"
+    },
+    {
+      "kind": "heading",
+      "text": "3  Precio y servicios adicionales"
+    },
+    {
+      "kind": "row",
+      "text": "Concepto\tImporte sin IVA"
+    },
+    {
+      "kind": "row",
+      "text": "Alojamiento y dominio principal\t{{precio_plan_anual}} € / año"
+    },
+    {
+      "kind": "row",
+      "text": "Correos adicionales\t{{detalle_correos_adicionales}}"
+    },
+    {
+      "kind": "row",
+      "text": "Dominios adicionales\t{{detalle_dominios_adicionales}}"
+    },
+    {
+      "kind": "row",
+      "text": "Otros extras\t{{detalle_extras}}"
+    },
+    {
+      "kind": "row",
+      "text": "Base imponible / IVA / Total\t{{base_imponible}} € / {{iva}} € / {{total}} €"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los importes se expresan sin IVA, salvo el total con impuestos. Los extras se detallarán con su cantidad, precio, periodicidad y, cuando corresponda, fecha de renovación."
+    },
+    {
+      "kind": "heading",
+      "text": "02  /  ALCANCE"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Servicios de infraestructura"
+    },
+    {
+      "kind": "heading",
+      "text": "4  Prestaciones incluidas"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El alcance efectivo será el consignado en las condiciones particulares. El plan Básico de referencia comprende:"
+    },
+    {
+      "kind": "row",
+      "text": "Recurso\tPlan Básico"
+    },
+    {
+      "kind": "row",
+      "text": "Almacenamiento\t3 GB SSD"
+    },
+    {
+      "kind": "row",
+      "text": "Memoria RAM\t1 GB garantizado"
+    },
+    {
+      "kind": "row",
+      "text": "Procesador\t1 vCore dedicado"
+    },
+    {
+      "kind": "row",
+      "text": "Transferencia\tIlimitada dentro de las condiciones de uso del servicio"
+    },
+    {
+      "kind": "row",
+      "text": "Tecnología\tcPanel · LiteSpeed · alojamiento WordPress"
+    },
+    {
+      "kind": "row",
+      "text": "Dominio y seguridad\t1 dominio · certificado SSL"
+    },
+    {
+      "kind": "row",
+      "text": "Correo profesional\t2 cuentas"
+    },
+    {
+      "kind": "row",
+      "text": "Copias de seguridad\tAutomáticas semanales"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Precio de referencia del Básico: 100 € anuales más IVA. El Avanzado dispone, como referencia, de 25 GB NVMe, 1,5 GB de RAM garantizada y hasta 5 vCore, además de soporte prioritario y copias ampliadas. Para el Avanzado y el Personalizado prevalecerán las especificaciones, recursos, cuentas y precio de las condiciones particulares."
+    },
+    {
+      "kind": "heading",
+      "text": "4.1  Qué incluye el servicio"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Alojamiento y configuración inicial del entorno contratado, incluido el traslado inicial de la web cuando resulte necesario y esté acordado."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Gestión del registro o traslado del dominio principal y de su renovación anual; configuración de DNS y SSL."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Creación y soporte de las cuentas de correo contratadas."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Soporte sobre incidencias de infraestructura, conectividad, dominio, certificado SSL y correo alojado."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Copias automáticas semanales de seguridad y restauración en caso de incidencia cubierta, cuando exista una copia recuperable."
+    },
+    {
+      "kind": "heading",
+      "text": "4.2  Qué no incluye el servicio"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Mantenimiento de WordPress, actualizaciones de temas o plugins y corrección de fallos propios de la aplicación web."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Cambios de contenido, diseño, nuevas funcionalidades, SEO, licencias y desarrollo."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Servicios o recursos adicionales no contratados y asistencia de migración a otro proveedor."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los trabajos excluidos podrán contratarse mediante un presupuesto independiente o el correspondiente contrato de mantenimiento."
+    },
+    {
+      "kind": "heading",
+      "text": "03  /  GESTIÓN DEL SERVICIO"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Vigencia y renovación"
+    },
+    {
+      "kind": "heading",
+      "text": "5  Duración y pago"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El alojamiento se contrata por un periodo anual y se abona íntegramente por adelantado. La fecha de activación y la de vencimiento figuran en las condiciones particulares. Los dominios adicionales podrán tener vencimientos propios."
+    },
+    {
+      "kind": "heading",
+      "text": "6  Renovación y avisos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "KARMA comunicará la fecha y el importe de renovación con 30 días naturales de antelación y enviará un segundo aviso 7 días naturales antes si la renovación sigue pendiente. No existe renovación automática: será necesario que el CLIENTE confirme expresamente y abone el servicio antes de su vencimiento."
+    },
+    {
+      "kind": "heading",
+      "text": "7  Ampliaciones y extras"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El CLIENTE podrá solicitar la ampliación de recursos o el cambio a un plan superior durante la anualidad. KARMA coordinará la configuración o traslado necesario para el cambio, procurando minimizar las interrupciones."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Correos adicionales: {{precio_correo_adicional}} € anuales más IVA por cuenta. Las nuevas cuentas y ampliaciones recurrentes del servidor se facturarán proporcionalmente al tiempo restante hasta la próxima renovación del alojamiento."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Dominios adicionales: se facturará la anualidad completa al precio aplicable a cada dominio desde su contratación, con su propia fecha de vencimiento."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Extras personalizados: se detallarán individualmente, indicando si tienen pago único o recurrente y la periodicidad acordada."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las modificaciones y sus importes deberán contar con la aceptación previa del CLIENTE."
+    },
+    {
+      "kind": "heading",
+      "text": "8  Vencimiento sin renovación"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Si el CLIENTE no renueva y abona el servicio antes de su vencimiento, KARMA podrá desactivar el alojamiento y los servicios asociados que hayan vencido. El dominio se regirá por los plazos del registrador; la conservación de una copia no garantiza su recuperación."
+    },
+    {
+      "kind": "paragraph",
+      "text": "KARMA conservará una copia recuperable de la web durante 30 días naturales desde el vencimiento, cuando exista, y avisará previamente al CLIENTE antes de eliminarla. Transcurrido dicho periodo podrá suprimirla, sin perjuicio de obligaciones legales o de las instrucciones aplicables en materia de protección de datos."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La reactivación y restauración de la web tras el vencimiento tendrá un coste adicional de 50 € (más los impuestos que correspondan), además de los importes de renovación que correspondan, siempre que sea técnicamente posible. La entrega de una copia para traslado a otro proveedor se regirá por la cláusula 10."
+    },
+    {
+      "kind": "heading",
+      "text": "04  /  CONDICIONES GENERALES"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Finalización y responsabilidades"
+    },
+    {
+      "kind": "heading",
+      "text": "9  Cancelación anticipada"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El CLIENTE podrá solicitar la finalización anticipada. En caso de cancelación voluntaria durante la anualidad, no se devolverá la parte proporcional del importe anual abonado, dado el compromiso de contratación de recursos e infraestructura, salvo pacto distinto, incumplimiento imputable a KARMA o disposición legal aplicable que reconozca al CLIENTE el derecho al reembolso. No se exigirá la renovación del servicio."
+    },
+    {
+      "kind": "heading",
+      "text": "10  Entrega de datos y traslado"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Al finalizar el servicio o solicitar el traslado, KARMA facilitará sin coste adicional los archivos y base de datos de la web, los datos de correo disponibles y la información o código de transferencia del dominio cuando corresponda, mediante un canal seguro y a una persona autorizada. El CLIENTE deberá solicitar la entrega antes de finalizar el plazo de conservación. Si contrata a KARMA para ejecutar la migración, configurar otro alojamiento o resolver incompatibilidades del nuevo entorno, estos trabajos se presupuestarán aparte."
+    },
+    {
+      "kind": "heading",
+      "text": "11  Obligaciones y uso del servicio"
+    },
+    {
+      "kind": "paragraph",
+      "text": "KARMA prestará el servicio con diligencia y actuará ante incidencias de infraestructura. El CLIENTE facilitará los accesos necesarios, mantendrá actualizados sus datos y utilizará el servicio de forma lícita, evitando actuaciones que comprometan su seguridad o la de terceros. Deberá comunicar incidencias y realizar, cuando proceda, sus propias copias de información crítica."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los recursos adicionales, licencias externas o servicios de terceros no incluidos deberán contratarse expresamente. Las actuaciones correctivas fuera del alcance requerirán aceptación previa de su presupuesto."
+    },
+    {
+      "kind": "heading",
+      "text": "12  Seguridad y responsabilidad"
+    },
+    {
+      "kind": "paragraph",
+      "text": "KARMA aplicará medidas razonables de seguridad y recuperación, pero no garantiza una disponibilidad ininterrumpida, ausencia absoluta de incidentes ni recuperación de todos los datos. Las copias semanales no sustituyen una estrategia propia de conservación de información crítica."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los servicios de registradores, proveedores de infraestructura y otros terceros podrán estar sujetos a incidencias y condiciones externas. KARMA responderá de las obligaciones que le sean imputables conforme al contrato y a la normativa aplicable; no se excluye ninguna responsabilidad que legalmente no pueda limitarse."
+    },
+    {
+      "kind": "heading",
+      "text": "13  Incumplimientos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ante un incumplimiento grave de cualquiera de las partes, la otra podrá exigir su subsanación o resolver el contrato en los términos legalmente procedentes. Cuando sea posible, se comunicará la incidencia y se dará oportunidad razonable de subsanarla."
+    },
+    {
+      "kind": "heading",
+      "text": "05  /  ACEPTACIÓN"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Confidencialidad y firma"
+    },
+    {
+      "kind": "heading",
+      "text": "14  Confidencialidad y protección de datos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ambas partes mantendrán la confidencialidad de credenciales, información técnica, comercial y documentación no pública recibida durante el servicio, también tras su finalización. Quedan exceptuadas las divulgaciones legalmente exigibles."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las partes tratarán los datos necesarios para la relación contractual conforme a la normativa aplicable. Cuando KARMA aloje o trate datos personales por cuenta del CLIENTE, se formalizará antes de dicho tratamiento el acuerdo de encargo previsto en el artículo 28 del Reglamento (UE) 2016/679, incluyendo las condiciones de devolución o supresión y el régimen de subencargados. La conservación y eliminación se ajustarán a dicho acuerdo y a la ley."
+    },
+    {
+      "kind": "heading",
+      "text": "15  Condiciones particulares y legislación"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las condiciones particulares expresamente aceptadas complementan el contrato. Cualquier modificación deberá documentarse y ser aceptada por ambas partes. Se aplicará la legislación española y serán competentes los órganos jurisdiccionales que determine la normativa aplicable, sin establecer un fuero específico."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Condiciones especiales acordadas: {{clausulas_adicionales}}."
+    },
+    {
+      "kind": "heading",
+      "text": "16  Aceptación y firma"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las partes declaran haber leído y aceptado las condiciones del contrato. Podrán formalizarlo mediante firma electrónica, conservándose una copia íntegra del documento aceptado y los registros correspondientes. Cada parte tendrá acceso a su ejemplar firmado."
+    },
+    {
+      "kind": "row",
+      "text": "POR KARMA\tPOR EL CLIENTE"
+    },
+    {
+      "kind": "row",
+      "text": "{{karma_representante}}\t{{cliente_firmante}}"
+    },
+    {
+      "kind": "row",
+      "text": "Condiciones particulares\t{{observaciones_particulares}}"
+    },
+    {
+      "kind": "row",
+      "text": "Desglose económico por periodicidad\t{{resumen_economico}}"
+    }
+  ],
+  "fields": [
+    "localidad",
+    "fecha_contrato",
+    "karma_razon_social",
+    "karma_nif",
+    "karma_domicilio",
+    "karma_representante",
+    "karma_email",
+    "cliente_razon_social",
+    "cliente_nif",
+    "cliente_domicilio",
+    "cliente_representante",
+    "cliente_email",
+    "cliente_firmante",
+    "fecha_inicio",
+    "forma_pago",
+    "observaciones_particulares",
+    "clausulas_adicionales",
+    "iva_porcentaje",
+    "plan_servidor",
+    "dominio_principal",
+    "fecha_vencimiento",
+    "precio_plan_anual",
+    "correos_incluidos",
+    "precio_correo_adicional",
+    "especificaciones_tecnicas",
+    "correos",
+    "dominios_extra",
+    "extras",
+    "base_imponible",
+    "detalle_correos_adicionales",
+    "detalle_dominios_adicionales",
+    "detalle_extras",
+    "iva",
+    "resumen_economico",
+    "total"
+  ],
+  "signers": [
+    "client",
+    "karma"
+  ],
+  "ui": {
+    "localidad": {
+      "label": "Localidad",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "fecha_contrato": {
+      "label": "Fecha del contrato",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_razon_social": {
+      "label": "Razón social de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_nif": {
+      "label": "NIF de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_domicilio": {
+      "label": "Domicilio de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_representante": {
+      "label": "Representante de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_email": {
+      "label": "Correo de Karma",
+      "type": "email",
+      "default": "info@karmawebs.com",
+      "required": true
+    },
+    "cliente_razon_social": {
+      "label": "Razón social del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_nif": {
+      "label": "NIF/CIF del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_domicilio": {
+      "label": "Domicilio del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_representante": {
+      "label": "Representante del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_email": {
+      "label": "Correo del firmante",
+      "type": "email",
+      "default": "",
+      "required": true
+    },
+    "cliente_firmante": {
+      "label": "Nombre del firmante",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "fecha_inicio": {
+      "label": "Fecha de inicio",
+      "type": "date",
+      "default": "",
+      "required": true
+    },
+    "forma_pago": {
+      "label": "Forma de pago",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "observaciones_particulares": {
+      "label": "Condiciones particulares",
+      "type": "textarea",
+      "default": "Sin condiciones particulares adicionales",
+      "required": false
+    },
+    "clausulas_adicionales": {
+      "label": "Cláusulas adicionales",
+      "type": "textarea",
+      "default": "Sin cláusulas adicionales",
+      "required": false
+    },
+    "iva_porcentaje": {
+      "label": "IVA (%)",
+      "type": "number",
+      "default": "21",
+      "required": true
+    },
+    "plan_servidor": {
+      "label": "Tipo de servidor",
+      "type": "select",
+      "default": "Básico",
+      "required": true,
+      "options": [
+        "Básico",
+        "Avanzado",
+        "Personalizado"
+      ]
+    },
+    "dominio_principal": {
+      "label": "Dominio principal",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "fecha_vencimiento": {
+      "label": "Fecha de vencimiento",
+      "type": "date",
+      "default": "",
+      "required": true
+    },
+    "precio_plan_anual": {
+      "label": "Precio anual del servidor sin IVA (€)",
+      "type": "number",
+      "default": "100",
+      "required": true
+    },
+    "correos_incluidos": {
+      "label": "Cuentas de correo incluidas",
+      "type": "number",
+      "default": "2",
+      "required": true
+    },
+    "precio_correo_adicional": {
+      "label": "Precio anual por correo adicional sin IVA (€)",
+      "type": "number",
+      "default": "10",
+      "required": true
+    },
+    "especificaciones_tecnicas": {
+      "label": "Especificaciones técnicas",
+      "type": "textarea",
+      "default": "3 GB SSD; 1 GB RAM garantizada; 1 vCore dedicado; transferencia ilimitada dentro de las condiciones de uso; cPanel; LiteSpeed; alojamiento WordPress; 1 dominio; SSL; 2 cuentas; copias automáticas semanales",
+      "required": true
+    },
+    "correos": {
+      "label": "Cuentas de correo adicionales",
+      "type": "list",
+      "default": "[]",
+      "required": false,
+      "columns": [
+        {
+          "label": "Cuenta",
+          "type": "text",
+          "default": "",
+          "required": true,
+          "key": "concepto"
+        },
+        {
+          "label": "Fecha de alta",
+          "type": "date",
+          "default": "",
+          "required": true,
+          "key": "fecha"
+        }
+      ]
+    },
+    "dominios_extra": {
+      "label": "Dominios adicionales",
+      "type": "list",
+      "default": "[]",
+      "required": false,
+      "columns": [
+        {
+          "label": "Dominio",
+          "type": "text",
+          "default": "",
+          "required": true,
+          "key": "concepto"
+        },
+        {
+          "label": "Precio anual sin IVA (€)",
+          "type": "number",
+          "default": "",
+          "required": true,
+          "key": "precio"
+        },
+        {
+          "label": "Vencimiento propio",
+          "type": "date",
+          "default": "",
+          "required": true,
+          "key": "fecha"
+        }
+      ]
+    },
+    "extras": {
+      "label": "Servicios adicionales",
+      "type": "list",
+      "default": "[]",
+      "required": false,
+      "columns": [
+        {
+          "label": "Concepto",
+          "type": "text",
+          "default": "",
+          "required": true,
+          "key": "concepto"
+        },
+        {
+          "label": "Precio sin IVA (€)",
+          "type": "number",
+          "default": "",
+          "required": true,
+          "key": "precio"
+        },
+        {
+          "label": "Periodicidad",
+          "type": "select",
+          "default": "Puntual",
+          "required": true,
+          "options": [
+            "Puntual",
+            "Mensual",
+            "Trimestral",
+            "Anual"
+          ],
+          "key": "periodicidad"
+        }
+      ]
+    }
+  },
+  "cover": {
+    "label": "SERVIDOR Y DOMINIO",
+    "lines": [
+      "Contrato de",
+      "servidor y dominio"
+    ]
+  }
+}

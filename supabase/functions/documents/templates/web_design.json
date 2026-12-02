@@ -1,0 +1,600 @@
+{
+  "key": "web_design",
+  "version": 1,
+  "name": "Contrato de diseño web",
+  "source_sha256": "cfde701ec056c5609c562a1b4c71f951123240e2be49e9421973f9f9d9e82583",
+  "source_file": "Karma - Contrato de diseño web.docx",
+  "blocks": [
+    {
+      "kind": "title",
+      "text": "Contrato de servicios de diseño web"
+    },
+    {
+      "kind": "paragraph",
+      "text": "En {{localidad}}, a {{fecha_contrato}}."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Datos de las partes"
+    },
+    {
+      "kind": "paragraph",
+      "text": "PRESTADOR · {{karma_razon_social}}, con NIF {{karma_nif}}, domicilio en {{karma_domicilio}} y correo electrónico {{karma_email}}, que actúa bajo la marca comercial Karma (en adelante, «Karma»)."
+    },
+    {
+      "kind": "paragraph",
+      "text": "CLIENTE · {{cliente_razon_social}}, con NIF/CIF {{cliente_nif}}, domicilio en {{cliente_domicilio}} y correo electrónico {{cliente_email}}, representado, en su caso, por {{cliente_representante}} (en adelante, «el Cliente»)."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ambas partes acuerdan las siguientes condiciones para el desarrollo del proyecto web identificado en la propuesta comercial {{referencia_propuesta}}, que se incorpora al presente contrato como anexo."
+    },
+    {
+      "kind": "heading",
+      "text": "1  Objeto y alcance del proyecto"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma prestará los servicios de diseño, desarrollo y puesta en funcionamiento de la página web descrita en la propuesta aceptada. La arquitectura, jerarquía de contenidos, número de páginas y funcionalidades acordadas al inicio del proyecto determinarán su alcance."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El servicio incluye el desarrollo del prototipo funcional, las modificaciones comprendidas en el alcance aprobado, la adaptación a dispositivos móviles, la configuración SEO básica, la instalación y configuración de Elementor Pro y la tutoría final, en los términos de este contrato. Los servicios adicionales solo se incluirán cuando se indiquen expresamente en la propuesta."
+    },
+    {
+      "kind": "heading",
+      "text": "2  Precio y condiciones de pago"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El precio total será el recogido en la propuesta aceptada, con los impuestos que correspondan. Se abonará en dos pagos: el {{pago_inicial_porcentaje}} % inicial tras la aceptación de la propuesta y emisión de la factura, y el {{pago_final_porcentaje}} % restante después de la revisión y aprobación definitiva de la web por el Cliente."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El proyecto comenzará una vez recibido el primer pago. La publicación definitiva de la web, la entrega de las credenciales de administración y la cesión de los derechos convenidos sobre los elementos específicos del proyecto quedarán condicionadas a la recepción del pago íntegro."
+    },
+    {
+      "kind": "heading",
+      "text": "3  Metodología y cronograma"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los plazos son orientativos y se concretarán en la propuesta comercial según las características del proyecto. El proceso de trabajo comprende las siguientes fases:"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Recopilación de materiales. El Cliente facilitará la documentación, imágenes, textos, accesos y demás recursos identificados en el briefing. Se prevé aproximadamente {{plazo_materiales}}, condicionada a la entrega efectiva de esta información."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Diseño y desarrollo. Karma elaborará el prototipo funcional conforme a la arquitectura y funcionalidades aprobadas. Duración orientativa de {{plazo_diseno}}, según la complejidad."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Presentación del prototipo. Karma realizará una reunión de presentación y proporcionará acceso de revisión para que el Cliente pueda navegar por la web y solicitar ajustes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Modificaciones y adaptación móvil. Karma aplicará los ajustes incluidos en el alcance y preparará la versión móvil. Duración orientativa de {{plazo_revision}}, según las modificaciones y la agilidad de las validaciones."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Revisión definitiva. Se celebrará una nueva reunión para comprobar los cambios y la versión móvil. Se realizarán los ajustes pendientes que estén dentro del alcance hasta la validación definitiva."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Entrega y tutoría. Tras la validación y el pago completo, se publicará la web, se entregarán las credenciales correspondientes y se impartirá la tutoría final."
+    },
+    {
+      "kind": "heading",
+      "text": "4  Colaboración del Cliente y retrasos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El Cliente se compromete a facilitar los recursos necesarios, designar un interlocutor y comunicar sus observaciones y aprobaciones con diligencia. Los retrasos debidos a materiales pendientes, respuestas tardías o cambios solicitados podrán modificar el cronograma sin constituir incumplimiento de Karma en la medida en que le sean ajenos."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Transcurridos 30 días naturales sin respuesta o sin la entrega de información necesaria, Karma podrá suspender temporalmente el proyecto, previa comunicación al Cliente. Una vez recibida la información pendiente, ambas partes acordarán un nuevo calendario conforme a la disponibilidad razonable de Karma."
+    },
+    {
+      "kind": "heading",
+      "text": "5  Modificaciones y ampliaciones"
+    },
+    {
+      "kind": "paragraph",
+      "text": "No se establece un número fijo de rondas de modificaciones durante el desarrollo. Se incluyen los ajustes de textos, imágenes, composición y diseño que respeten la arquitectura, las páginas y las funcionalidades acordadas."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La creación de páginas adicionales, la incorporación de nuevas funcionalidades o una reestructuración sustancial de la jerarquía, arquitectura o conjunto de páginas constituirán ampliaciones del alcance. Karma comunicará su coste y repercusión en el calendario y solo las ejecutará previa aceptación del Cliente."
+    },
+    {
+      "kind": "heading",
+      "text": "6  Alojamiento dominio y mantenimiento"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El alojamiento web, el dominio y el mantenimiento son servicios independientes del diseño web, salvo inclusión expresa en la propuesta. El Cliente podrá contratarlos directamente con terceros o con Karma mediante los contratos correspondientes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Si el Cliente utiliza proveedores externos, facilitará los accesos necesarios y garantizará que el entorno reúne los requisitos técnicos acordados. Karma no responderá por incidencias atribuibles exclusivamente a dichos proveedores o a servicios ajenos a su control, sin perjuicio de sus propias obligaciones."
+    },
+    {
+      "kind": "heading",
+      "text": "7  Licencias y herramientas de terceros"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Todos los proyectos incluyen, como mínimo, la instalación y configuración de Elementor Pro. La licencia de Karma y las demás licencias premium que aporte la agencia no se transfieren al Cliente con la entrega de la web y se regirán por las condiciones de sus fabricantes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las licencias aportadas por Karma estarán activas mientras el Cliente mantenga contratado un servicio de Karma que las incluya. Si no lo contrata o lo cancela, cesará el acceso a dichas licencias y el Cliente deberá disponer de sus propias licencias si desea mantener el acceso a las prestaciones, actualizaciones y soporte que dependan de ellas. Karma informará de las licencias relevantes para el proyecto."
+    },
+    {
+      "kind": "heading",
+      "text": "8  SEO y puesta en funcionamiento"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El desarrollo incluye una configuración y optimización SEO básica orientada a facilitar la indexación en Google. No comprende campañas de posicionamiento continuado, publicidad o estrategias SEO adicionales, salvo contratación expresa. Karma no garantiza posiciones concretas, volúmenes de tráfico ni fechas de indexación, al depender de factores externos."
+    },
+    {
+      "kind": "heading",
+      "text": "9  Validación publicación y tutoría"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El Cliente revisará la web y confirmará por escrito su aprobación definitiva. Tras el pago íntegro, Karma realizará la publicación en el entorno acordado y facilitará las credenciales necesarias para su gestión, sin incluir accesos a cuentas internas, compartidas o licencias de Karma."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La entrega incluye una tutoría de gestión básica, con duración orientativa de 30 minutos y un máximo de una hora, adaptada a la complejidad del proyecto. Las sesiones adicionales podrán contratarse por separado."
+    },
+    {
+      "kind": "heading",
+      "text": "10  Garantía técnica"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma ofrece un periodo de soporte técnico de 30 días naturales desde la entrega para corregir, sin coste adicional, los errores atribuibles al desarrollo contratado que se comuniquen durante dicho periodo."
+    },
+    {
+      "kind": "paragraph",
+      "text": "No comprende nuevas funcionalidades, cambios de contenido o diseño posteriores a la validación, tareas de mantenimiento, actualizaciones ordinarias ni incidencias causadas por intervenciones de terceros o del Cliente, cuando no sean imputables a Karma. Esta cobertura comercial no limita las garantías y responsabilidades legales aplicables."
+    },
+    {
+      "kind": "heading",
+      "text": "11  Materiales y textos legales"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El Cliente facilitará información veraz y materiales para los que disponga de los derechos, permisos y autorizaciones necesarios. Karma utilizará estos materiales para ejecutar el proyecto y advertirá de las incidencias que detecte."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma preparará e incorporará una base de los textos legales correspondientes a la web, como aviso legal y políticas de privacidad y cookies, y aplicará las correcciones que facilite el Cliente. Este deberá revisarlos y validarlos, preferiblemente con su asesoría jurídica, antes de la publicación."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La preparación de estos textos no incluye asesoramiento jurídico especializado. El Cliente, como titular de la web, deberá mantenerlos adaptados a su actividad y a los tratamientos de datos y servicios efectivamente utilizados, sin perjuicio de las obligaciones propias de Karma en la implementación técnica contratada."
+    },
+    {
+      "kind": "heading",
+      "text": "12  Confidencialidad y protección de datos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ambas partes mantendrán la confidencialidad de la información no pública y protegerán las credenciales y documentación recibidas. Solo podrán utilizarlas para ejecutar el contrato o cumplir obligaciones legales."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Cuando Karma deba tratar datos personales por cuenta del Cliente, ambas partes formalizarán antes del acceso el correspondiente acuerdo de encargo del tratamiento conforme al artículo 28 del RGPD. Cada parte será responsable de los tratamientos que realice para sus propias finalidades."
+    },
+    {
+      "kind": "heading",
+      "text": "13  Propiedad intelectual y porfolio"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Una vez abonado íntegramente el proyecto, Karma cede al Cliente, en exclusiva respecto de los elementos originales creados específicamente para su web y sobre los que pueda disponer, los derechos de reproducción, distribución, comunicación pública y transformación necesarios para su explotación, publicación, modificación y mantenimiento, en todo el mundo, durante el plazo legal de protección, en los medios y modalidades conocidos necesarios para dichos usos. La contraprestación de esta cesión está incluida en el precio pactado."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Quedan excluidos los materiales y herramientas preexistentes de Karma, sus métodos y recursos reutilizables, el software libre, las fuentes y demás componentes de terceros, sujetos a sus licencias respectivas. El Cliente conserva los derechos sobre los materiales que aporte. El uso de componentes preexistentes propios de Karma integrados en la web se autoriza de forma no exclusiva para el funcionamiento y mantenimiento de la web entregada."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma se reserva el derecho de mostrar el proyecto publicado, incluidas capturas y enlaces a sus páginas públicas, en su porfolio, redes sociales y materiales comerciales, sin divulgar información confidencial ni datos personales sin base legitimadora. Asimismo, podrá incorporar una firma identificativa de Karma en el pie de página de la web."
+    },
+    {
+      "kind": "heading",
+      "text": "14  Cancelación anticipada"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Si el Cliente cancela voluntariamente el proyecto una vez iniciado, por causa no imputable a Karma, el {{pago_inicial_porcentaje}} % inicial tendrá carácter no reembolsable como compensación pactada por el trabajo realizado y los recursos comprometidos, siempre que resulte exigible y proporcionado conforme a la normativa aplicable. Karma no reclamará el {{pago_final_porcentaje}} % restante por dicha cancelación. Si legalmente procede un ajuste, se regularizarán los importes y la facturación correspondiente."
+    },
+    {
+      "kind": "paragraph",
+      "text": "En caso de incumplimiento esencial de cualquiera de las partes, la otra podrá solicitar la resolución y las consecuencias que correspondan conforme a la ley. No se limitan los derechos imperativos, incluido el desistimiento cuando legalmente proceda."
+    },
+    {
+      "kind": "heading",
+      "text": "15  Comunicaciones y legislación"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las partes podrán documentar aprobaciones, solicitudes y comunicaciones por correo electrónico u otro canal acordado que permita acreditar su contenido. El contrato se regirá por la legislación española. Las controversias se intentarán resolver de mutuo acuerdo y, en su defecto, ante los órganos competentes conforme a la normativa aplicable."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Aceptación y firmas"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las partes manifiestan su conformidad con el presente contrato y la propuesta comercial anexa."
+    },
+    {
+      "kind": "heading",
+      "text": "Anexo — propuesta comercial aceptada"
+    },
+    {
+      "kind": "row",
+      "text": "Referencia y fecha de la propuesta\t{{referencia_propuesta}}"
+    },
+    {
+      "kind": "row",
+      "text": "Proyecto\t{{nombre_proyecto}}"
+    },
+    {
+      "kind": "row",
+      "text": "Dominio\t{{dominio_principal}}"
+    },
+    {
+      "kind": "row",
+      "text": "Descripción\t{{descripcion_proyecto}}"
+    },
+    {
+      "kind": "row",
+      "text": "Arquitectura y páginas\t{{detalle_paginas}}"
+    },
+    {
+      "kind": "row",
+      "text": "Funcionalidades\t{{detalle_funcionalidades}}"
+    },
+    {
+      "kind": "row",
+      "text": "Servicios adicionales\t{{detalle_servicios}}"
+    },
+    {
+      "kind": "row",
+      "text": "Inicio\t{{fecha_inicio}}"
+    },
+    {
+      "kind": "row",
+      "text": "Presentación del prototipo\t{{plazo_presentacion}}"
+    },
+    {
+      "kind": "row",
+      "text": "Revisión definitiva\t{{plazo_validacion}}"
+    },
+    {
+      "kind": "row",
+      "text": "Entrega y tutoría\t{{plazo_entrega}}"
+    },
+    {
+      "kind": "row",
+      "text": "Forma de pago\t{{forma_pago}}"
+    },
+    {
+      "kind": "row",
+      "text": "Condiciones de pago\t{{condiciones_pago}}"
+    },
+    {
+      "kind": "row",
+      "text": "Precio e impuestos\t{{resumen_economico}}"
+    },
+    {
+      "kind": "row",
+      "text": "Condiciones particulares\t{{observaciones_particulares}}"
+    },
+    {
+      "kind": "row",
+      "text": "Cláusulas adicionales\t{{clausulas_adicionales}}"
+    }
+  ],
+  "fields": [
+    "localidad",
+    "fecha_contrato",
+    "karma_razon_social",
+    "karma_nif",
+    "karma_domicilio",
+    "karma_representante",
+    "karma_email",
+    "cliente_razon_social",
+    "cliente_nif",
+    "cliente_domicilio",
+    "cliente_representante",
+    "cliente_email",
+    "cliente_firmante",
+    "fecha_inicio",
+    "forma_pago",
+    "observaciones_particulares",
+    "clausulas_adicionales",
+    "iva_porcentaje",
+    "referencia_propuesta",
+    "nombre_proyecto",
+    "dominio_principal",
+    "descripcion_proyecto",
+    "paginas",
+    "funcionalidades",
+    "servicios",
+    "precio_proyecto",
+    "pago_inicial_porcentaje",
+    "pago_final_porcentaje",
+    "condiciones_pago",
+    "plazo_materiales",
+    "plazo_diseno",
+    "plazo_presentacion",
+    "plazo_revision",
+    "plazo_validacion",
+    "plazo_entrega",
+    "detalle_funcionalidades",
+    "detalle_paginas",
+    "detalle_servicios",
+    "resumen_economico"
+  ],
+  "signers": [
+    "client",
+    "karma"
+  ],
+  "ui": {
+    "localidad": {
+      "label": "Localidad",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "fecha_contrato": {
+      "label": "Fecha del contrato",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_razon_social": {
+      "label": "Razón social de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_nif": {
+      "label": "NIF de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_domicilio": {
+      "label": "Domicilio de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_representante": {
+      "label": "Representante de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_email": {
+      "label": "Correo de Karma",
+      "type": "email",
+      "default": "info@karmawebs.com",
+      "required": true
+    },
+    "cliente_razon_social": {
+      "label": "Razón social del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_nif": {
+      "label": "NIF/CIF del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_domicilio": {
+      "label": "Domicilio del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_representante": {
+      "label": "Representante del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_email": {
+      "label": "Correo del firmante",
+      "type": "email",
+      "default": "",
+      "required": true
+    },
+    "cliente_firmante": {
+      "label": "Nombre del firmante",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "fecha_inicio": {
+      "label": "Fecha de inicio",
+      "type": "date",
+      "default": "",
+      "required": true
+    },
+    "forma_pago": {
+      "label": "Forma de pago",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "observaciones_particulares": {
+      "label": "Condiciones particulares",
+      "type": "textarea",
+      "default": "Sin condiciones particulares adicionales",
+      "required": false
+    },
+    "clausulas_adicionales": {
+      "label": "Cláusulas adicionales",
+      "type": "textarea",
+      "default": "Sin cláusulas adicionales",
+      "required": false
+    },
+    "iva_porcentaje": {
+      "label": "IVA (%)",
+      "type": "number",
+      "default": "21",
+      "required": true
+    },
+    "referencia_propuesta": {
+      "label": "Referencia y fecha de la propuesta aceptada",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "nombre_proyecto": {
+      "label": "Nombre del proyecto",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "dominio_principal": {
+      "label": "Dominio (si está disponible)",
+      "type": "text",
+      "default": "No determinado",
+      "required": false
+    },
+    "descripcion_proyecto": {
+      "label": "Descripción del proyecto",
+      "type": "textarea",
+      "default": "",
+      "required": true
+    },
+    "paginas": {
+      "label": "Arquitectura y páginas contratadas",
+      "type": "list",
+      "default": "[]",
+      "required": true,
+      "columns": [
+        {
+          "label": "Página y ubicación en la arquitectura",
+          "type": "text",
+          "default": "",
+          "required": true,
+          "key": "concepto"
+        }
+      ]
+    },
+    "funcionalidades": {
+      "label": "Funcionalidades incluidas",
+      "type": "list",
+      "default": "[]",
+      "required": true,
+      "columns": [
+        {
+          "label": "Funcionalidad",
+          "type": "text",
+          "default": "",
+          "required": true,
+          "key": "concepto"
+        }
+      ]
+    },
+    "servicios": {
+      "label": "Servicios adicionales incluidos en el precio del proyecto",
+      "type": "list",
+      "default": "[]",
+      "required": false,
+      "columns": [
+        {
+          "label": "Servicio",
+          "type": "text",
+          "default": "",
+          "required": true,
+          "key": "concepto"
+        }
+      ]
+    },
+    "precio_proyecto": {
+      "label": "Precio total del proyecto sin IVA (€)",
+      "type": "number",
+      "default": "",
+      "required": true
+    },
+    "pago_inicial_porcentaje": {
+      "label": "Pago inicial (%)",
+      "type": "number",
+      "default": "50",
+      "required": true
+    },
+    "pago_final_porcentaje": {
+      "label": "Pago final (%)",
+      "type": "number",
+      "default": "50",
+      "required": true
+    },
+    "condiciones_pago": {
+      "label": "Condiciones de pago",
+      "type": "textarea",
+      "default": "Pago inicial tras la aceptación y emisión de factura; pago final tras la revisión y aprobación definitiva.",
+      "required": true
+    },
+    "plazo_materiales": {
+      "label": "Recopilación de materiales",
+      "type": "text",
+      "default": "una semana",
+      "required": true
+    },
+    "plazo_diseno": {
+      "label": "Diseño y desarrollo",
+      "type": "text",
+      "default": "una a dos semanas",
+      "required": true
+    },
+    "plazo_presentacion": {
+      "label": "Presentación del prototipo",
+      "type": "text",
+      "default": "Tras el diseño y desarrollo",
+      "required": true
+    },
+    "plazo_revision": {
+      "label": "Modificaciones y adaptación móvil",
+      "type": "text",
+      "default": "una a dos semanas",
+      "required": true
+    },
+    "plazo_validacion": {
+      "label": "Revisión definitiva",
+      "type": "text",
+      "default": "Tras las modificaciones y adaptación móvil",
+      "required": true
+    },
+    "plazo_entrega": {
+      "label": "Publicación, entrega y tutoría",
+      "type": "text",
+      "default": "Tras la validación y el pago completo",
+      "required": true
+    }
+  },
+  "cover": {
+    "label": "DISEÑO WEB",
+    "lines": [
+      "Contrato de",
+      "diseño web"
+    ]
+  }
+}

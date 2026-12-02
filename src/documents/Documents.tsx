@@ -1,3 +1,8 @@
+import {
+  ContractFields,
+  templateDefaults,
+  type TemplateMeta,
+} from "./ContractFields";
 import { KarmaSettings, type SavedSignature } from "./KarmaSettings";
 import { useEffect, useRef, useState } from "react";
 import { FileText, Plus, ArrowLeft } from "lucide-react";
@@ -14,7 +19,7 @@ type Client = {
   address?: string;
   invoice_name?: string;
 };
-type Template = { key: string; name: string; fields: string[] };
+type Template = TemplateMeta;
 const labels: Record<string, string> = {
   localidad: "Localidad",
   fecha_contrato: "Fecha del contrato",
@@ -104,6 +109,8 @@ export function Documents({
   canManage: boolean;
 }) {
   const [templates, setTemplates] = useState<Template[]>([]),
+    [templateKey, setTemplateKey] = useState("maintenance"),
+    [filters, setFilters] = useState({ clientId: "", template: "", state: "" }),
     [clients, setClients] = useState<Client[]>([]),
     [settings, setSettings] = useState<Record<string, string>>({}),
     [savedSignature, setSavedSignature] = useState<SavedSignature>(null),
@@ -132,13 +139,14 @@ export function Documents({
   const lock = useRef(false);
   const context = { workspaceId };
   async function list() {
-    const r = await api("list", { ...context, page });
+    const r = await api("list", { ...context, page, ...filters });
     setRows(r.documents);
     setCount(r.count);
   }
   async function load(id: string) {
     const r = await api("get", { ...context, id });
     setDoc(r.document);
+    setTemplateKey(r.document.template_key || "maintenance");
     setFields(r.document.fields);
     setTitle(r.document.title);
     setClientId(r.document.client_id);
@@ -173,7 +181,7 @@ export function Documents({
       setConsent(r.consentText);
       await list();
     });
-  }, [workspaceId, page, canManage]);
+  }, [workspaceId, page, canManage, filters]);
   useEffect(
     () => () => {
       if (preview) URL.revokeObjectURL(preview);
@@ -198,7 +206,7 @@ export function Documents({
     const r = await api(doc ? "save" : "create", {
       ...context,
       id: doc?.id,
-      template: "maintenance",
+      template: templateKey,
       title,
       clientId,
       fields,
@@ -207,6 +215,8 @@ export function Documents({
     await load(r.document.id);
     return r.document as DocumentRow;
   }
+  const selectedTemplate =
+    templates.find((t) => t.key === templateKey) || templates[0];
   const editing = creating || !!doc,
     editable = creating || (doc?.state === "draft" && !doc.original_path);
   if (!canManage)
@@ -242,6 +252,7 @@ export function Documents({
             className="primary"
             disabled={busy}
             onClick={() => {
+              setTemplateKey("maintenance");
               setFields({
                 ...settings,
                 ...presets.Básico,
@@ -277,6 +288,62 @@ export function Documents({
               ))}
             </div>
           </section>
+          <div className="document-fields document-filters">
+            <label>
+              Filtrar por cliente
+              <select
+                disabled={busy}
+                value={filters.clientId}
+                onChange={(e) => {
+                  setPage(0);
+                  setFilters({ ...filters, clientId: e.target.value });
+                }}
+              >
+                <option value="">Todos los clientes</option>
+                {clients.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Filtrar por tipo
+              <select
+                disabled={busy}
+                value={filters.template}
+                onChange={(e) => {
+                  setPage(0);
+                  setFilters({ ...filters, template: e.target.value });
+                }}
+              >
+                <option value="">Todos los modelos</option>
+                {templates.map((t) => (
+                  <option key={t.key} value={t.key}>
+                    {t.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Filtrar por estado
+              <select
+                disabled={busy}
+                value={filters.state}
+                onChange={(e) => {
+                  setPage(0);
+                  setFilters({ ...filters, state: e.target.value });
+                }}
+              >
+                <option value="">Todos los estados</option>
+                {Object.entries(states).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <div className="card document-list">
             {!rows.length && (
               <p>
@@ -296,7 +363,10 @@ export function Documents({
                   <small>
                     {clients.find((c) => c.id === r.client_id)?.name ||
                       "Cliente"}{" "}
-                    · Contrato de mantenimiento
+                    ·{" "}
+                    {templates.find(
+                      (t) => t.key === (r.template_key || "maintenance"),
+                    )?.name || r.template_key}
                   </small>
                 </span>
                 <span>{states[r.state]}</span>
@@ -373,6 +443,57 @@ export function Documents({
             </div>
             <div className="document-fields">
               <label>
+                Modelo de contrato
+                <select
+                  value={templateKey}
+                  disabled={!creating || busy}
+                  onChange={(e) => {
+                    const key = e.target.value,
+                      t = templates.find((t) => t.key === key);
+                    if (!t) return;
+                    const shared = Object.fromEntries(
+                      Object.entries(fields).filter(
+                        ([k]) =>
+                          k.startsWith("karma_") ||
+                          k.startsWith("cliente_") ||
+                          [
+                            "localidad",
+                            "fecha_contrato",
+                            "forma_pago",
+                          ].includes(k),
+                      ),
+                    );
+                    setTemplateKey(key);
+                    setTitle(t.name);
+                    setFields(
+                      key === "maintenance"
+                        ? {
+                            ...settings,
+                            ...shared,
+                            ...presets.Básico,
+                            plan: "Básico",
+                            duracion_meses: "12",
+                            periodicidad_facturacion: "Mensual",
+                          }
+                        : {
+                            ...templateDefaults(t),
+                            ...settings,
+                            ...shared,
+                            fecha_contrato:
+                              shared.fecha_contrato ||
+                              new Date().toLocaleDateString("es-ES"),
+                          },
+                    );
+                  }}
+                >
+                  {templates.map((t) => (
+                    <option key={t.key} value={t.key}>
+                      {t.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
                 Nombre del documento
                 <input
                   disabled={!editable || busy}
@@ -395,97 +516,106 @@ export function Documents({
                   ))}
                 </select>
               </label>
-              {templates[0]?.fields
-                .slice()
-                .sort(
-                  (a, b) =>
-                    Object.keys(labels).indexOf(a) -
-                    Object.keys(labels).indexOf(b),
-                )
-                .map((key) => (
-                  <label
-                    key={key}
-                    className={
-                      [
-                        "servicios_incluidos",
-                        "servicios_excluidos",
-                        "observaciones_particulares",
-                        "dominios",
-                      ].includes(key)
-                        ? "document-wide"
-                        : ""
-                    }
-                  >
-                    {labels[key] || key}
-                    {key === "plan" ? (
-                      <select
-                        disabled={!editable || busy}
-                        value={fields[key] || ""}
-                        onChange={(e) => {
-                          const plan = e.target.value;
-                          setFields((f) => ({
-                            ...f,
-                            ...(presets[plan] || {
-                              cuota_mensual: "",
-                              horas_mensuales: "",
-                              plazo_respuesta: "",
-                              servicios_incluidos: "",
-                              servicios_excluidos: "",
-                            }),
-                            plan,
-                          }));
-                        }}
-                      >
-                        {["Básico", "Pro", "Karma Care"].map((p) => (
-                          <option key={p}>{p}</option>
-                        ))}
-                      </select>
-                    ) : key === "duracion_meses" ? (
-                      <select
-                        disabled={!editable || busy}
-                        value={fields[key] || "12"}
-                        onChange={(e) =>
-                          setFields({ ...fields, [key]: e.target.value })
-                        }
-                      >
-                        {["3", "6", "12"].map((x) => (
-                          <option key={x}>{x}</option>
-                        ))}
-                      </select>
-                    ) : [
-                        "servicios_incluidos",
-                        "servicios_excluidos",
-                        "observaciones_particulares",
-                        "dominios",
-                      ].includes(key) ? (
-                      <textarea
-                        rows={3}
-                        disabled={!editable || busy}
-                        value={fields[key] || ""}
-                        onChange={(e) =>
-                          setFields({ ...fields, [key]: e.target.value })
-                        }
-                      />
-                    ) : (
-                      <input
-                        type={
-                          ["fecha_inicio", "fecha_fin"].includes(key)
-                            ? "date"
-                            : key === "cliente_email"
-                              ? "email"
-                              : "text"
-                        }
-                        disabled={!editable || busy}
-                        value={fields[key] || ""}
-                        onChange={(e) =>
-                          setFields({ ...fields, [key]: e.target.value })
-                        }
-                      />
-                    )}
-                  </label>
-                ))}
+              {templateKey !== "maintenance" && selectedTemplate ? (
+                <ContractFields
+                  template={selectedTemplate}
+                  fields={fields}
+                  onChange={setFields}
+                  disabled={!editable || busy}
+                />
+              ) : (
+                selectedTemplate?.fields
+                  .slice()
+                  .sort(
+                    (a, b) =>
+                      Object.keys(labels).indexOf(a) -
+                      Object.keys(labels).indexOf(b),
+                  )
+                  .map((key) => (
+                    <label
+                      key={key}
+                      className={
+                        [
+                          "servicios_incluidos",
+                          "servicios_excluidos",
+                          "observaciones_particulares",
+                          "dominios",
+                        ].includes(key)
+                          ? "document-wide"
+                          : ""
+                      }
+                    >
+                      {labels[key] || key}
+                      {key === "plan" ? (
+                        <select
+                          disabled={!editable || busy}
+                          value={fields[key] || ""}
+                          onChange={(e) => {
+                            const plan = e.target.value;
+                            setFields((f) => ({
+                              ...f,
+                              ...(presets[plan] || {
+                                cuota_mensual: "",
+                                horas_mensuales: "",
+                                plazo_respuesta: "",
+                                servicios_incluidos: "",
+                                servicios_excluidos: "",
+                              }),
+                              plan,
+                            }));
+                          }}
+                        >
+                          {["Básico", "Pro", "Karma Care"].map((p) => (
+                            <option key={p}>{p}</option>
+                          ))}
+                        </select>
+                      ) : key === "duracion_meses" ? (
+                        <select
+                          disabled={!editable || busy}
+                          value={fields[key] || "12"}
+                          onChange={(e) =>
+                            setFields({ ...fields, [key]: e.target.value })
+                          }
+                        >
+                          {["3", "6", "12"].map((x) => (
+                            <option key={x}>{x}</option>
+                          ))}
+                        </select>
+                      ) : [
+                          "servicios_incluidos",
+                          "servicios_excluidos",
+                          "observaciones_particulares",
+                          "dominios",
+                        ].includes(key) ? (
+                        <textarea
+                          rows={3}
+                          disabled={!editable || busy}
+                          value={fields[key] || ""}
+                          onChange={(e) =>
+                            setFields({ ...fields, [key]: e.target.value })
+                          }
+                        />
+                      ) : (
+                        <input
+                          type={
+                            ["fecha_inicio", "fecha_fin"].includes(key)
+                              ? "date"
+                              : key === "cliente_email"
+                                ? "email"
+                                : "text"
+                          }
+                          disabled={!editable || busy}
+                          value={fields[key] || ""}
+                          onChange={(e) =>
+                            setFields({ ...fields, [key]: e.target.value })
+                          }
+                        />
+                      )}
+                    </label>
+                  ))
+              )}
             </div>
-            {editable && (
+            {editable && templateKey === "maintenance" && (
               <p className="muted">
                 Completa todos los campos antes de generar el PDF. En los campos
                 opcionales, indica expresamente «Sin condiciones adicionales» o
@@ -631,6 +761,7 @@ export function Documents({
                           const r = await api("create", {
                             ...context,
                             parentId: doc.id,
+                            template: doc.template_key || "maintenance",
                             clientId: doc.client_id,
                             title: doc.title,
                             fields: doc.fields,

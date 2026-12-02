@@ -1,3 +1,4 @@
+import { registry } from "../../supabase/functions/documents/templates/catalog";
 import template from "../../supabase/functions/documents/templates/maintenance.json";
 const fields = Object.fromEntries(
   template.fields.map((key) => [key, "Dato de muestra local"]),
@@ -33,15 +34,7 @@ const document = {
 export function documentFixture(body: any) {
   if (body.action === "meta")
     return {
-      templates: [
-        {
-          key: template.key,
-          name: template.name,
-          fields: template.fields.filter(
-            (f) => !f.startsWith("firma_") && !f.startsWith("fecha_firma_"),
-          ),
-        },
-      ],
+      templates: registry.map(t=>({...t,fields:t.fields.filter(f=>!f.startsWith("firma_")&&!f.startsWith("fecha_firma_"))})),
       clients: [
         {
           id: "local-client",

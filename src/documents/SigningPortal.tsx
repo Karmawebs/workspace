@@ -111,6 +111,11 @@ export function SigningPortal() {
                 <h2 key={i}>{b.text}</h2>
               ) : b.kind === "heading" ? (
                 <h3 key={i}>{b.text}</h3>
+              ) : b.kind === "row" ? (
+                <div className="document-contract-row" key={i}>
+                  <strong>{b.text.split("\t")[0]}</strong>
+                  <span>{b.text.split("\t").slice(1).join(" / ")}</span>
+                </div>
               ) : (
                 <p key={i}>{b.text}</p>
               ),

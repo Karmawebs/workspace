@@ -1,5 +1,17 @@
 # KARMA WORKSPACE — CURRENT STATE
 
+## Nuevos modelos documentales — 2026-12-02
+
+Cuatro modelos en Karma → Documentos: mantenimiento intacto, servidor/dominio,
+diseño web y redes sociales. Plantillas versionadas con auditoría del Word de origen,
+formularios y listas dinámicas, cálculos en servidor, filtros cliente/modelo/estado.
+Mismo motor de PDF, firma, evidencias y correo; sin migraciones ni alteraciones de
+documentos existentes. Edge documents v8 ACTIVE. Frontend preparado para main/Cloudflare.
+184 pruebas frontend, 13 Deno, tipos Edge, build y dos regresiones SQL locales correctos.
+PDF y formularios revisados con datos ficticios; no envíos ni firmas reales de prueba.
+Detalles y criterio de prorrateo diario en DOCUMENTS_SIGNATURE.md. Próximo paso:
+verificar publicación frontend y validación funcional real por Dani.
+
 ## Documentos y firma — 2026-12-01
 
 Motor documental en Karma → Documentos y portal público `/firma`, con CRM compartido,

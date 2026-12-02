@@ -16,7 +16,12 @@ export const sha256 = async (value: string | Uint8Array) =>
       ),
     ),
   ).map((x) => x.toString(16).padStart(2, "0")).join("");
-export async function makeOriginal(blocks: Block[], title: string, id: string) {
+export async function makeOriginal(
+  blocks: Block[],
+  title: string,
+  id: string,
+  coverStyle?: { label: string; lines: string[] },
+) {
   const pdf = await PDFDocument.create();
   const regular = await pdf.embedFont(StandardFonts.Helvetica),
     bold = await pdf.embedFont(StandardFonts.HelveticaBold);
@@ -35,21 +40,21 @@ export async function makeOriginal(blocks: Block[], title: string, id: string) {
     font: bold,
     color: rgb(1, 1, 1),
   });
-  cover.drawText("DOCUMENTOS / MANTENIMIENTO", {
+  cover.drawText("DOCUMENTOS / " + (coverStyle?.label || "MANTENIMIENTO"), {
     x: 48,
     y: 708,
     size: 9,
     font: regular,
     color: rgb(.65, .65, .65),
   });
-  cover.drawText("Contrato de", {
+  cover.drawText(coverStyle?.lines[0] || "Contrato de", {
     x: 48,
     y: 240,
     size: 34,
     font: regular,
     color: rgb(1, 1, 1),
   });
-  cover.drawText("mantenimiento web", {
+  cover.drawText(coverStyle?.lines[1] || "mantenimiento web", {
     x: 48,
     y: 193,
     size: 34,
@@ -81,17 +86,71 @@ export async function makeOriginal(blocks: Block[], title: string, id: string) {
       color: rgb(.04, .04, .04),
     });
     page.drawText("KARMA", { x: 48, y: 792, size: 11, font: bold });
-    page.drawText("CONTRATO DE MANTENIMIENTO WEB", {
-      x: 270,
-      y: 794,
-      size: 8,
-      font: regular,
-      color: rgb(.4, .4, .4),
-    });
+    page.drawText(
+      coverStyle
+        ? "CONTRATO / " + coverStyle.label
+        : "CONTRATO DE MANTENIMIENTO WEB",
+      {
+        x: 270,
+        y: 794,
+        size: 8,
+        font: regular,
+        color: rgb(.4, .4, .4),
+      },
+    );
   }
   next();
   for (const block of blocks) {
     if (block.kind === "title") continue;
+    if (block.kind === "row") {
+      const [label, ...rest] = block.text.split("\t");
+      const wrap = (value: string, width: number) => {
+        const lines: string[] = [];
+        for (const para of value.split("\n")) {
+          let line = "";
+          for (const word of para.split(" ")) {
+            const test = line ? line + " " + word : word;
+            if (regular.widthOfTextAtSize(test, 10) > width && line) {
+              lines.push(line);
+              line = word;
+            } else line = test;
+            while (regular.widthOfTextAtSize(line, 10) > width) {
+              let n = line.length - 1;
+              while (
+                n > 1 && regular.widthOfTextAtSize(line.slice(0, n), 10) > width
+              ) n--;
+              lines.push(line.slice(0, n));
+              line = line.slice(n);
+            }
+          }
+          lines.push(line);
+        }
+        return lines;
+      };
+      const left = wrap(label, 150),
+        right = wrap(rest.join(" / "), 308),
+        count = Math.max(left.length, right.length);
+      if (y - Math.min(count, 3) * 15 - 18 < 65) next();
+      for (let i = 0; i < count; i++) {
+        if (y < 80) next();
+        page!.drawRectangle({
+          x: 48,
+          y: y - 5,
+          width: 490,
+          height: 16,
+          color: rgb(.96, .96, .96),
+        });
+        if (left[i]) {
+          page!.drawText(left[i], { x: 54, y, size: 10, font: regular });
+        }
+        if (right[i]) {
+          page!.drawText(right[i], { x: 218, y, size: 10, font: regular });
+        }
+        y -= 15;
+      }
+      y -= 12;
+      continue;
+    }
     const heading = block.kind === "heading",
       font = heading ? bold : regular,
       size = heading ? 12 : 10.4,

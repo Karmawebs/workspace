@@ -1,0 +1,581 @@
+{
+  "key": "social",
+  "version": 1,
+  "name": "Contrato de gestión de redes sociales",
+  "source_sha256": "023437c6d47c362eecb0118724162257d774cd642ed8415dc23866fdacd3d60d",
+  "source_file": "Karma_Contrato_base_Redes_Sociales.docx",
+  "blocks": [
+    {
+      "kind": "title",
+      "text": "Contrato de servicios de redes sociales"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Modelo base de contratación y renovación para clientes profesionales y empresas."
+    },
+    {
+      "kind": "heading",
+      "text": "Condiciones particulares de la contratación"
+    },
+    {
+      "kind": "row",
+      "text": "Fecha del contrato\t{{fecha_contrato}}"
+    },
+    {
+      "kind": "row",
+      "text": "Localidad\t{{localidad}}"
+    },
+    {
+      "kind": "row",
+      "text": "Razón social de Karma\t{{karma_razon_social}}"
+    },
+    {
+      "kind": "row",
+      "text": "NIF de Karma\t{{karma_nif}}"
+    },
+    {
+      "kind": "row",
+      "text": "Domicilio de Karma\t{{karma_domicilio}}"
+    },
+    {
+      "kind": "row",
+      "text": "Representante de Karma\t{{karma_representante}}"
+    },
+    {
+      "kind": "row",
+      "text": "Correo de Karma\t{{karma_email}}"
+    },
+    {
+      "kind": "row",
+      "text": "Razón social del cliente\t{{cliente_razon_social}}"
+    },
+    {
+      "kind": "row",
+      "text": "NIF/CIF del cliente\t{{cliente_nif}}"
+    },
+    {
+      "kind": "row",
+      "text": "Domicilio del cliente\t{{cliente_domicilio}}"
+    },
+    {
+      "kind": "row",
+      "text": "Representante del cliente\t{{cliente_representante}}"
+    },
+    {
+      "kind": "row",
+      "text": "Correo del cliente\t{{cliente_email}}"
+    },
+    {
+      "kind": "row",
+      "text": "Inicio\t{{fecha_inicio}}"
+    },
+    {
+      "kind": "row",
+      "text": "Finalización\t{{fecha_fin}}"
+    },
+    {
+      "kind": "row",
+      "text": "Forma de pago\t{{forma_pago}}"
+    },
+    {
+      "kind": "row",
+      "text": "Servicios incluidos\t{{servicios_incluidos}}"
+    },
+    {
+      "kind": "row",
+      "text": "Servicios excluidos\t{{servicios_excluidos}}"
+    },
+    {
+      "kind": "row",
+      "text": "Servicios adicionales\t{{detalle_servicios}}"
+    },
+    {
+      "kind": "row",
+      "text": "Cuota e impuestos\t{{resumen_economico}}"
+    },
+    {
+      "kind": "row",
+      "text": "Condiciones particulares\t{{observaciones_particulares}}"
+    },
+    {
+      "kind": "row",
+      "text": "Cláusulas adicionales\t{{clausulas_adicionales}}"
+    },
+    {
+      "kind": "heading",
+      "text": "1 Identificación de las partes"
+    },
+    {
+      "kind": "paragraph",
+      "text": "De una parte, KARMA, nombre comercial del prestador de servicios identificado en las condiciones particulares del contrato. De otra, el CLIENTE, empresa o profesional identificado en dichas condiciones. Ambas partes acuerdan la prestación de los servicios descritos a continuación."
+    },
+    {
+      "kind": "heading",
+      "text": "2 Condiciones del servicio"
+    },
+    {
+      "kind": "row",
+      "text": "Concepto\tCondiciones acordadas"
+    },
+    {
+      "kind": "row",
+      "text": "Cuota mensual\t{{cuota_mensual}} € más IVA"
+    },
+    {
+      "kind": "row",
+      "text": "Duración\t{{duracion_meses}} meses"
+    },
+    {
+      "kind": "row",
+      "text": "Publicaciones\tAproximadamente {{publicaciones}} al mes"
+    },
+    {
+      "kind": "row",
+      "text": "Historias\t{{historias}}"
+    },
+    {
+      "kind": "row",
+      "text": "Redes sociales\t{{plataformas}}"
+    },
+    {
+      "kind": "row",
+      "text": "Producción audiovisual\t{{sesiones}} sesión/es mensuales de {{horas_min}} a {{horas_max}} horas (máximo {{horas_max}} horas)"
+    },
+    {
+      "kind": "row",
+      "text": "Desplazamientos\tIncluidos dentro de Cantabria"
+    },
+    {
+      "kind": "row",
+      "text": "Seguimiento\t{{reuniones}}; informe {{informe_periodicidad}}"
+    },
+    {
+      "kind": "row",
+      "text": "Pago\t{{plazo_pago}}"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las condiciones particulares de cada contratación o renovación identificarán a las partes, el periodo contratado, el precio, el volumen de contenidos y cualquier adaptación acordada. En caso de discrepancia, prevalecerán las condiciones particulares expresamente aceptadas."
+    },
+    {
+      "kind": "heading",
+      "text": "3 Objeto del contrato"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma prestará un servicio integral de gestión de contenidos orgánicos para redes sociales, que comprende estrategia, planificación, producción, diseño, edición, redacción, programación, publicación y seguimiento. Plataformas y distribución del contenido: {{plataformas}}."
+    },
+    {
+      "kind": "heading",
+      "text": "4 Estrategia y planificación"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma definirá la estrategia y el calendario editorial de acuerdo con los objetivos, identidad y necesidades del Cliente. Se realizará {{reuniones}} para conocer novedades, promociones y prioridades, con reuniones adicionales cuando las necesidades del proyecto lo requieran."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La planificación incluirá aproximadamente {{publicaciones}} publicaciones mensuales entre imágenes, carruseles, vídeos y reels, además de historias: {{historias}}, gestionadas de acuerdo con la estrategia y los materiales disponibles. La combinación y frecuencia de formatos se ajustarán a la planificación de cada mes."
+    },
+    {
+      "kind": "heading",
+      "text": "5 Producción audiovisual"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Se incluye {{sesiones}} sesión/es mensuales de fotografía y vídeo en la ubicación acordada con el Cliente. La duración será orientativamente de {{horas_min}} a {{horas_max}} horas, con un máximo de {{horas_max}} horas por sesión."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma pondrá a disposición de la sesión su equipo profesional, seleccionando los medios adecuados a las necesidades de producción: cámaras, micrófonos, trípodes, iluminación, pantallas y fondos, chroma, drones, cámaras de acción, teléfonos de grabación y estabilizadores. El uso de determinados equipos, especialmente drones, estará sujeto a su viabilidad técnica, permisos y condiciones de seguridad."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los desplazamientos dentro de Cantabria están incluidos. Los desplazamientos fuera de la comunidad y las sesiones adicionales se presupuestarán de forma independiente y requerirán aceptación previa del Cliente."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Las sesiones no son acumulables. Si el Cliente no realiza la sesión del mes por decisión propia o falta de disponibilidad atribuible a él, perderá la sesión correspondiente, sin reducción de la cuota. Ambas partes colaborarán para planificarla con suficiente antelación. Si la causa es atribuible a Karma, se acordará una nueva fecha sin coste adicional."
+    },
+    {
+      "kind": "heading",
+      "text": "6 Plataforma Social y aprobación"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma facilitará al Cliente acceso a su plataforma Social, mediante la que podrá consultar la planificación, revisar materiales, aprobar publicaciones y solicitar modificaciones. La plataforma será el canal de referencia para registrar estas decisiones."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El Cliente dispondrá de {{aprobacion_dias}} días laborables desde que los contenidos se pongan a su disposición para aprobarlos o solicitar modificaciones. Solo si transcurre dicho plazo sin recibir ningún tipo de respuesta por parte del Cliente, Karma podrá publicarlos conforme a la planificación prevista. Si existe una solicitud de cambios o una objeción, no se publicará el contenido afectado hasta resolverla y obtener la aprobación correspondiente."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Se incluyen modificaciones ilimitadas sobre los contenidos preparados hasta que el Cliente esté satisfecho. Las sesiones de grabación adicionales se presupuestarán aparte; las modificaciones no implican una ampliación automática del volumen contratado."
+    },
+    {
+      "kind": "heading",
+      "text": "7 Seguimiento y servicios excluidos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma entregará un informe {{informe_periodicidad}} de evolución y rendimiento de las redes gestionadas, basado en las métricas disponibles. La gestión de mensajes privados, comentarios y otras consultas de la comunidad corresponde exclusivamente al Cliente."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La publicidad de pago no está incluida. Karma podrá recomendar contenidos, presupuestos y acciones de promoción, pero la contratación, gestión y financiación de los anuncios serán responsabilidad del Cliente. Tampoco se incluyen servicios independientes de diseño gráfico, diseño web u otros trabajos ajenos al contenido de redes contratado."
+    },
+    {
+      "kind": "heading",
+      "text": "8 Compromisos de las partes"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma se compromete a realizar los trabajos con diligencia profesional, mantener una comunicación adecuada, gestionar los contenidos conforme a la estrategia acordada y custodiar los accesos facilitados para el servicio."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El Cliente se compromete a facilitar los accesos, información, recursos, indicaciones y permisos necesarios; revisar los contenidos dentro del plazo establecido; coordinar las sesiones de producción y abonar las cuotas acordadas. También deberá informar de cambios de promociones, horarios, precios u otras circunstancias que afecten a los contenidos."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El Cliente mantendrá la titularidad de sus cuentas. Podrá publicar sus propias historias, pero deberá coordinar con Karma las publicaciones del perfil y avisar antes de modificar o eliminar contenidos gestionados por Karma, para evitar interferencias con la estrategia editorial."
+    },
+    {
+      "kind": "heading",
+      "text": "9 Importe y condiciones de pago"
+    },
+    {
+      "kind": "paragraph",
+      "text": "La cuota estándar será de {{cuota_mensual}} € mensuales más IVA, salvo importe distinto acordado en las condiciones particulares. La facturación será mensual y el pago deberá realizarse {{plazo_pago}}, mediante el método acordado entre las partes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Los servicios adicionales serán objeto de presupuesto y aceptación previa. En caso de impago, Karma podrá requerir el abono de las cantidades vencidas y, previa comunicación al Cliente, suspender temporalmente los trabajos mientras persista el incumplimiento, sin perjuicio de los derechos que correspondan a ambas partes."
+    },
+    {
+      "kind": "heading",
+      "text": "10 Propiedad intelectual y derechos de uso"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Una vez abonado íntegramente el importe correspondiente, el Cliente podrá utilizar los contenidos finales creados por Karma para la comunicación y promoción de su propia actividad, sin reventa ni cesión a terceros sin autorización expresa. Los materiales de trabajo, archivos fuente y recursos de terceros no se incluyen en la entrega salvo acuerdo expreso. Las licencias de terceros se respetarán en sus propios términos."
+    },
+    {
+      "kind": "heading",
+      "text": "11 Duración renovación y cancelación"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El contrato tendrá una duración inicial de {{duracion_meses}} meses de acuerdo con las condiciones particulares. Finalizado el periodo contratado, el servicio no se renovará automáticamente. Toda renovación exigirá la aceptación expresa de las partes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Si el Cliente decide finalizar anticipadamente el contrato sin causa imputable a Karma, deberá comunicarlo por escrito y abonar el 50 % del importe de las cuotas correspondientes al periodo contractual pendiente, además de las cantidades vencidas por servicios ya prestados. La compensación sustituirá el cobro de las cuotas restantes por servicios no prestados. No se aplicará cuando exista una causa de resolución legalmente justificada por incumplimiento de Karma."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Al finalizar el servicio, Karma cesará la gestión de las cuentas y colaborará en la revocación de sus accesos. Las obligaciones pendientes de pago, confidencialidad y derechos de uso continuarán en los términos acordados."
+    },
+    {
+      "kind": "heading",
+      "text": "12 Confidencialidad y protección de datos"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ambas partes mantendrán la confidencialidad de la información no pública a la que accedan durante la prestación. El uso de accesos y datos personales se limitará a las finalidades del servicio y se adoptarán medidas apropiadas para evitar accesos o divulgaciones no autorizados."
+    },
+    {
+      "kind": "paragraph",
+      "text": "El Cliente facilitará las autorizaciones y derechos necesarios sobre los materiales y las imágenes de personas que aporte o cuya grabación solicite. Karma respetará las obligaciones que le correspondan en relación con los materiales que utilice. Cuando Karma deba tratar datos personales por cuenta del Cliente, las partes formalizarán antes del tratamiento el correspondiente acuerdo de encargo conforme al artículo 28 del RGPD."
+    },
+    {
+      "kind": "heading",
+      "text": "13 Resultados e incidencias externas"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Karma no garantiza cifras concretas de seguidores, alcance, interacciones, ventas o posicionamiento, al depender de factores que incluyen algoritmos, comportamiento de usuarios y decisiones de las plataformas. Las interrupciones o limitaciones ajenas a Karma se comunicarán al Cliente y se procurará reprogramar los contenidos afectados cuando sea posible."
+    },
+    {
+      "kind": "heading",
+      "text": "14 Legislación y aceptación"
+    },
+    {
+      "kind": "paragraph",
+      "text": "El contrato se regirá por la legislación española. Las partes procurarán resolver de buena fe cualquier discrepancia y, de no alcanzarse un acuerdo, acudirán a los juzgados y tribunales competentes conforme a las normas aplicables."
+    },
+    {
+      "kind": "paragraph",
+      "text": "La firma o aceptación expresa de las condiciones particulares y del presente modelo acreditará la conformidad de ambas partes con el servicio contratado."
+    }
+  ],
+  "fields": [
+    "localidad",
+    "fecha_contrato",
+    "karma_razon_social",
+    "karma_nif",
+    "karma_domicilio",
+    "karma_representante",
+    "karma_email",
+    "cliente_razon_social",
+    "cliente_nif",
+    "cliente_domicilio",
+    "cliente_representante",
+    "cliente_email",
+    "cliente_firmante",
+    "fecha_inicio",
+    "forma_pago",
+    "observaciones_particulares",
+    "clausulas_adicionales",
+    "iva_porcentaje",
+    "cuota_mensual",
+    "duracion_meses",
+    "fecha_fin",
+    "plataformas",
+    "publicaciones",
+    "historias",
+    "sesiones",
+    "horas_min",
+    "horas_max",
+    "reuniones",
+    "informe_periodicidad",
+    "aprobacion_dias",
+    "plazo_pago",
+    "servicios_incluidos",
+    "servicios_excluidos",
+    "servicios",
+    "detalle_servicios",
+    "resumen_economico"
+  ],
+  "signers": [
+    "client",
+    "karma"
+  ],
+  "ui": {
+    "localidad": {
+      "label": "Localidad",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "fecha_contrato": {
+      "label": "Fecha del contrato",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_razon_social": {
+      "label": "Razón social de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_nif": {
+      "label": "NIF de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_domicilio": {
+      "label": "Domicilio de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_representante": {
+      "label": "Representante de Karma",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "karma_email": {
+      "label": "Correo de Karma",
+      "type": "email",
+      "default": "info@karmawebs.com",
+      "required": true
+    },
+    "cliente_razon_social": {
+      "label": "Razón social del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_nif": {
+      "label": "NIF/CIF del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_domicilio": {
+      "label": "Domicilio del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_representante": {
+      "label": "Representante del cliente",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "cliente_email": {
+      "label": "Correo del firmante",
+      "type": "email",
+      "default": "",
+      "required": true
+    },
+    "cliente_firmante": {
+      "label": "Nombre del firmante",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "fecha_inicio": {
+      "label": "Fecha de inicio",
+      "type": "date",
+      "default": "",
+      "required": true
+    },
+    "forma_pago": {
+      "label": "Forma de pago",
+      "type": "text",
+      "default": "",
+      "required": true
+    },
+    "observaciones_particulares": {
+      "label": "Condiciones particulares",
+      "type": "textarea",
+      "default": "Sin condiciones particulares adicionales",
+      "required": false
+    },
+    "clausulas_adicionales": {
+      "label": "Cláusulas adicionales",
+      "type": "textarea",
+      "default": "Sin cláusulas adicionales",
+      "required": false
+    },
+    "iva_porcentaje": {
+      "label": "IVA (%)",
+      "type": "number",
+      "default": "21",
+      "required": true
+    },
+    "cuota_mensual": {
+      "label": "Cuota mensual sin IVA (€)",
+      "type": "number",
+      "default": "650",
+      "required": true
+    },
+    "duracion_meses": {
+      "label": "Duración contractual (meses)",
+      "type": "select",
+      "default": "3",
+      "required": true,
+      "options": [
+        "3",
+        "6"
+      ]
+    },
+    "fecha_fin": {
+      "label": "Fecha de finalización",
+      "type": "date",
+      "default": "",
+      "required": true
+    },
+    "plataformas": {
+      "label": "Plataformas y distribución del contenido",
+      "type": "textarea",
+      "default": "Instagram como plataforma principal; Facebook como canal secundario con contenido duplicado, sin estrategia editorial independiente",
+      "required": true
+    },
+    "publicaciones": {
+      "label": "Publicaciones aproximadas por mes",
+      "type": "number",
+      "default": "12",
+      "required": true
+    },
+    "historias": {
+      "label": "Condiciones de las historias",
+      "type": "text",
+      "default": "Ilimitadas",
+      "required": true
+    },
+    "sesiones": {
+      "label": "Sesiones de contenido al mes",
+      "type": "number",
+      "default": "1",
+      "required": true
+    },
+    "horas_min": {
+      "label": "Duración mínima de sesión (horas)",
+      "type": "number",
+      "default": "2",
+      "required": true
+    },
+    "horas_max": {
+      "label": "Duración máxima de sesión (horas)",
+      "type": "number",
+      "default": "4",
+      "required": true
+    },
+    "reuniones": {
+      "label": "Reuniones de seguimiento",
+      "type": "text",
+      "default": "al menos una reunión mensual",
+      "required": true
+    },
+    "informe_periodicidad": {
+      "label": "Periodicidad del informe",
+      "type": "text",
+      "default": "trimestral",
+      "required": true
+    },
+    "aprobacion_dias": {
+      "label": "Aprobación de contenido (días laborables)",
+      "type": "number",
+      "default": "7",
+      "required": true
+    },
+    "plazo_pago": {
+      "label": "Plazo de pago mensual",
+      "type": "text",
+      "default": "entre los días 1 y 4 de cada mes",
+      "required": true
+    },
+    "servicios_incluidos": {
+      "label": "Servicios incluidos",
+      "type": "textarea",
+      "default": "Estrategia, planificación, producción, diseño, edición, redacción, programación, publicación y seguimiento",
+      "required": true
+    },
+    "servicios_excluidos": {
+      "label": "Servicios excluidos",
+      "type": "textarea",
+      "default": "Gestión de comunidad, publicidad de pago y trabajos independientes de diseño gráfico o web",
+      "required": true
+    },
+    "servicios": {
+      "label": "Servicios adicionales incluidos en la cuota",
+      "type": "list",
+      "default": "[]",
+      "required": false,
+      "columns": [
+        {
+          "label": "Servicio",
+          "type": "text",
+          "default": "",
+          "required": true,
+          "key": "concepto"
+        }
+      ]
+    }
+  },
+  "cover": {
+    "label": "REDES SOCIALES",
+    "lines": [
+      "Contrato de gestión",
+      "de redes sociales"
+    ]
+  }
+}

@@ -4,7 +4,7 @@ Destino: https://workspace.karmawebs.com/#/karma/documents. Portal privado del c
 
 ## Plantilla y uso
 
-Única plantilla: contrato de mantenimiento definitivo aportado por Dani el 1 de diciembre de 2026. `supabase/functions/documents/templates/maintenance.json` conserva exactamente los 58 bloques contractuales y la huella SHA-256 del DOCX original. Las 16 cláusulas no se reescriben. La ficha interna no se incluye en el PDF. Las variables de firma/fecha remiten al registro que se adjunta al original aceptado, sin alterar sus páginas.
+Plantilla original: contrato de mantenimiento definitivo aportado por Dani el 1 de diciembre de 2026. `supabase/functions/documents/templates/maintenance.json` conserva exactamente los 58 bloques contractuales y la huella SHA-256 del DOCX original. Las 16 cláusulas no se reescriben. La ficha interna no se incluye en el PDF. Las variables de firma/fecha remiten al registro que se adjunta al original aceptado, sin alterar sus páginas.
 
 1. Crear personalmente el cliente en el CRM de Workspace, si todavía no existe.
 2. Abrir **Karma → Documentos → Nuevo documento** y seleccionarlo. Se recuperan razón social, domicilio, NIF, correo y contacto del mismo `kw_clients`.
@@ -46,7 +46,7 @@ Revisión visual local de biblioteca, formulario y portal móvil de 390 px, sin 
 
 ## Despliegue y reversión
 
-Migraciones aplicadas: `20261201150805_document_signature_engine` y `20261201151801_document_template_signers`. El registro de plantillas y sus campos, bloques y firmantes es independiente de las operaciones transaccionales. Los roles soportados en esta primera versión son cliente y representante de Karma, seleccionables por plantilla; mantenimiento requiere ambos. Solo está habilitada la plantilla de mantenimiento.
+Migraciones aplicadas: `20261201150805_document_signature_engine` y `20261201151801_document_template_signers`. El registro de plantillas y sus campos, bloques y firmantes es independiente de las operaciones transaccionales. Los roles soportados en esta primera versión son cliente y representante de Karma, seleccionables por plantilla; mantenimiento requiere ambos. Esta publicación inicial habilitó mantenimiento; la ampliación de diciembre se detalla a continuación.
 
 Punto de retorno frontend previo: `575ccf0`. El rollback operativo está en `supabase/rollback/documents.sql`: detener el cron, revocar las dos RPC nuevas y deshabilitar la función `documents`; conservar tablas, bucket y todas las evidencias. No ejecutar DROP ni resetear Supabase. Reponer el frontend anterior no altera Work, Social, Care, Network o Money.
 
@@ -65,3 +65,22 @@ La biblioteca incluye «Configurar datos y firma de Karma»: razón social, NIF,
 Al crear el primer enlace de un documento en borrador, la misma transacción bloquea la configuración y copia la firma, registra su hash aceptado y evidencia `signed_karma`, y publica el enlace. Comprueba que el representante coincida y que quien autorizó siga siendo owner/admin. Reenvíos no duplican ni reemplazan firmas y no firman retroactivamente documentos ya publicados. La aceptación del cliente genera la copia final mediante la cola existente. El PDF original almacenado y su hash se conservan; las descargas previas a la finalización añaden las firmas registradas sobre ese original, identificando explícitamente la autorización reutilizable.
 
 Migración `20261201164838_document_karma_profile`, Edge v7. Verificados permisos y RLS de producción mediante consultas sin escrituras de datos. Siete pruebas UI documentales, siete Deno, regresiones SQL previas y nuevas en PostgreSQL desechable (rollback), build y revisión visual del panel con fixtures. Las pruebas nuevas cubren consentimiento, sesión, predeterminados, atomicidad, no duplicación, conservación tras sustitución/desactivación, representante incorrecto y finalización tras firma cliente.
+
+
+### Cuatro modelos contractuales — 2026-12-02
+
+Registro compartido de cuatro modelos: mantenimiento (sin cambios en su JSON ni sus reglas), servidor y dominio, diseño web y gestión de redes sociales. Los tres nuevos modelos conservan las 16, 15 y 14 cláusulas de los Word aportados, respectivamente. El importador `scripts/import-contract-models.py` conserva instantáneas de origen, SHA-256 y sustituciones explícitas en `templates/*.source.json`; estas auditorías no se despliegan. Las líneas vacías de firma manuscrita se sustituyen por el registro de firma del motor existente.
+
+Campos comunes: cliente CRM, datos fiscales y representante de ambas partes, correo de Karma, localidad, fechas, forma de pago, IVA, condiciones particulares y cláusulas adicionales. Los predeterminados solo se aplican a nuevos borradores.
+
+- Servidor y dominio: Básico/Avanzado/Personalizado, precio y recursos editables, dominio principal, cuentas incluidas, correos adicionales con fecha de alta, dominios adicionales con precio/vencimiento y extras con concepto/precio/periodicidad. Básico: 100 €/año, dos cuentas; correo adicional: 10 €/año. Avanzado y Personalizado requieren concretar precio y recursos. Resumen separado por periodicidad, base, IVA y total, más primer cargo.
+- Diseño web: proyecto, dominio opcional, descripción, propuesta comercial de referencia, listas de páginas/funciones/servicios, precio total, IVA, porcentajes inicial/final (50/50 por defecto), fases, plazos y condiciones. Los servicios listados se incluyen en el precio total indicado. El anexo recoge la propuesta configurada; requiere completar su referencia y alcance. Los porcentajes configurados se trasladan también a las referencias al anticipo y saldo en cancelación, manteniendo coherencia con el pago acordado.
+- Redes sociales: 650 €/mes, tres o seis meses, plataformas, publicaciones (12), historias (ilimitadas), sesiones (una, 2–4 horas), reunión mensual ampliable, informe trimestral, aprobación en siete días laborables, servicios incluidos/excluidos y adicionales. Valores comerciales editables; resumen mensual y total del período. Renovación expresa y resto de cláusulas conservadas.
+
+Criterio explícito de cálculo: el Word de servidor exige proporcionalidad para el correo adicional, sin fijar una convención. La implementación utiliza días naturales reales entre inicio, alta y vencimiento, con redondeo a céntimos; los dominios se cobran por anualidades completas. Este criterio aparece en el resumen del contrato y debe revisarlo Dani en su validación funcional. Los cálculos se repiten en servidor, descartando importes derivados enviados por el cliente.
+
+Biblioteca con filtros de cliente, modelo y estado aplicados antes de paginar. Formulario dinámico y listas con altas/bajas, selector de modelo, previsualización, generación, versiones y portal reutilizan el motor. PDF con portada negra, tipografía y márgenes aprobados; filas económicas con salto de página. No se requieren migraciones. Sin cambios en RLS, almacenamiento privado, SMTP, OTP, firma autorizada, originales ni contratos existentes.
+
+Verificación: 184 pruebas frontend (30 archivos), 13 Deno, comprobación de tipos Edge y build correctos. Regresiones SQL de permisos, sesiones, OTP, evidencias, inmutabilidad y firma reutilizable ejecutadas en PostgreSQL desechable y revertidas. Tres PDF originales y firmados sintéticos; originales de 7/6/6 páginas, caso largo de 15 páginas, sin variables pendientes ni texto fuera de página; revisión visual de paginación/tablas. Formularios revisados con fixtures locales. Ningún correo, contrato ni solicitud de firma de prueba en producción.
+
+Backend publicado: Edge `documents` v8 ACTIVE en Workspace. Frontend preparado para publicación mediante main y Cloudflare; la comprobación pública del despliegue se comunica al finalizar. La validación real de envío y firma queda a cargo de Dani, según lo solicitado.
