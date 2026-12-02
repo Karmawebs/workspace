@@ -1,3 +1,4 @@
+import { crmClients } from "../core/crm";
 import { RichTextEditor } from "../components/rich-text/RichTextEditor";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
@@ -20,19 +21,14 @@ export function CareProjectEditor({ scope, onClose, onSave }: { scope: Scope; on
         .eq("workspace_id", scope.workspaceId)
         .eq("active", true)
         .order("monthly_price"),
-      db
-        .from("kw_clients")
-        .select("id,name,company")
-        .eq("workspace_id", scope.workspaceId)
-        .eq("archived", false)
-        .order("name", { ascending: true }),
+      crmClients(scope.workspaceId).then(rows=>({data:rows.filter(c=>!c.archived),error:null})),
     ]).then(([plansResult, clientsResult]: any[]) => {
       if (plansResult.error) setError(plansResult.error.message);
       else setPlans((plansResult.data as Row[]) || []);
 
       if (clientsResult.error) setError((current) => current || clientsResult.error.message);
       else setClients((clientsResult.data as Row[]) || []);
-    });
+    }).catch(e=>setError(message(e)));
   }, [scope.workspaceId]);
 
   return <div className="modal-backdrop care-project-modal-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>

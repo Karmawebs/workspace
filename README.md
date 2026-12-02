@@ -1,3 +1,5 @@
+> CRM unificado en Money: arquitectura y operación en [CRM_UNIFIED.md](CRM_UNIFIED.md).
+
 # Karma Workspace
 
 Nueva base común para las aplicaciones internas de Karma Webs.

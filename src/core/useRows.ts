@@ -9,6 +9,12 @@ export function useRows(def: Entity, scope: Scope, projectId?: string) {
     [revision, setRevision] = useState(0);
   const reload = useCallback(() => setRevision((v) => v + 1), []);
   useEffect(() => {
+    if(def.table!=="kw_clients")return;
+    const focus=()=>reload();window.addEventListener("focus",focus);
+    const timer=window.setInterval(reload,60000);
+    return()=>{window.removeEventListener("focus",focus);clearInterval(timer);};
+  },[def.table,reload]);
+  useEffect(() => {
     if (scope.app !== "karma" || def.table !== "kw_tasks") return;
     const channel = db.channel(`karma-tasks:${scope.workspaceId}:${projectId || "all"}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "kw_tasks",

@@ -1,3 +1,4 @@
+import { syncCrm } from "../_shared/crm.ts";
 import { validateSignatureImage } from "./signature-image.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.118.0";
 import maintenance from "./templates/maintenance.json" with { type: "json" };
@@ -367,6 +368,7 @@ export async function handler(req: Request) {
     };
     const values = { token_hash: tokenHash, technical };
     if (b.action === "meta") {
+      await syncCrm(client,b.workspaceId);
       const clients = [];
       for (let start = 0;; start += 1000) {
         const { data, error } = await client.from("kw_clients").select(

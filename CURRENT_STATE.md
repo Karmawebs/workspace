@@ -1,3 +1,12 @@
+# CRM único — 2026-12-02
+
+Money maestro; Workspace proyección con IDs y metadata conservados. API autenticada,
+versiones e idempotencia, sincronización periódica con recuperación. Fichas comunes,
+archivo/restauración e indicador de datos incompletos. Migraciones aplicadas, Edge
+CRM v1 y documentos v9. 161 clientes, 12 discrepancias conservadas.
+Builds y validación esencial correctos. Publicación frontend en curso.
+Detalles: CRM_UNIFIED.md.
+
 # KARMA WORKSPACE — CURRENT STATE
 
 ## Nuevos modelos documentales — 2026-12-02

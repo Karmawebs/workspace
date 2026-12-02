@@ -1,3 +1,4 @@
+import { crm, crmClients } from "./crm";
 import { db } from "../lib/supabase";
 import { cleanSocialMedia } from "../modules/socialMedia";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -6,6 +7,7 @@ const records = db as SupabaseClient;
 import type { AppKey, Entity, Row } from "./model";
 export type Scope = { workspaceId: string; app: AppKey; userId: string };
 export async function listRows(def: Entity, scope: Scope, projectId?: string) {
+  if (def.table === "kw_clients") return crmClients(scope.workspaceId);
   let q = records
     .from(
       def.table === "kw_content_items" && scope.app === "social"
@@ -37,6 +39,11 @@ export async function saveRow(
   original?: Row,
   projectId?: string,
 ) {
+  if (def.table === "kw_clients") {
+    const {row}=await crm(scope.workspaceId,"save",values,original);
+    window.dispatchEvent(new CustomEvent("kw-records-changed",{detail:{table:def.table,workspaceId:scope.workspaceId}}));
+    return row;
+  }
   const payload: Record<string, unknown> = { ...values };
   if (def.table !== "kw_project_panels")
     payload.workspace_id = scope.workspaceId;
@@ -90,6 +97,7 @@ export async function saveRow(
   return data as unknown as Row;
 }
 export async function removeRow(def: Entity, scope: Scope, row: Row) {
+  if (def.table === "kw_clients") throw Error("Los clientes se archivan para conservar sus relaciones.");
   let q = records.from(def.table).delete().eq("id", row.id);
   if (def.table !== "kw_project_panels")
     q = q.eq("workspace_id", scope.workspaceId);
