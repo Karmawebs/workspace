@@ -204,6 +204,28 @@ describe("Creación desde la sidebar", () => {
   });
 });
 describe("Flujos compartidos", () => {
+  it("muestra la empresa primero y el contacto en la misma línea del CRM", async () => {
+    const user = userEvent.setup();
+    const shared = {workspace_id:scope.workspaceId, archived:false};
+    mock.tables.kw_clients = [
+      {...shared,id:"a",name:"Alejandro",company:"Rincon de la Valle",website:"https://example.test"},
+      {...shared,id:"b",name:"Ami Manera",company:"Ami Manera"},
+      {...shared,id:"c",name:"Art Max Tattoo",company:null},
+    ];
+    render(<EntityView kind="clients" scope={scope}/>);
+    const title = (await screen.findByText("Rincon de la Valle")).closest("button")!;
+    expect(title.textContent).toBe("Rincon de la Valle | Alejandro");
+    expect(title.querySelector(".muted")?.textContent).toBe(" | Alejandro");
+    expect(title.closest("article")?.querySelector(".record-description")).toBeNull();
+    expect(within(title.closest("article")!).getByRole("link",{name:/Abrir enlace/})).toBeTruthy();
+    expect(screen.getByRole("button",{name:"Ami Manera",exact:true})).toBeTruthy();
+    expect(screen.getByRole("button",{name:"Art Max Tattoo",exact:true})).toBeTruthy();
+    await user.type(screen.getByRole("textbox",{name:/Buscar en CRM/}),"Alejandro");
+    expect(screen.getAllByRole("article")).toHaveLength(1);
+    await user.click(title);
+    expect(await screen.findByRole("dialog")).toBeTruthy();
+    expect(mock.writes).toHaveLength(0);
+  });
   it("crea, edita y archiva proyectos en su contexto", async () => {
     const user = userEvent.setup();
     render(
