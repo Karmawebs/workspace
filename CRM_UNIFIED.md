@@ -65,5 +65,18 @@ publicar datos personales. No contiene claves privadas.
 Compilaciones Workspace y Money correctas. Comprobación esencial de integridad
 `Money2/tests/crm-integrity.mjs`: altas y reintentos, concurrencia, archivo/restauración,
 permisos, denegación de escritura directa y proyección con IDs y metadata estables.
-Deno verifica las funciones CRM y documentos. Publicación e integridad final:
-pendientes de registrar al terminar el despliegue.
+Deno verifica las funciones CRM y documentos. Despliegue publicado en main:
+Money `c7759fb`, Workspace `b22e4ef`; Cloudflare correcto. HTML y bundles CRM de
+`money.karmawebs.com` y `workspace.karmawebs.com` idénticos al build local.
+Edge `crm` v3 y `documents` v10 ACTIVE. Peticiones sin sesión/token incorrecto
+rechazadas con 401/403. Scheduler activo, respuestas 200 y 161 fichas proyectadas.
+Recuperados los 23 valores complementarios de campos comunes (4 hacia Money,
+19 hacia Workspace), más 8 valores de empresa antes exclusivos de Workspace.
+Las 12 discrepancias siguen disponibles en ambas fichas. Ningún ID, vínculo ni
+metadata local alterado. Hashes íntegros de facturas/versiones, documentos,
+proyectos, contratos y demás tablas referenciadas respecto al backup.
+Comprobación real de altas, reintento, archivo/restauración y bloqueo de DML bajo
+rol authenticated en Money realizada en una transacción revertida; sin datos de
+prueba persistentes. La revisión visual final del navegador no se completó por
+fallo de la herramienta; publicación contrastada por HTTP y validación funcional
+por API/SQL. No quedan despliegues pendientes.

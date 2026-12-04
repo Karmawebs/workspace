@@ -3,8 +3,11 @@
 Money maestro; Workspace proyección con IDs y metadata conservados. API autenticada,
 versiones e idempotencia, sincronización periódica con recuperación. Fichas comunes,
 archivo/restauración e indicador de datos incompletos. Migraciones aplicadas, Edge
-CRM v1 y documentos v9. 161 clientes, 12 discrepancias conservadas.
-Builds y validación esencial correctos. Publicación frontend en curso.
+CRM v3 y documentos v10. 161 clientes, 12 discrepancias conservadas.
+Builds y validación esencial correctos. Frontend publicado en main b22e4ef;
+Cloudflare correcto, HTML y bundles públicos contrastados con build local.
+23 valores complementarios recuperados y 8 empresas incorporadas al maestro.
+Cron operativo, acceso no autenticado rechazado; históricos y relaciones intactos.
 Detalles: CRM_UNIFIED.md.
 
 # KARMA WORKSPACE — CURRENT STATE
