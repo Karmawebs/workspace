@@ -1,0 +1,245 @@
+.social-dashboard-modal.monthly-plan-modal {
+  width: min(1200px, 96vw);
+}
+.monthly-plan {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.monthly-plan h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+.monthly-toolbar,
+.monthly-month,
+.monthly-capacity,
+.monthly-edit-actions,
+.monthly-check-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.monthly-toolbar {
+  justify-content: space-between;
+}
+.monthly-month strong {
+  min-width: 120px;
+  text-align: center;
+  text-transform: capitalize;
+}
+.monthly-capacity input {
+  width: 55px;
+}
+.monthly-board {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 14px;
+}
+.monthly-board > section {
+  min-width: 0;
+}
+.monthly-feed,
+.monthly-calendar {
+  display: grid;
+  gap: 4px;
+}
+.monthly-feed {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.monthly-calendar {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.monthly-slot,
+.monthly-cell {
+  min-width: 0;
+  border: 1px solid var(--line, #8885);
+  border-radius: 8px;
+  padding: 3px;
+}
+.monthly-slot {
+  aspect-ratio: 1.12;
+  min-height: 55px;
+  display: grid;
+}
+.monthly-cell {
+  min-height: 54px;
+}
+.monthly-leading {
+  opacity: 0.5;
+}
+.monthly-plan .monthly-blank,
+.monthly-plan .monthly-piece,
+.monthly-plan .monthly-day {
+  width: 100%;
+  min-width: 0;
+  border-radius: 6px;
+  padding: 4px;
+  margin: 0;
+  font: inherit;
+  line-height: 1.2;
+}
+.monthly-plan .monthly-blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-style: dashed;
+  font-size: 0.74rem;
+}
+.monthly-plan .monthly-day {
+  padding: 3px;
+  min-height: 22px;
+  border: none;
+  justify-content: center;
+  background: transparent;
+  font-size: 0.72rem;
+}
+.monthly-plan .monthly-piece {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  gap: 3px;
+  color: inherit;
+  background: var(--panel, transparent);
+  border: 1px solid var(--line, #8885);
+  border-left: 3px solid #6f8c99;
+}
+.monthly-plan .monthly-reel {
+  border-left-color: #8c71a8;
+}
+.monthly-plan .monthly-story {
+  border-left-color: #b08653;
+}
+.monthly-plan .monthly-carousel {
+  border-left-color: #558b70;
+}
+.monthly-piece small,
+.monthly-weekday,
+.monthly-check-title small,
+.monthly-status {
+  font-size: 0.72rem;
+  color: var(--muted, inherit);
+}
+.monthly-piece strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.monthly-calendar .monthly-piece {
+  padding: 3px;
+  gap: 1px;
+  margin-top: 3px;
+  min-height: 0;
+}
+.monthly-calendar .monthly-piece strong,
+.monthly-calendar .monthly-piece small {
+  font-size: 0.63rem;
+}
+.monthly-weekday {
+  text-align: center;
+}
+.monthly-plan .is-selected,
+.monthly-plan .has-selection {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.monthly-editor {
+  padding: 12px;
+}
+.monthly-fields {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(90px, 130px) minmax(
+      110px,
+      155px
+    );
+  gap: 10px;
+}
+.monthly-fields label {
+  display: grid;
+  gap: 4px;
+}
+.monthly-fields :is(input, select) {
+  min-width: 0;
+  width: 100%;
+}
+.monthly-edit-actions {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.monthly-check-head {
+  justify-content: space-between;
+}
+.monthly-checklist ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.monthly-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 6px;
+  border-bottom: 1px solid var(--line, #8885);
+}
+.monthly-checklist label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.81rem;
+}
+.monthly-checklist input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+.monthly-check-title {
+  display: grid;
+  text-align: left;
+  overflow-wrap: anywhere;
+  gap: 1px;
+}
+.monthly-check-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+@media (max-width: 730px) {
+  .monthly-board {
+    grid-template-columns: 1fr;
+  }
+  .monthly-slot {
+    min-height: 55px;
+    aspect-ratio: 1.5;
+  }
+  .monthly-cell {
+    min-height: 46px;
+  }
+}
+@media (max-width: 430px) {
+  .monthly-fields {
+    grid-template-columns: 1fr;
+  }
+  .monthly-toolbar {
+    gap: 7px;
+  }
+  .monthly-cell,
+  .monthly-slot {
+    padding: 1px;
+  }
+  .monthly-calendar {
+    gap: 2px;
+  }
+  .monthly-calendar .monthly-piece {
+    padding: 2px;
+  }
+  .monthly-plan .monthly-day {
+    min-height: 25px;
+  }
+}
