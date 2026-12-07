@@ -18,6 +18,12 @@ const mock = vi.hoisted(() => ({
 vi.mock("../src/lib/supabase", () => ({
   config: {url:"https://fixture.supabase.co",key:"fixture-key"},
   db: {
+    functions: {
+      invoke: async (name:string,{body}:{body:{workspaceId:string;action:string}}) => {
+        if(name!=="crm"||body.action!=="list")throw new Error("Operación de fixture no implementada.");
+        return {data:{rows:(mock.tables.kw_clients??[]).filter(row=>row.workspace_id===body.workspaceId)},error:null};
+      },
+    },
     auth: {
       getSession: async () => ({
         data: { session: mock.session },

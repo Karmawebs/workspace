@@ -1,3 +1,7 @@
+## Social: plan mensual (2026-12-07)
+
+Boceto por proyecto y mes, feed de tres columnas, calendario y lista de producción con guardado independiente. No programa ni envía contenidos. Ver [detalle, permisos y comprobaciones](SOCIAL_MONTHLY_PLAN.md).
+
 # CRM único — 2026-12-02
 
 Money maestro; Workspace proyección con IDs y metadata conservados. API autenticada,

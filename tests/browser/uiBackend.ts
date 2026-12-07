@@ -160,7 +160,17 @@ export const db = {
       error: null,
     }),
   },
-  rpc: async () => ({ data: [], error: null }),
+  rpc: async (name:string,args?:Record<string,unknown>) => {
+    if(name==="kw_get_social_monthly_plan"||name==="kw_save_social_monthly_plan"){
+      const key="fixture-plan:"+args?.p_project+":"+args?.p_month;
+      const previous=JSON.parse(sessionStorage.getItem(key)??'{"target":12,"pieces":[],"version":0,"canEdit":true}');
+      if(name==="kw_get_social_monthly_plan")return {data:previous,error:null};
+      if(previous.version!==args?.p_version)return {data:null,error:{message:"Versión obsoleta."}};
+      const next={target:args?.p_target,pieces:args?.p_pieces,version:previous.version+1,canEdit:true};
+      sessionStorage.setItem(key,JSON.stringify(next));return {data:next,error:null};
+    }
+    return {data:[],error:null};
+  },
   from(table: string) {
     const q = baseFrom(table);
     for (const name of [
