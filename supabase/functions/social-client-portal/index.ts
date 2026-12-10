@@ -42,18 +42,18 @@ Deno.serve(async req=>{
  }
  if(b.action==="preferences"){
  if(!Array.isArray(b.preferences)||!b.preferences.every((x:unknown)=>typeof x==="string"&&["new","modified","scheduled","published","reply"].includes(x)))throw new Failure("Preferencias no válidas.",400);
- const {error}=await db.from("kw_portal_access").update({preferences:[...new Set(b.preferences)]}).eq("user_id",user.id).eq("project_id",project).eq("active",true);if(error)throw error;return json({ok:true});
+ const {error}=await db.from("kw_portal_access").update({preferences:b.preferences.includes("scheduled")?["scheduled"]:[]}).eq("user_id",user.id).eq("project_id",project).eq("active",true);if(error)throw error;return json({ok:true});
  }
  if(b.action==="snapshot"){
  const offset=Number(b.offset??0);
  if(!Number.isSafeInteger(offset)||offset<0)throw new Failure("Página no válida.",400);
- const {data,error}=await db.from("kw_social_content_delivery").select("id,title,description,content_type,calendar_at,created_at").eq("project_id",project).order("id").range(offset,offset+99);
+ const {data,error}=await db.from("kw_portal_social_visible").select("id,title,description,content_type,calendar_at,created_at").eq("project_id",project).order("id").range(offset,offset+99);
  if(error)throw error;
  const ids=data.map(c=>c.id);
  const reviews=ids.length?await db.from("kw_portal_reviews").select("content_id,status,revision").in("content_id",ids):{data:[],error:null};
  if(reviews.error)throw reviews.error;
  const byId=new Map(reviews.data?.map(r=>[r.content_id,r]));
- return json({name:access.name,items:data.map(c=>({...c,status:byId.get(c.id)?.status??"pending",revision:byId.get(c.id)?.revision??0})),preferences:access.preferences});
+ return json({name:access.name,items:data.map(c=>({...c,status:byId.get(c.id)?.status??"pending",revision:byId.get(c.id)?.revision??0})),preferences:access.preferences.filter(x=>x==="scheduled")});
  }
  if(b.action==="review"){
  const {error}=await db.rpc("kw_portal_review",{p_user:user.id,p_session:session,p_content:b.id,p_revision:b.revision,p_event:b.event,p_comment:b.comment??"",p_request:b.request});
@@ -61,7 +61,8 @@ Deno.serve(async req=>{
  return json({ok:true});
  }
  if(b.action==="preview"){
- const {data:c}=await db.from("kw_content_items").select("id,workspace_id").eq("id",b.id).eq("project_id",project).maybeSingle();
+ const {data:c,error:readContent}=await db.from("kw_portal_social_visible").select("id,workspace_id").eq("id",b.id).eq("project_id",project).maybeSingle();
+ if(readContent)throw readContent;
  if(!c)throw new Failure("Contenido no disponible.",404);
  const {data:files,error}=await db.from("kw_content_files").select("id,mime_type,storage_path").eq("content_id",c.id).eq("workspace_id",c.workspace_id).order("sort_order");
  if(error)throw error;

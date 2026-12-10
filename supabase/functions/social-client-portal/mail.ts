@@ -5,7 +5,6 @@ import {
   smtpConfigured,
   type NotificationKind,
 } from "../_shared/portal-notifications.ts";
-const kinds = new Set(["new", "modified", "scheduled", "published", "reply"]);
 // Never log SMTP errors: their text can contain addresses or provider details.
 export function smtpFailure(error: unknown): "retry" | "failed" | "unknown" {
   const e = error as { responseCode?: number; command?: string; code?: string };
@@ -68,8 +67,8 @@ export async function deliver(b: { id: string; ticket: string }) {
   if (now - Date.parse(j.created_at) > 24 * 3600000)
     return finish("skipped", { last_error_code: "expired" });
   if (j.tries >= 5) return finish("failed", { last_error_code: "retry_limit" });
-  if (!kinds.has(j.kind))
-    return finish("skipped", { last_error_code: "unsupported_kind" });
+  if (j.kind !== "scheduled")
+    return finish("skipped", { last_error_code: "social_schedule_only" });
   if (!smtpConfigured())
     return finish("pending", { last_error_code: "smtp_disabled" });
   const { data: a, error: ae } = await db
@@ -79,10 +78,11 @@ export async function deliver(b: { id: string; ticket: string }) {
     .eq("project_id", j.project_id)
     .maybeSingle();
   const { data: c, error: contentError } = await db
-    .from("kw_content_items")
+    .from("kw_portal_social_visible")
     .select("id,title")
     .eq("id", j.content_id)
     .eq("project_id", j.project_id)
+    .eq("schedule_key", j.event_key)
     .maybeSingle();
   const { data: p, error: pe } = await db
     .from("kw_projects")
