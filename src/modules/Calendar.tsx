@@ -1,3 +1,4 @@
+import { copyCalendarDraft } from "./socialDraftCopy";
 import { movePublicationDay } from "./socialScheduleTime";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
@@ -46,6 +47,8 @@ export function Calendar({ scope }: { scope: Scope }) {
   const [syncBusy, setSyncBusy] = useState(false);
   const [syncInfo, setSyncInfo] = useState("");
   const [dragging, setDragging] = useState("");
+  const dragIntent = useRef<{ id: string; copy: boolean } | null>(null);
+  const [copyInfo, setCopyInfo] = useState("");
   const [dropDay, setDropDay] = useState("");
   const moving = useRef(false);
   useEffect(() => {
@@ -112,14 +115,25 @@ export function Calendar({ scope }: { scope: Scope }) {
       setSyncBusy(false);
     }
   }
-  async function move(id: string, day: string) {
+  async function move(id: string, day: string, copy: boolean) {
     setDragging("");
     setDropDay("");
     const row = rows.find((r) => r.id === id);
-    if (!row || moving.current || !movableContent(row)) return;
+    if (!row || moving.current || (!copy && !movableContent(row))) return;
     moving.current = true;
     setError("");
+    setCopyInfo("");
     try {
+      if (copy) {
+        setCopyInfo("Creando borrador…");
+        const result = await copyCalendarDraft(row, scope.workspaceId, day);
+        setCopyInfo(result.needsMedia
+          ? "Borrador privado creado. Vuelve a adjuntar los archivos que solo estaban enlazados o se importaron de Instagram."
+          : "Borrador privado creado.");
+        if (statusFilter && statusFilter !== "draft") setStatusFilter("");
+        setRevision((v) => v + 1);
+        return;
+      }
       const due = movePublicationDay(
         text(row.automatic_at || row.calendar_at || row.scheduled_at),
         day,
@@ -140,6 +154,7 @@ export function Calendar({ scope }: { scope: Scope }) {
       setRevision((v) => v + 1);
     } catch (e) {
       setError(message(e));
+      if (copy) setCopyInfo("");
     } finally {
       moving.current = false;
     }
@@ -238,7 +253,7 @@ export function Calendar({ scope }: { scope: Scope }) {
           <span className="eyebrow">SOCIAL / PLANIFICADOR</span>
           <h1>Calendario</h1>
           <p className="muted">
-            Planificación visual del contenido por cliente.
+            Planificación visual por cliente. Opción/Alt + arrastrar crea un borrador privado.
           </p>
         </div>
         <button onClick={() => setEdit(null)}>
@@ -354,6 +369,7 @@ export function Calendar({ scope }: { scope: Scope }) {
           {error}
         </p>
       )}
+      {copyInfo && <p className="muted" role="status">{copyInfo}</p>}
       {loading ? (
         <p role="status">Cargando calendario…</p>
       ) : (
@@ -369,20 +385,28 @@ export function Calendar({ scope }: { scope: Scope }) {
                 className={`calendar-day ${dropDay === dayKey(d) ? "social-drop-target" : ""} ${d.getMonth() !== month.getMonth() ? "outside" : ""} ${dayKey(d) === dayKey(new Date()) ? "today" : ""}`}
                 key={dayKey(d)}
                 onDragOver={(event) => {
-                  if (dragging) {
-                    event.preventDefault();
-                    event.dataTransfer.dropEffect = "move";
-                    setDropDay(dayKey(d));
+                  const intent = dragIntent.current;
+                  if (!dragging || !intent) return;
+                  const row = rows.find((item) => item.id === intent.id);
+                  const copy = intent.copy || event.altKey;
+                  if (!row || (!copy && !movableContent(row))) {
+                    setDropDay("");
+                    return;
                   }
+                  event.preventDefault();
+                  event.dataTransfer.dropEffect = copy ? "copy" : "move";
+                  setDropDay(dayKey(d));
                 }}
                 onDrop={(event) => {
+                  const intent = dragIntent.current;
+                  if (!intent || event.dataTransfer.getData("text/plain") !== intent.id)
+                    return;
                   event.preventDefault();
-                  void move(
-                    event.dataTransfer.getData("text/plain"),
-                    dayKey(d),
-                  );
+                  dragIntent.current = null;
+                  void move(intent.id, dayKey(d), intent.copy || event.altKey);
                 }}
                 onDragEnd={() => {
+                  dragIntent.current = null;
                   setDragging("");
                   setDropDay("");
                 }}
@@ -398,7 +422,10 @@ export function Calendar({ scope }: { scope: Scope }) {
                     <SocialContentDot
                       key={r.id}
                       row={r}
-                      onDrag={setDragging}
+                      onDrag={(id, copy) => {
+                        dragIntent.current = { id, copy };
+                        setDragging(id);
+                      }}
                       projectName={
                         projects.find((p) => p.id === r.project_id)?.name
                       }

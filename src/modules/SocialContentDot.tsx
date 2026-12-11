@@ -116,7 +116,7 @@ export function SocialContentDot({
   row: Row;
   onEdit: () => void;
   projectName?: string;
-  onDrag?: (id: string) => void;
+  onDrag?: (id: string, copy: boolean) => void;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -126,12 +126,16 @@ export function SocialContentDot({
     <>
       <button
         ref={ref}
-        draggable={!!onDrag && movableContent(row)}
+        draggable={!!onDrag}
         onDragStart={(event) => {
+          if (!onDrag) {
+            event.preventDefault();
+            return;
+          }
           setOpen(false);
           event.dataTransfer.setData("text/plain", row.id);
-          event.dataTransfer.effectAllowed = "move";
-          onDrag?.(row.id);
+          event.dataTransfer.effectAllowed = movableContent(row) ? "copyMove" : "copy";
+          onDrag(row.id, event.altKey);
         }}
         className={`social-calendar-entry ${contentFormat(row.content_type)}`}
         aria-label={`${label}: ${text(row.title)}`}
