@@ -16,7 +16,6 @@ import {
   X,
   Settings,
   Circle,
-  Gift,
   type LucideIcon,
 } from "lucide-react";
 import { apps, navigation } from "../modules/config";
@@ -31,7 +30,6 @@ const icons: Record<string, LucideIcon> = {
   events: CalendarDays,
   journal: BookOpen,
   calendar: CalendarDays,
-  giveaways: Gift,
   content: Layers,
   milestones: Flag,
   sites: Server,

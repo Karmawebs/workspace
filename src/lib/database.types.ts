@@ -14,12 +14,6 @@ export type Database = {
   };
   public: {
     Tables: {
-      kw_social_giveaways: {
-        Row: {id:string;workspace_id:string;project_id:string;connection_id:string;post_id:string;created_by:string;created_at:string;status:"pending"|"complete";order_snapshot:Json;result:Json|null;cover:string|null}
-        Insert: {id?:string;workspace_id:string;project_id:string;connection_id:string;post_id:string;created_by:string;created_at?:string;status?:"pending"|"complete";order_snapshot:Json;result?:Json|null;cover?:string|null}
-        Update: {status?:"pending"|"complete";result?:Json|null;cover?:string|null}
-        Relationships: []
-      }
       kw_instagram_sync: {
         Row: {
           connection_id: string

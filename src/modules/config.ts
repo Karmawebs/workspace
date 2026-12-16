@@ -13,7 +13,6 @@ export const navigation = [
   {path:"dashboard",name:"Resumen",module:"project_dashboard",apps:["work"]},
   {path:"projects",name:"Proyectos",module:"projects",apps:["work","social","care"]},
   {path:"calendar",name:"Calendario",module:"calendar",apps:["social"]},
-  {path:"giveaways",name:"Sorteos",module:"giveaways",apps:["social"]},
   {path:"content",name:"Contenido",module:"content_manager",apps:["social"]},
   {path:"milestones",name:"Hitos",module:"milestones",apps:[]},
   {path:"sites",name:"Área técnica",module:"technical",apps:["care"]},
