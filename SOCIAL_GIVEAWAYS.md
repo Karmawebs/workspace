@@ -1,0 +1,10 @@
+# Sorteos de Social
+
+Ruta interna `/#/social/giveaways`, solo owner/admin. Elige cuenta activa, post sincronizado, método de importación y reglas. En modo manual hay que pegar la lista completa, un usuario por comentario. No deduplicar autores antes de pegarla. La aplicación deduplica identificadores de comentario procedentes de Meta. Cada comentario cuenta como una oportunidad y una cuenta puede ganar como máximo una vez. Validar seguimiento y las demás condiciones aprobadas en las bases antes de confirmar. Stories y seguidores no se validan por la API de comentarios.
+
+Solo puede existir un sorteo real por conexión y post. Se guarda el orden antes de mostrarlo y no se redibuja al reabrir. Una vez confirmado, el resultado y la imagen se conservan; el HTML no repite la elección. Un ensayo manual exige que el arroba figure en la lista, se marca en el propio HTML y no se registra como sorteo real. La exportación es marca blanca y no incluye comentarios, credenciales ni identificadores internos.
+
+## Despliegue inicial
+Aplicar exclusivamente `20261216205747_social_giveaways.sql` y el frontend de Workspace. La importación manual no necesita cambios en Meta ni en las funciones de publicación. La nueva función de comentarios se mantiene sin desplegar hasta probar el grant oficial; la UI intenta importación automática solo si la cuenta cuenta con el grant.
+
+Para activar importación automática: autorizar primero la cuenta piloto de Karma con permiso `instagram_manage_comments` en la configuración de Meta. La conexión actual no acepta ese scope; hay que diseñar la autorización adicional sin reautorizar ni tocar las credenciales de las cuentas de publicación de otros clientes. Probar identidad, permiso, selección de post propio, paginación completa, fallo cerrado, errores de sesión y cuenta cruzada. Desplegar la función de lectura independiente únicamente tras la prueba real. La galería usa la miniatura sincronizada y admite subir portada si no está accesible. Las fotos del autor no se obtienen mediante la API de comentarios.
