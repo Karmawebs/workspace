@@ -17,14 +17,16 @@ type Preview={media:{url:string,type:string}[],history:{event:string,comment:str
 const labels:Record<string,string>={pending:"Pendiente",approved:"Aprobado",changes:"Cambios solicitados",post:"Post",carousel:"Carrusel",reel:"Reel",story:"Historia",reply:"Respuesta"};
 const wrongAccount="Has iniciado sesión con una cuenta de Workspace. Utiliza el correo de acceso del portal que aparece en el proyecto, aunque sea distinto del correo de contacto.";
 const date=(s:string|null)=>s?new Date(s).toLocaleDateString("es-ES"):"Sin fecha";
+const readInvitation=()=>new URLSearchParams(location.hash.slice(1)).get("invite")||"";
 export function ClientPortal(){
  const [identity,identify]=useState({id:"",wrong:false});
- const [invitation,setInvitation]=useState(()=>{const token=new URLSearchParams(location.hash.slice(1)).get("invite")||"";if(token)history.replaceState(null,"",location.pathname);return token;});
+ const [invitation,setInvitation]=useState(readInvitation);
+ useEffect(()=>{const changed=()=>setInvitation(readInvitation());window.addEventListener("hashchange",changed);return()=>window.removeEventListener("hashchange",changed)},[]);
  useEffect(()=>{const {data}=auth.auth.onAuthStateChange((_,session)=>{
  const user=session?.user;
  identify({id:user?.role==="kw_portal_client"?user.id:"",wrong:!!user&&user.role!=="kw_portal_client"});
  });return ()=>data.subscription.unsubscribe()},[]);
- if(invitation)return <PortalInvitation auth={auth} token={invitation} done={()=>setInvitation("")}/>;
+ if(invitation)return <PortalInvitation key={invitation} auth={auth} token={invitation} done={()=>{history.replaceState(null,"",location.pathname+location.search);setInvitation("")}}/>;
  return <PortalSession key={identity.id} signed={!!identity.id} wrong={identity.wrong}/>;
 }
 function PortalSession({signed,wrong}:{signed:boolean,wrong:boolean}){
