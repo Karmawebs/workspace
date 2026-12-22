@@ -1,10 +1,10 @@
 import { RichText } from "../components/rich-text/RichText";
 import { plainText } from "../components/rich-text/content";
-import {PortalAdmin} from "../portal/PortalAdmin";
+import {PortalAdmin, CLIENT_PORTAL_URL} from "../portal/PortalAdmin";
 import { SocialConnectionsDialog } from "../modules/SocialConnections";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight, Settings2, Pencil, CalendarDays, BookOpen, KeyRound, Plug, Info, Paperclip, X } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Settings2, Pencil, CalendarDays, BookOpen, KeyRound, Plug, Info, Paperclip, X, Copy, Check } from "lucide-react";
 import { db } from "../lib/supabase";
 import { type Scope, message } from "./data";
 import { type Row, text, pretty, dateLabel } from "./model";
@@ -20,6 +20,26 @@ import { SocialLibrary } from "../modules/SocialLibrary";
 import { SocialAttachments } from "../modules/SocialAttachments";
 import { SocialMonthlyPlan } from "../modules/social-planner/SocialMonthlyPlan";
 import "../modules/social-project-dashboard.css";
+function PortalLinkCopyButton() {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
+  const label = copied ? "Enlace copiado" : "Copiar enlace de acceso al portal de clientes";
+  async function copyPortalLink() {
+    try {
+      await navigator.clipboard.writeText(CLIENT_PORTAL_URL);
+      setCopied(true);
+    } catch {
+      window.prompt("Copia el enlace del portal de clientes:", CLIENT_PORTAL_URL);
+    }
+  }
+  return <button type="button" className="secondary" title={label} aria-label={label}
+    style={{width:44,minWidth:44,height:44,padding:0,display:"inline-grid",placeItems:"center"}}
+    onClick={copyPortalLink}>{copied ? <Check size={18}/> : <Copy size={18}/>}</button>;
+}
 export function ProjectDetail({ scope, socialConnections=false, canManageConnections=false }: { scope: Scope; socialConnections?:boolean; canManageConnections?:boolean }) {
   const { id = "" } = useParams(), [project, setProject] = useState<Row>(), [error, setError] = useState(""), [tab, setTab] = useState("activity"), [edit, setEdit] = useState(false), [version, setVersion] = useState(0);
   const [connectionsProject,setConnectionsProject]=useState<string>();
@@ -63,7 +83,7 @@ export function ProjectDetail({ scope, socialConnections=false, canManageConnect
   </>;
   return <>
     <Link className="back-link" to={`/${scope.app}/projects`}><ArrowLeft size={16}/>Proyectos</Link>
-    <header className="page-heading"><div><span className="eyebrow">{apps[scope.app].name.toUpperCase()} / PROYECTO</span><h1>{text(project.name)}</h1><p className="muted">{pretty(project.status)}{project.archived ? " · Archivado" : ""}{project.due_date ? ` · Entrega ${dateLabel(project.due_date)}` : ""}</p></div><button className="secondary" onClick={() => setEdit(true)}><Pencil size={16}/>Editar proyecto</button></header>
+    <header className="page-heading"><div><span className="eyebrow">{apps[scope.app].name.toUpperCase()} / PROYECTO</span><h1>{text(project.name)}</h1><p className="muted">{pretty(project.status)}{project.archived ? " · Archivado" : ""}{project.due_date ? ` · Entrega ${dateLabel(project.due_date)}` : ""}</p></div>{scope.app === "social" ? <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",justifyContent:"flex-end"}}><PortalLinkCopyButton key={id}/><button className="secondary" onClick={() => setEdit(true)}><Pencil size={16}/>Editar proyecto</button></div> : <button className="secondary" onClick={() => setEdit(true)}><Pencil size={16}/>Editar proyecto</button>}</header>
     {scope.app==="social" ? canManageConnections ? <PortalAdmin key={id} projectId={id} workspaceId={scope.workspaceId}>{socialDashboard}</PortalAdmin> : socialDashboard : projectContent}
     {edit && <Editor def={entity("projects")} scope={scope} original={project} onClose={() => setEdit(false)} onSave={() => { setEdit(false); setVersion((v) => v + 1); }}/>} 
   </>;
