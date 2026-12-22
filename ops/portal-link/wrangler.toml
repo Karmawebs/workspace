@@ -1,0 +1,6 @@
+name = "karma-social-portal-link"
+main = "redirect.mjs"
+compatibility_date = "2026-12-08"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "portal.karmawebs.com", custom_domain = true }]
