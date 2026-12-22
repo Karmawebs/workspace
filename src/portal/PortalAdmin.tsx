@@ -441,6 +441,15 @@ function Controls({
                 tone={a.active ? "active" : ""}
               />
               <button
+                type="button"
+                className="secondary"
+                disabled={!a.active}
+                title="Abrir el portal de clientes en otra pestaña"
+                onClick={() => window.open("/portal", "_blank", "noopener,noreferrer")}
+              >
+                Acceder
+              </button>
+              <button
                 className="secondary"
                 onClick={() => show({ kind: "access", user: a })}
               >
@@ -669,6 +678,14 @@ function Controls({
                   }}
                 >
                   {modal.user.active ? "Desactivar" : "Activar"}
+                </button>
+                <button
+                  type="button"
+                  className="secondary"
+                  disabled={busy || !modal.user.active}
+                  onClick={() => show({ kind: "reset", user: modal.user })}
+                >
+                  Restablecer contraseña
                 </button>
                 <button
                   onClick={() => show({ kind: "edit", user: modal.user })}
