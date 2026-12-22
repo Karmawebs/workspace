@@ -23,6 +23,8 @@ import {
 import { db } from "../lib/supabase";
 import "./portal-admin.css";
 
+export const CLIENT_PORTAL_URL = "https://portal.karmawebs.com/";
+
 type Access = {
   user_id: string;
   name: string;
@@ -445,7 +447,7 @@ function Controls({
                 className="secondary"
                 disabled={!a.active}
                 title="Abrir el portal de clientes en otra pestaña"
-                onClick={() => window.open("/portal", "_blank", "noopener,noreferrer")}
+                onClick={() => window.open(CLIENT_PORTAL_URL, "_blank", "noopener,noreferrer")}
               >
                 Acceder
               </button>
