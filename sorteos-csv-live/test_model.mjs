@@ -1,0 +1,16 @@
+import {readFileSync} from "node:fs";
+import assert from "node:assert/strict";
+import {parseCSV,eligibility,chooseWinners,postUrl,normalizeEntries,photoUrl} from "./model.mjs";
+const entries=parseCSV(readFileSync("../output/sorteo001/Sorteo_Karma_001_comentarios_y_fotos.csv","utf8"));
+assert.equal(entries.length,205);assert.equal(new Set(entries.map(x=>x.name)).size,32);assert.equal(entries.filter(x=>x.photo).length,205);
+const base={minComments:1,winnerCount:5,individual:false,requireMention:true,mode:"random"};
+const info=eligibility(entries,base);assert.equal(info.eligible.length,31);assert.equal(info.tickets,204);assert.equal(eligibility(entries,{...base,individual:true}).tickets,31);
+assert.equal(new Set(chooseWinners(info,base).map(x=>x.name)).size,5);
+const manual={...base,winnerCount:1,mode:"manual",manual:["marinatrueba"]};assert.equal(chooseWinners(eligibility(entries,manual),manual)[0].name,"marinatrueba");
+assert.throws(()=>chooseWinners(eligibility(entries,manual),{...manual,manual:["fake"]}));
+assert.throws(()=>postUrl("https://instagram.com.evil.example/p/x/"));assert.equal(postUrl("https://instagram.com/p/ABC/?igsh=abc"),"https://www.instagram.com/p/ABC/");
+assert.equal(parseCSV('Usuario;Comentario;Fecha\na;"@b, hola";2026-01-01\na;"@b, hola";2026-01-01').length,2);
+assert.throws(()=>parseCSV('user,comment,date\na,"bad,2026'));
+assert.throws(()=>normalizeEntries([{name:"a",comment:"x",date:"date",id:"1"},{name:"b",comment:"x",date:"date",id:"1"}]));
+assert.equal(photoUrl("https://cdninstagram.com.evil.example/avatar.jpg"),"");
+console.log("PASS: real CSV 205 rows, 32 users, 204 mentions, 31 eligible; individual and weighted; manual labeled; URL restrictions; missing data; duplicates; 5 distinct winners.");

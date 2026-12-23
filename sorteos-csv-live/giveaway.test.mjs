@@ -1,0 +1,22 @@
+import React from "react";
+import {render,fireEvent,screen,waitFor,cleanup,act,within} from "@testing-library/react";
+import {test,afterEach,expect,vi} from "vitest";
+import {createGiveaways} from "./giveaway.mjs";
+import {eligibility,chooseWinners} from "./model.mjs";
+import {readFileSync} from "node:fs";
+afterEach(()=>{cleanup();vi.useRealTimers()});
+test("CSV import and stored countdown replay after remount",async()=>{
+ let list=[],invoke=vi.fn(async(_,x)=>{let b=x.body,info=eligibility(b.entries,b.rules),draw={id:"stored",created_at:"2026-12-23T12:00:00Z",title:b.title,mode:b.rules.mode,participant_count:info.eligible.length,ticket_count:info.tickets,winners:chooseWinners(info,b.rules,()=>0)};list=[draw];return {data:{draw}}});
+ const db={from(){return {select(){return this},eq(){return this},order(){return this},limit:async()=>({data:list})}},functions:{invoke}};
+ const App=createGiveaways(React,db),props={workspaceId:"demo",userId:"demo"};
+ let view=render(React.createElement(App,props));fireEvent.click(screen.getByText("+ Nuevo sorteo"));
+ fireEvent.change(screen.getByLabelText("URL de la publicación de Instagram"),{target:{value:"https://instagram.com/p/DhAUreACOmR/"}});
+ fireEvent.change(screen.getByLabelText("Nombre del sorteo (opcional)"),{target:{value:"Sorteo 001"}});
+ const file={name:"comments.csv",size:148275,text:async()=>readFileSync("../output/sorteo001/Sorteo_Karma_001_comentarios_y_fotos.csv","utf8")};
+ fireEvent.change(view.container.querySelector("input[type=file]"),{target:{files:[file]}});
+ await screen.findByText("204");fireEvent.click(screen.getByText("Listo"));await screen.findByText("¿Estás listo?");
+ fireEvent.click(screen.getByText("Empezar sorteo"));await screen.findByText("10");expect(invoke).toHaveBeenCalledTimes(1);
+ await within(screen.getByRole("dialog")).findByText("@"+list[0].winners[0].name,{exact:true},{timeout:13000});fireEvent.click(screen.getByLabelText("Salir de reproducción"));view.unmount();
+ render(React.createElement(App,props));await screen.findByText("Repetir animación");fireEvent.click(screen.getByText("Repetir animación"));await screen.findByText("10");
+ await within(screen.getByRole("dialog")).findByText("@"+list[0].winners[0].name,{exact:true},{timeout:13000});expect(invoke).toHaveBeenCalledTimes(1);
+},30000);
