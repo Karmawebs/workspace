@@ -8,16 +8,32 @@ export type DrawData = { title: string; url: string; account: string; count: num
 export const validUser = (v: string) => /^[a-z\d._]{1,30}$/i.test(v);
 export const validPhoto = (v: string) => v.length <= 1_300_000 && /^data:image\/(jpe?g|png|webp);base64,[a-z\d+/=]+$/i.test(v);
 export function raffleTickets(entries: Entry[], account: string): Ticket[] {
-  const ids = new Set<string>();
+  const ids = new Map<string,string>();
   const output: Ticket[] = [];
   for (const entry of entries) {
     const name = entry.name.trim().replace(/^@/, "").toLowerCase();
     if (!entry.id || !validUser(name)) throw new Error("No se pudo identificar al autor de un comentario.");
-    if (ids.has(entry.id)) continue;
-    ids.add(entry.id);
+    if (ids.has(entry.id)) {
+      if (ids.get(entry.id)!==name) throw new Error("Un mismo comentario tiene autores distintos. Revisa la importación.");
+      continue;
+    }
+    ids.set(entry.id,name);
     if (name !== account.toLowerCase().replace(/^@/, "")) output.push({ ticket: output.length + 1, name });
   }
   return output;
+}
+export function instagramPostKey(raw:string) {
+  try {
+    const u=new URL(raw.trim());
+    if(u.protocol!=="https:" || !["instagram.com","www.instagram.com"].includes(u.hostname) || u.username || u.password || u.port) return null;
+    return /^\/(?:p|reels?|tv)\/([A-Za-z0-9_-]+)\/?$/.exec(u.pathname)?.[1]??null;
+  } catch { return null; }
+}
+export function eligibleTickets(tickets: readonly Ticket[],min:number):Ticket[] {
+  if(!Number.isInteger(min)||min<1) throw new Error("El mínimo de comentarios debe ser un entero positivo.");
+  const counts=new Map<string,number>();
+  for(const t of tickets) counts.set(t.name,(counts.get(t.name)??0)+1);
+  return tickets.filter(t=>(counts.get(t.name)??0)>=min).map((t,i)=>({...t,ticket:i+1}));
 }
 export function randomIndex(max: number) {
   if (!Number.isInteger(max) || max < 1 || max > 0xffffffff) throw new RangeError("Rango inválido");
